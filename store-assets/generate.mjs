@@ -251,6 +251,20 @@ for (const dev of devices) {
     await ctx.addInitScript(() => {
       try { localStorage.setItem('universal:language', 'en-gb') } catch {}
     })
+    // The phone and tablet captures are of the INSTALLED app, whose layout
+    // differs from a phone browser's (the SDK's nav bar sits at the top with no
+    // product switcher in a native shell). Stand in for Capacitor's global so
+    // isNativeShell() says so; the setters ignore @capacitor/core's own
+    // assignments, which would otherwise put it back to "web".
+    if (!dev.desk) {
+      await ctx.addInitScript((platform) => {
+        const cap = {}
+        for (const [k, v] of Object.entries({ isNativePlatform: () => true, getPlatform: () => platform })) {
+          Object.defineProperty(cap, k, { get: () => v, set() {}, enumerable: true })
+        }
+        window.Capacitor = cap
+      }, dev.key === 'android' ? 'android' : 'ios')
+    }
     await serve(ctx)
     const page = await ctx.newPage()
     const errors = []
