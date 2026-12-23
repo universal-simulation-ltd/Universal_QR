@@ -111,6 +111,8 @@ const studio: Messages['studio'] = {
   'enter_url_to_save': 'Kaydetmek için bir URL girin',
   'save_to_device': 'Bu cihaza kaydet',
   'save_failed': 'Üzgünüz, bu kaydedilemedi: {message}',
+  'save_full': 'Kaydedilmedi: Kayıtlı tasarımlar için yer kalmadı.',
+  'save_full_remove': 'Kayıtlı tasarımlarınız değişmedi. Gerek duymadıklarınızı kaldırıp yeniden kaydedin.',
   'untitled_design': 'QR kod',
   'open': 'Aç',
   'remove_design_aria': 'Kaldır: {name}',

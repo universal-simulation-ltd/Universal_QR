@@ -8,9 +8,12 @@ import { DEFAULT_CONFIG, type QrConfig } from '@unisim/qr'
 // sign-in link, since Universal QR itself never talks to a backend.
 
 const KEY = 'unisim.qr.designs.v1'
-// A saved design carries the full config (and possibly a logo data URI), so keep
-// the list short — localStorage is ~5 MB and newest-first wins past the cap.
-const MAX = 12
+// There is no fixed limit on how many designs are kept: the limit is the storage
+// itself (about 5 million characters, shared by everything on this origin). A
+// save has to leave this much of it free, because the design being edited is
+// written to the same storage on every change, centre logo included, and those
+// writes fail once the list has used the last of the room.
+const HEADROOM = 500_000
 
 export interface LocalDesign {
   id: string
@@ -41,19 +44,15 @@ export function loadLocalDesigns(): LocalDesign[] {
   }
 }
 
-function persist(list: LocalDesign[]): LocalDesign[] {
-  const capped = list.slice(0, MAX)
-  try {
-    localStorage.setItem(KEY, JSON.stringify(capped))
-  } catch {
-    // Quota exceeded (or storage disabled) — drop the oldest and retry once.
-    try {
-      localStorage.setItem(KEY, JSON.stringify(capped.slice(0, Math.max(1, MAX - 3))))
-    } catch {
-      /* give up silently — the current design still works for export */
-    }
-  }
-  return capped
+/** Write the whole list, or leave what is stored exactly as it was and throw.
+ *  Never shortens the list to make it fit: a design only goes when it is removed. */
+function persist(list: LocalDesign[]): void {
+  localStorage.setItem(KEY, JSON.stringify(list))
+}
+
+function isQuotaError(err: unknown): boolean {
+  const name = (err as { name?: string } | null)?.name
+  return name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED'
 }
 
 // A short device-local id — no crypto identity needed, just a list key.
@@ -67,10 +66,18 @@ export interface SaveDesignInput {
   thumbnail: string
 }
 
+export interface SaveDesignResult {
+  /** False when there was no room for the design. Nothing stored has changed. */
+  ok: boolean
+  /** The designs that are stored now. */
+  designs: LocalDesign[]
+}
+
 // Save (or, if a design with the same encoded data + name already exists, update
 // it in place and move it to the front) so re-saving a tweak doesn't pile up
-// near-duplicates of the same code.
-export function saveLocalDesign(input: SaveDesignInput): LocalDesign[] {
+// near-duplicates of the same code. When there is no room the stored list is left
+// untouched and the result says so.
+export function saveLocalDesign(input: SaveDesignInput): SaveDesignResult {
   const existing = loadLocalDesigns()
   const name = input.name.trim()
   const dupeIdx = existing.findIndex(
@@ -87,7 +94,18 @@ export function saveLocalDesign(input: SaveDesignInput): LocalDesign[] {
           createdAt: new Date().toISOString(),
         }
   const rest = existing.filter((_, i) => i !== dupeIdx)
-  return persist([entry, ...rest])
+  const designs = [entry, ...rest]
+  try {
+    // Spaces after the JSON are ignored when it is read back, so this first write
+    // only succeeds if the list fits with the headroom to spare. The second one
+    // hands the headroom back.
+    localStorage.setItem(KEY, JSON.stringify(designs) + ' '.repeat(HEADROOM))
+    persist(designs)
+    return { ok: true, designs }
+  } catch (err) {
+    if (isQuotaError(err)) return { ok: false, designs: existing }
+    throw err
+  }
 }
 
 export function removeLocalDesign(id: string): LocalDesign[] {
@@ -97,5 +115,7 @@ export function removeLocalDesign(id: string): LocalDesign[] {
 /** Remove several saved designs at once (the list's "Delete selected"). */
 export function removeLocalDesigns(ids: readonly string[]): LocalDesign[] {
   const gone = new Set(ids)
-  return persist(loadLocalDesigns().filter((d) => !gone.has(d.id)))
+  const designs = loadLocalDesigns().filter((d) => !gone.has(d.id))
+  persist(designs)
+  return designs
 }

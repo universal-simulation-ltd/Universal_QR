@@ -116,7 +116,9 @@ export default {
   'saving': 'Saving…', // save button while saving
   'enter_url_to_save': 'Enter a URL to save', // save button while there is nothing to save
   'save_to_device': 'Save to this device', // save button
-  'save_failed': 'Sorry, that couldn\'t be saved: {message}', // alert; {message} is the reason
+  'save_failed': 'Sorry, that couldn\'t be saved: {message}', // error under the save button; {message} is the reason
+  'save_full': 'Not saved: there is no room left for saved designs.', // error under the save button when the browser's storage is full
+  'save_full_remove': 'Your saved designs are unchanged. Remove any you don\'t need, then save again.', // straight after save_full, only when there are saved designs to remove
   'untitled_design': 'QR code', // name shown for a saved design that has none
   'open': 'Open', // verb, small button: reopens a saved design
   'remove_design_aria': 'Remove {name}', // screen-reader label of Remove; {name} is the saved design's name

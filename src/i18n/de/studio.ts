@@ -111,6 +111,8 @@ const studio: Messages['studio'] = {
   'enter_url_to_save': 'URL zum Speichern eingeben',
   'save_to_device': 'Auf diesem Gerät speichern',
   'save_failed': 'Das konnte leider nicht gespeichert werden: {message}',
+  'save_full': 'Nicht gespeichert: Für gespeicherte Designs ist kein Platz mehr.',
+  'save_full_remove': 'Deine gespeicherten Designs sind unverändert. Entferne Designs, die du nicht mehr brauchst, und speichere dann erneut.',
   'untitled_design': 'QR-Code',
   'open': 'Öffnen',
   'remove_design_aria': '{name} entfernen',

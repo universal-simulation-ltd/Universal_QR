@@ -112,6 +112,8 @@ const studio: Messages['studio'] = {
   'enter_url_to_save': 'Inserisci un URL per salvare',
   'save_to_device': 'Salva su questo dispositivo',
   'save_failed': 'Purtroppo non è stato possibile salvarlo: {message}',
+  'save_full': 'Non salvato: non c’è più spazio per i progetti salvati.',
+  'save_full_remove': 'I tuoi progetti salvati non sono cambiati. Rimuovi quelli che non ti servono e salva di nuovo.',
   'untitled_design': 'Codice QR',
   'open': 'Apri',
   'remove_design_aria': 'Rimuovi {name}',

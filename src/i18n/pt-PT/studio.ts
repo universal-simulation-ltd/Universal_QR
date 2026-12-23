@@ -111,6 +111,8 @@ const studio: Messages['studio'] = {
   'enter_url_to_save': 'Introduza um URL para guardar',
   'save_to_device': 'Guardar neste dispositivo',
   'save_failed': 'Lamentamos, não foi possível guardar: {message}',
+  'save_full': 'Não foi guardado: já não há espaço para designs guardados.',
+  'save_full_remove': 'Os designs guardados não foram alterados. Remova os que já não são precisos e volte a guardar.',
   'untitled_design': 'Código QR',
   'open': 'Abrir',
   'remove_design_aria': 'Remover {name}',

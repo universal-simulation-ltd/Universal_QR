@@ -23,6 +23,7 @@ export default function SavePanel() {
   const [saved, setSaved] = useState<LocalDesign[]>([])
   const [busy, setBusy] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const hasData = config.data.trim().length > 0
   // Tick boxes on the saved list: select several, then Delete selected.
@@ -35,14 +36,21 @@ export default function SavePanel() {
   async function onSave() {
     if (!hasData || busy) return
     setBusy(true)
+    setJustSaved(false)
+    setError(null)
     try {
       const thumbnail = await renderThumbnailDataUrl(config)
-      setSaved(saveLocalDesign({ name: qrDisplayName(config), config, thumbnail }))
+      const { ok, designs } = saveLocalDesign({ name: qrDisplayName(config), config, thumbnail })
+      setSaved(designs)
+      if (!ok) {
+        setError(designs.length > 0 ? `${t('studio.save_full')} ${t('studio.save_full_remove')}` : t('studio.save_full'))
+        return
+      }
       setJustSaved(true)
       window.setTimeout(() => setJustSaved(false), 1800)
     } catch (err) {
       console.error(err)
-      alert(t('studio.save_failed', { message: (err as Error).message }))
+      setError(t('studio.save_failed', { message: (err as Error).message }))
     } finally {
       setBusy(false)
     }
@@ -59,7 +67,14 @@ export default function SavePanel() {
   // One Remove and Delete selected share the same removal. The single Remove
   // has never asked first; Delete selected asks (the SelectionBar's confirm).
   function onRemove(ids: string[]) {
-    setSaved(removeLocalDesigns(ids))
+    try {
+      setSaved(removeLocalDesigns(ids))
+      setError(null)
+    } catch (err) {
+      // Storage refused the write: the design is still stored, so its row stays.
+      console.error(err)
+      setError(t('studio.save_failed', { message: (err as Error).message }))
+    }
   }
 
   return (
@@ -89,6 +104,8 @@ export default function SavePanel() {
               ? t('studio.enter_url_to_save')
               : t('studio.save_to_device')}
       </button>
+
+      {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}
 
       {saved.length > 0 && (
         <SelectionBar

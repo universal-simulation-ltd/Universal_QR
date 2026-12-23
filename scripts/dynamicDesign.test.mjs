@@ -39,6 +39,7 @@ import {
   storableDesign,
   targetLabel,
 } from '../src/lib/dynamicCodes.ts'
+import { loadLocalDesigns, removeLocalDesigns, saveLocalDesign } from '../src/lib/localDesigns.ts'
 import { DEFAULT_CONFIG } from '@unisim/qr'
 
 let pass = 0
@@ -157,6 +158,50 @@ eq(logoModeOf({ logoDataUrl: OTHER_LOGO, unisimMark: false }, ORG_ICON), 'custom
 eq(logoModeOf({ logoDataUrl: OTHER_LOGO, unisimMark: false }, null), 'custom', 'still an upload when the org has no mark at all')
 eq(logoModeOf({ logoDataUrl: null, unisimMark: true }, null), 'org', 'no org mark degrades to the UNI·SIM one — the same fallback the new-code panel applies')
 eq(logoModeOf({ logoDataUrl: null, unisimMark: false }, ORG_ICON), 'none', 'an empty centre is None even when an org mark exists')
+
+// Designs saved on this device (localDesigns.ts), against a stand-in for
+// localStorage with a size limit. A design leaves the list only when it is
+// removed: not because a newer one arrived, and not because storage is full.
+console.log('\nsaved on this device:')
+const DESIGNS_KEY = 'unisim.qr.designs.v1'
+const store = new Map()
+let quota = 5_000_000
+globalThis.localStorage = {
+  getItem: (k) => store.get(k) ?? null,
+  setItem(k, v) {
+    let used = k.length + v.length
+    for (const [key, value] of store) if (key !== k) used += key.length + value.length
+    if (used > quota) throw Object.assign(new Error('full'), { name: 'QuotaExceededError' })
+    store.set(k, v)
+  },
+}
+const save = (n, over = {}) =>
+  saveLocalDesign({ name: `Code ${n}`, config: { ...DEFAULT_CONFIG, data: `https://example.com/${n}`, ...over }, thumbnail: 'data:,' })
+const storedNames = () => loadLocalDesigns().map((d) => d.name)
+
+for (let n = 1; n <= 40; n++) save(n)
+eq(storedNames().length, 40, 'forty saves keep forty designs')
+eq(storedNames().at(-1), 'Code 1', 'the first one saved is still there')
+eq(save(40, { fgColor: '#123456' }).designs.length, 40, 'saving the same code again updates it in place')
+
+const BIG_LOGO = `data:image/png;base64,${'A'.repeat(400_000)}`
+let last
+let tries = 0
+do last = save(`logo ${++tries}`, { logoDataUrl: BIG_LOGO })
+while (last.ok && tries < 50)
+eq(last.ok, false, 'a save with no room for it says so')
+eq(storedNames().length, 40 + tries - 1, 'and every design saved before it is still stored')
+eq(last.designs.map((d) => d.name), storedNames(), 'and the list handed back is the one that is stored')
+eq(quota - store.get(DESIGNS_KEY).length >= 500_000, true, 'room is left for the design being edited')
+
+const untouched = store.get(DESIGNS_KEY)
+eq(save(1, { logoDataUrl: BIG_LOGO }).ok, false, 'an update that does not fit is refused too')
+eq(store.get(DESIGNS_KEY) === untouched, true, 'and the version saved before is kept')
+
+quota = untouched.length + DESIGNS_KEY.length
+eq(removeLocalDesigns([loadLocalDesigns()[0].id]).length, 40 + tries - 2, 'removing works when storage is completely full')
+quota = 5_000_000
+eq(save('after').ok, true, 'and makes room to save again')
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

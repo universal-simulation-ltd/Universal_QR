@@ -111,6 +111,8 @@ const studio: Messages['studio'] = {
   'enter_url_to_save': 'Saisissez une URL à enregistrer',
   'save_to_device': 'Enregistrer sur cet appareil',
   'save_failed': 'Désolé, l’enregistrement a échoué : {message}',
+  'save_full': 'Non enregistré : il n’y a plus de place pour les créations enregistrées.',
+  'save_full_remove': 'Vos créations enregistrées n’ont pas changé. Retirez celles dont vous n’avez plus besoin, puis enregistrez à nouveau.',
   'untitled_design': 'QR code',
   'open': 'Ouvrir',
   'remove_design_aria': 'Retirer {name}',
