@@ -23,14 +23,14 @@ Der Code enthält keine Webseite, kein Bild und keine Datei. Er enthält nur die
 
 ## Warum manche Codes dichter sind als andere
 
-QR-Codes gibt es in 40 Größen, den sogenannten Versionen. Die kleinste hat 21 mal 21 Module, die größte 177 mal 177. Je mehr Text Sie hineinschreiben, desto mehr Module werden gebraucht. Eine lange Webadresse ergibt also einen unruhigeren Code als eine kurze. Dichtere Codes müssen größer gedruckt werden, damit sie sich gut scannen lassen. Das ist ein Grund, möglichst kurze Adressen zu verwenden.`,
+QR-Codes gibt es in 40 Größen, den sogenannten Versionen. Die kleinste hat 21 mal 21 Module, die größte 177 mal 177. Je mehr Text du hineinschreibst, desto mehr Module werden gebraucht. Eine lange Webadresse ergibt also einen unruhigeren Code als eine kurze. Dichtere Codes müssen größer gedruckt werden, damit sie sich gut scannen lassen. Das ist ein Grund, möglichst kurze Adressen zu verwenden.`,
   },
   {
     id: 'error-correction',
     title: 'Fehlerkorrektur, und warum ein Logo in der Mitte trotzdem funktioniert',
     summary: 'Wie ein Code Schmutz, Kratzer und ein Bild darüber übersteht.',
     group: 'Die Grundlagen',
-    body: `Ein QR-Code speichert Ihren Text nicht nur einmal. Er speichert zusätzlich Wiederherstellungsdaten, die mit einem mathematischen Verfahren namens Reed–Solomon-Fehlerkorrektur berechnet werden. Dieselbe Idee steckt in CDs und in Daten, die Raumsonden zur Erde senden. Fehlen einige Quadrate oder sind sie unlesbar, kann der Scanner das Verlorene aus den Wiederherstellungsdaten rekonstruieren.
+    body: `Ein QR-Code speichert deinen Text nicht nur einmal. Er speichert zusätzlich Wiederherstellungsdaten, die mit einem mathematischen Verfahren namens Reed–Solomon-Fehlerkorrektur berechnet werden. Dieselbe Idee steckt in CDs und in Daten, die Raumsonden zur Erde senden. Fehlen einige Quadrate oder sind sie unlesbar, kann der Scanner das Verlorene aus den Wiederherstellungsdaten rekonstruieren.
 
 ## Die vier Stufen
 
@@ -57,7 +57,7 @@ Fehlerkorrektur ist ein Sicherheitspuffer, kein Freibrief, alles abzudecken. Ein
 - **Ein sehr großes Logo.** Die „Beschädigung“ durch das Logo und Schäden durch Abnutzung, Spiegelungen oder einen schlechten Druck gehen alle vom selben Budget ab.
 - **Schwacher Kontrast.** Fehlerkorrektur ersetzt fehlende Quadrate, hilft aber nicht, wenn der Scanner Dunkel und Hell gar nicht erst unterscheiden kann.
 
-Der praktische Rat bleibt daher derselbe: Halten Sie das Logo bescheiden, und testen Sie den fertigen Code immer mit ein oder zwei Telefonen, bevor Sie eine große Auflage drucken.`,
+Der praktische Rat bleibt daher derselbe: Halte das Logo bescheiden, und teste den fertigen Code immer mit ein oder zwei Telefonen, bevor du eine große Auflage druckst.`,
   },
   {
     id: 'qr-codes-and-barcodes',
@@ -74,7 +74,7 @@ Der praktische Rat bleibt daher derselbe: Halten Sie das Logo bescheiden, und te
 
 ## Die Barcode-Typen in Universal QR
 
-Universal QR kann auch 1D-Barcodes erstellen. Stellen Sie unter Erweitert den Typ auf Barcode und wählen Sie dann unter Inhalt die Art aus:
+Universal QR kann auch 1D-Barcodes erstellen. Stelle unter Erweitert den Typ auf Barcode und wähle dann unter Inhalt die Art aus:
 
 - **Code 128** nimmt beliebigen Text auf und ist die Allzweckwahl.
 - **EAN-13** ist der übliche Handels-Barcode in Europa und weiten Teilen der Welt.
@@ -84,11 +84,11 @@ Universal QR kann auch 1D-Barcodes erstellen. Stellen Sie unter Erweitert den Ty
 
 ## Prüfziffern
 
-EAN-13, UPC-A und ITF-14 enden mit einer Prüfziffer, die aus den übrigen Ziffern berechnet wird. Geben Sie die Nummer eine Ziffer zu kurz ein, berechnet die App die Prüfziffer für Sie. Geben Sie die vollständige Nummer ein, prüft die App, ob die letzte Ziffer stimmt.
+EAN-13, UPC-A und ITF-14 enden mit einer Prüfziffer, die aus den übrigen Ziffern berechnet wird. Gibst du die Nummer eine Ziffer zu kurz ein, berechnet die App die Prüfziffer für dich. Gibst du die vollständige Nummer ein, prüft die App, ob die letzte Ziffer stimmt.
 
 ## Ein Hinweis zu Artikelnummern
 
-Ein Barcode-Generator zeichnet die Striche für jede Nummer, die Sie ihm geben. Das Recht, diese Nummer zu verwenden, gibt er Ihnen nicht. Wer über die meisten Geschäfte verkaufen will, bekommt Artikelnummern normalerweise von GS1, der Organisation, die sie verwaltet. Wenn Sie Produkte verkaufen, klären Sie vor dem Druck der Verpackung, was Ihr Händler verlangt.
+Ein Barcode-Generator zeichnet die Striche für jede Nummer, die du ihm gibst. Das Recht, diese Nummer zu verwenden, gibt er dir nicht. Wer über die meisten Geschäfte verkaufen will, bekommt Artikelnummern normalerweise von GS1, der Organisation, die sie verwaltet. Wenn du Produkte verkaufst, kläre vor dem Druck der Verpackung, was dein Händler verlangt.
 
 ## Warum die App Barcodes schlicht hält
 
@@ -103,31 +103,31 @@ Barcodes in Universal QR haben kein Logo, keine Farben und keine Verzierungen. E
 
 ## Statische Codes
 
-Ein Code aus dem Tab Gestalten ist statisch. Ihre Webadresse oder der Text, den Sie eingegeben haben, steht direkt im Muster der Quadrate. Wenn jemand ihn scannt, liest das Telefon die Adresse aus dem Code und ruft sie direkt auf. Nichts steht dazwischen.
+Ein Code aus dem Tab Gestalten ist statisch. Deine Webadresse oder der Text, den du eingegeben hast, steht direkt im Muster der Quadrate. Wenn jemand ihn scannt, liest das Telefon die Adresse aus dem Code und ruft sie direkt auf. Nichts steht dazwischen.
 
 Das hat klare Vorteile:
 
 - Er funktioniert, solange das Ziel existiert. Kein Dienst muss weiterlaufen, damit der Code funktioniert.
 - Niemand kann sehen, wer ihn wann gescannt hat, auch wir nicht.
-- Er ist kostenlos, braucht kein Konto und wird vollständig auf Ihrem Gerät erstellt.
+- Er ist kostenlos, braucht kein Konto und wird vollständig auf deinem Gerät erstellt.
 
-Der einzige Nachteil: Sie können ihn nicht ändern. Ändert sich die Adresse, müssen Sie einen neuen Code erstellen und drucken.
+Der einzige Nachteil: Du kannst ihn nicht ändern. Ändert sich die Adresse, musst du einen neuen Code erstellen und drucken.
 
 ## Dynamische Codes
 
-Ein Code aus dem Tab Dynamisch enthält nicht Ihr Ziel. Er enthält stattdessen einen kurzen Link auf der UNI·SIM-Website. Wenn jemand den Code scannt, ruft das Telefon diesen kurzen Link auf. Unser Server schlägt nach, wohin der Code gerade zeigen soll, zählt den Scan und leitet das Telefon an Ihr Ziel weiter.
+Ein Code aus dem Tab Dynamisch enthält nicht dein Ziel. Er enthält stattdessen einen kurzen Link auf der UNI·SIM-Website. Wenn jemand den Code scannt, ruft das Telefon diesen kurzen Link auf. Unser Server schlägt nach, wohin der Code gerade zeigen soll, zählt den Scan und leitet das Telefon an dein Ziel weiter.
 
-Weil das Ziel auf unserem Server gespeichert ist und nicht im gedruckten Muster, können Sie es jederzeit ändern, und jedes bereits gedruckte Exemplar des Codes folgt. Der Tab Dynamisch zeigt außerdem, wie oft jeder Code gescannt wurde, wann zuletzt, und ein Diagramm der letzten 30 Tage.
+Weil das Ziel auf unserem Server gespeichert ist und nicht im gedruckten Muster, kannst du es jederzeit ändern, und jedes bereits gedruckte Exemplar des Codes folgt. Der Tab Dynamisch zeigt außerdem, wie oft jeder Code gescannt wurde, wann zuletzt, und ein Diagramm der letzten 30 Tage.
 
 Die Kompromisse:
 
-- **Sie müssen sich anmelden**, mit Ihrer Universal ID. Dynamische Codes sind mit Ihrer Universal ID kostenlos, und kostenlose Konten haben ein großzügiges Limit. Sollten Sie es einmal erreichen, löschen Sie einen Code, den Sie nicht mehr brauchen, um Platz zu schaffen.
-- **Er hängt vom Dienst ab.** Wird ein dynamischer Code gelöscht, sieht jeder, der ihn scannt, statt Ihres Ziels eine Seite mit dem Hinweis, dass der Code nicht mehr aktiv ist.
-- **Jeder Scan wird erfasst.** Was genau gespeichert wird, steht im Artikel darüber, was Ihr Gerät verlässt.
+- **Du musst dich anmelden**, mit deiner Universal ID. Dynamische Codes sind mit deiner Universal ID kostenlos, und kostenlose Konten haben ein großzügiges Limit. Solltest du es einmal erreichen, lösche einen Code, den du nicht mehr brauchst, um Platz zu schaffen.
+- **Er hängt vom Dienst ab.** Wird ein dynamischer Code gelöscht, sieht jeder, der ihn scannt, statt deines Ziels eine Seite mit dem Hinweis, dass der Code nicht mehr aktiv ist.
+- **Jeder Scan wird erfasst.** Was genau gespeichert wird, steht im Artikel darüber, was dein Gerät verlässt.
 
-## Welchen sollten Sie wählen?
+## Welchen solltest du wählen?
 
-Nehmen Sie einen statischen Code, wenn sich das Ziel nicht ändern wird, etwa bei Ihrer Hauptwebsite oder einem WLAN. Nehmen Sie einen dynamischen Code, wenn Sie etwas drucken, das die Seite, auf die es verweist, überdauern wird, etwa ein Plakat für eine wechselnde Speisekarte oder Veranstaltung, oder wenn Sie wissen möchten, wie oft er gescannt wird.`,
+Nimm einen statischen Code, wenn sich das Ziel nicht ändern wird, etwa bei deiner Hauptwebsite oder einem WLAN. Nimm einen dynamischen Code, wenn du etwas druckst, das die Seite, auf die es verweist, überdauern wird, etwa ein Plakat für eine wechselnde Speisekarte oder Veranstaltung, oder wenn du wissen möchtest, wie oft er gescannt wird.`,
   },
   {
     id: 'codes-that-scan',
@@ -136,81 +136,81 @@ Nehmen Sie einen statischen Code, wenn sich das Ziel nicht ändern wird, etwa be
     group: 'So funktioniert es',
     body: `Ein QR-Code, der gut aussieht, aber nicht scannt, ist schlechter als gar keiner. Die meisten Fehlschläge haben eine Handvoll vermeidbarer Ursachen.
 
-## Lassen Sie die Ruhezone frei
+## Lass die Ruhezone frei
 
-Der leere Rand um einen Code zeigt dem Scanner, wo der Code endet. Der QR-Standard verlangt einen Rand von vier Modulen Breite. Wenn Sie das Bild knapp zuschneiden oder direkt an Text oder ein unruhiges Foto setzen, haben manche Scanner Probleme. Lassen Sie auch auf der Seite Platz um den Code, nicht nur im Bild.
+Der leere Rand um einen Code zeigt dem Scanner, wo der Code endet. Der QR-Standard verlangt einen Rand von vier Modulen Breite. Wenn du das Bild knapp zuschneidest oder direkt an Text oder ein unruhiges Foto setzt, haben manche Scanner Probleme. Lass auch auf der Seite Platz um den Code, nicht nur im Bild.
 
 ## Dunkel auf Hell
 
 Scanner erwarten dunkle Quadrate auf hellem Grund. Manche Telefone kommen mit einem hellen Code auf dunklem Grund zurecht, viele Lesegeräte aber nicht. Starker Kontrast ist wichtiger als die genauen Farben: Dunkelblau auf Creme ist in Ordnung, Mittelgrau auf etwas hellerem Grau nicht.
 
-Universal QR warnt Sie, wenn Ihre Farben einen invertierten Code ergeben oder der Kontrast zu schwach ist, auch bei den drei Eckquadraten, die ein Scanner zuerst finden muss.
+Universal QR warnt dich, wenn deine Farben einen invertierten Code ergeben oder der Kontrast zu schwach ist, auch bei den drei Eckquadraten, die ein Scanner zuerst finden muss.
 
 ## Groß genug
 
 Als gängige Faustregel lässt sich ein Code aus etwa dem Zehnfachen seiner eigenen Breite scannen. Ein 2 cm breiter Code funktioniert auf Armlänge; ein Code auf einem Plakat, das man quer durch den Raum liest, muss viel größer sein. Längerer Text ergibt einen dichteren Code, eine kurze Webadresse erlaubt also einen kleineren Druck.
 
-Für den Druck ist der SVG-Export meist die beste Wahl. Es ist eine Vektordatei, die in jeder Größe scharf bleibt. Wenn Sie PNG verwenden, exportieren Sie gleich in großer Größe, statt ein kleines Bild später zu vergrößern.
+Für den Druck ist der SVG-Export meist die beste Wahl. Es ist eine Vektordatei, die in jeder Größe scharf bleibt. Wenn du PNG verwendest, exportiere gleich in großer Größe, statt ein kleines Bild später zu vergrößern.
 
 ## Formen und Verzierungen
 
-Wenn Sie einen Code auf einen Kreis, ein Sechseck oder einen Stern setzen oder Verzierungen hinzufügen, wird der Code selbst im Bild kleiner, damit nichts abgeschnitten wird. Exportieren Sie zum Ausgleich in einer größeren Größe, und testen Sie das Scannen.
+Wenn du einen Code auf einen Kreis, ein Sechseck oder einen Stern setzt oder Verzierungen hinzufügst, wird der Code selbst im Bild kleiner, damit nichts abgeschnitten wird. Exportiere zum Ausgleich in einer größeren Größe, und teste das Scannen.
 
 ## Vor dem Druck testen
 
-1. Scannen Sie die fertige Datei auf dem Bildschirm mit mindestens zwei verschiedenen Telefonen.
-2. Drucken Sie ein Exemplar in der echten Größe und auf dem echten Material, und scannen Sie es noch einmal in dem Licht, in dem es verwendet wird.
-3. Prüfen Sie, ob die Seite, die sich öffnet, die gewünschte ist.
+1. Scanne die fertige Datei auf dem Bildschirm mit mindestens zwei verschiedenen Telefonen.
+2. Drucke ein Exemplar in der echten Größe und auf dem echten Material, und scanne es noch einmal in dem Licht, in dem es verwendet wird.
+3. Prüfe, ob die Seite, die sich öffnet, die gewünschte ist.
 
-Universal QR prüft schon beim Tippen, ob eine Webadresse eine brauchbare Form hat. Wenn Sie auf Link prüfen tippen, fragt es außerdem nach, ob unter dieser Adresse etwas antwortet. Ein grünes Häkchen bedeutet, dass etwas geantwortet hat, nicht, dass es die richtige Seite ist. Öffnen Sie den Link deshalb immer auch selbst.`,
+Universal QR prüft schon beim Tippen, ob eine Webadresse eine brauchbare Form hat. Wenn du auf Link prüfen tippst, fragt es außerdem nach, ob unter dieser Adresse etwas antwortet. Ein grünes Häkchen bedeutet, dass etwas geantwortet hat, nicht, dass es die richtige Seite ist. Öffne den Link deshalb immer auch selbst.`,
   },
   {
     id: 'scanning-safely',
     title: 'Codes sicher scannen',
-    summary: 'Ein QR-Code kann verbergen, wohin ein Link wirklich führt. Worauf Sie achten sollten.',
+    summary: 'Ein QR-Code kann verbergen, wohin ein Link wirklich führt. Worauf du achten solltest.',
     group: 'Datenschutz und Sicherheit',
-    body: `Ein QR-Code ist einfach ein Link, den man mit bloßem Auge nicht lesen kann. Diese Bequemlichkeit ist zugleich seine Schwäche: Wohin ein Code führt, erfahren Sie erst beim Scannen. Die meisten Codes sind genau das, wonach sie aussehen, doch Kriminelle nutzen sie manchmal, zum Beispiel indem sie einen gefälschten Code über einen echten an einem Parkautomaten oder Restauranttisch kleben oder einen per E-Mail oder Brief verschicken.
+    body: `Ein QR-Code ist einfach ein Link, den man mit bloßem Auge nicht lesen kann. Diese Bequemlichkeit ist zugleich seine Schwäche: Wohin ein Code führt, erfährst du erst beim Scannen. Die meisten Codes sind genau das, wonach sie aussehen, doch Kriminelle nutzen sie manchmal, zum Beispiel indem sie einen gefälschten Code über einen echten an einem Parkautomaten oder Restauranttisch kleben oder einen per E-Mail oder Brief verschicken.
 
 ## Gute Gewohnheiten
 
-- **Lesen Sie die Adresse, bevor Sie sie öffnen.** Sehen Sie sich die Webadresse an, die Ihr Telefon anzeigt. Passt der Name zu dem, den Sie erwarten? Achten Sie auf Tippfehler, zusätzliche Wörter oder ungewöhnliche Endungen.
-- **Seien Sie bei Aufklebern vorsichtig.** Prüfen Sie an allem Öffentlichen, ob der Code Teil des gedruckten Schildes ist und nicht darübergeklebt wurde.
-- **Halten Sie inne, wenn Sie bezahlen oder sich anmelden sollen.** Ein Code, der direkt auf eine Zahlungsseite oder eine Anmeldemaske führt, verdient besondere Vorsicht. Tippen Sie im Zweifel die Adresse der Organisation selbst ein oder nutzen Sie deren offizielle App.
-- **Installieren Sie keine Apps über einen Code**, solange Sie sich der Quelle nicht sicher sind. Nutzen Sie den offiziellen App-Store Ihres Telefons.
+- **Lies die Adresse, bevor du sie öffnest.** Sieh dir die Webadresse an, die dein Telefon anzeigt. Passt der Name zu dem, den du erwartest? Achte auf Tippfehler, zusätzliche Wörter oder ungewöhnliche Endungen.
+- **Sei bei Aufklebern vorsichtig.** Prüfe an allem Öffentlichen, ob der Code Teil des gedruckten Schildes ist und nicht darübergeklebt wurde.
+- **Halte inne, wenn du bezahlen oder dich anmelden sollst.** Ein Code, der direkt auf eine Zahlungsseite oder eine Anmeldemaske führt, verdient besondere Vorsicht. Tippe im Zweifel die Adresse der Organisation selbst ein oder nutze deren offizielle App.
+- **Installiere keine Apps über einen Code**, solange du dich der Quelle nicht sicher bist. Nutze den offiziellen App-Store deines Telefons.
 - **Codes in E-Mails und Briefen** verdienen dasselbe Misstrauen wie Links in E-Mails und Briefen.
 
 ## Wie der Tab Scannen hilft
 
-Wenn Sie mit Universal QR einen Code scannen, wird nichts automatisch geöffnet. Die App zeigt Ihnen den vollständigen Text des Codes, die Art des Codes und eine Schaltfläche Kopieren. Ist der Text eine Webadresse, erscheint die Schaltfläche Link öffnen, und es passiert nichts, bis Sie darauf tippen. So haben Sie einen Moment Zeit, die Adresse zuerst zu lesen.
+Wenn du mit Universal QR einen Code scannst, wird nichts automatisch geöffnet. Die App zeigt dir den vollständigen Text des Codes, die Art des Codes und eine Schaltfläche Kopieren. Ist der Text eine Webadresse, erscheint die Schaltfläche Link öffnen, und es passiert nichts, bis du darauf tippst. So hast du einen Moment Zeit, die Adresse zuerst zu lesen.
 
-Das Scannen selbst findet auf Ihrem Gerät statt. Das Kamerabild wird in der App ausgewertet und nie hochgeladen. Die Kamera stoppt, sobald ein Code gefunden wurde oder Sie den Tab Scannen verlassen.
+Das Scannen selbst findet auf deinem Gerät statt. Das Kamerabild wird in der App ausgewertet und nie hochgeladen. Die Kamera stoppt, sobald ein Code gefunden wurde oder du den Tab Scannen verlässt.
 
-## Wenn Sie glauben, einen schädlichen Code gescannt zu haben
+## Wenn du glaubst, einen schädlichen Code gescannt zu haben
 
-Wenn Sie auf einer Seite, der Sie jetzt misstrauen, Daten eingegeben haben, ändern Sie das dort verwendete Passwort. Waren es Karten- oder Bankdaten, wenden Sie sich sofort an Ihre Bank. Verdächtige Codes und Nachrichten können Sie der Polizei oder der offiziellen Meldestelle für Betrug in Ihrem Land melden.`,
+Wenn du auf einer Seite, der du jetzt misstraust, Daten eingegeben hast, ändere das dort verwendete Passwort. Waren es Karten- oder Bankdaten, wende dich sofort an deine Bank. Verdächtige Codes und Nachrichten kannst du der Polizei oder der offiziellen Meldestelle für Betrug in deinem Land melden.`,
   },
   {
     id: 'what-leaves-your-device',
-    title: 'Was Ihr Gerät verlässt',
-    summary: 'Was auf Ihrem Gerät bleibt, was online geht, und wann.',
+    title: 'Was dein Gerät verlässt',
+    summary: 'Was auf deinem Gerät bleibt, was online geht, und wann.',
     group: 'Datenschutz und Sicherheit',
-    body: `Universal QR ist so gebaut, dass es seine Arbeit auf Ihrem Gerät erledigt. Hier steht genau, was dort bleibt und was nicht.
+    body: `Universal QR ist so gebaut, dass es seine Arbeit auf deinem Gerät erledigt. Hier steht genau, was dort bleibt und was nicht.
 
-## Bleibt auf Ihrem Gerät
+## Bleibt auf deinem Gerät
 
-- **Codes gestalten und exportieren.** Die Bilder der QR-Codes und Barcodes werden in der App gezeichnet. Ihr Text, Ihre Farben und ein eventuell hinzugefügtes Logo werden nicht hochgeladen.
-- **Ihr aktuelles Design** wird im Speicher der App auf diesem Gerät gemerkt, damit es beim nächsten Mal noch da ist.
-- **Auf diesem Gerät speichern** legt eine kleine Galerie mit Designs im selben lokalen Speicher an. Dafür ist kein Konto nötig. Wenn Sie die Daten der App oder die Websitedaten Ihres Browsers löschen, wird sie entfernt.
-- **Scannen.** Das Kamerabild wird auf Ihrem Gerät ausgewertet und nie hochgeladen.
+- **Codes gestalten und exportieren.** Die Bilder der QR-Codes und Barcodes werden in der App gezeichnet. Dein Text, deine Farben und ein eventuell hinzugefügtes Logo werden nicht hochgeladen.
+- **Dein aktuelles Design** wird im Speicher der App auf diesem Gerät gemerkt, damit es beim nächsten Mal noch da ist.
+- **Auf diesem Gerät speichern** legt eine kleine Galerie mit Designs im selben lokalen Speicher an. Dafür ist kein Konto nötig. Wenn du die Daten der App oder die Websitedaten deines Browsers löschst, wird sie entfernt.
+- **Scannen.** Das Kamerabild wird auf deinem Gerät ausgewertet und nie hochgeladen.
 
-## Eine Prüfung, wenn Sie sie anfordern
+## Eine Prüfung, wenn du sie anforderst
 
-Wenn Sie neben einer Webadresse, die mit https beginnt, auf Link prüfen tippen, lässt die App Ihr eigenes Gerät diese Adresse kontaktieren, um zu sehen, ob dort etwas antwortet. Vorher wird nichts kontaktiert. Die Anfrage geht direkt von Ihrem Gerät zu dieser Website, nicht über UNI·SIM, und wir zeichnen nichts davon auf. Die Website sieht eine gewöhnliche Anfrage von Ihrer Verbindung, so als würden Sie sie besuchen.
+Wenn du neben einer Webadresse, die mit https beginnt, auf Link prüfen tippst, lässt die App dein eigenes Gerät diese Adresse kontaktieren, um zu sehen, ob dort etwas antwortet. Vorher wird nichts kontaktiert. Die Anfrage geht direkt von deinem Gerät zu dieser Website, nicht über UNI·SIM, und wir zeichnen nichts davon auf. Die Website sieht eine gewöhnliche Anfrage von deiner Verbindung, so als würdest du sie besuchen.
 
-## Nur wenn Sie es wählen
+## Nur wenn du es wählst
 
-- **Einen Code in Ihrem Konto speichern.** Mit Diesen QR-Code sichern können Sie eine Kopie online bei Ihrer Universal ID ablegen. Hochgeladen werden das Bild des Codes und seine Designeinstellungen, einschließlich eines eventuell hinzugefügten Logos. Sie liegen in einem privaten Speicher, den nur Sie und, falls Sie einer Organisation angehören, deren andere Mitglieder nach der Anmeldung öffnen können. Die Daten sind bei der Übertragung und im Ruhezustand verschlüsselt, es handelt sich aber um gewöhnlichen Cloud-Speicher und nicht um Ende-zu-Ende-Verschlüsselung: Die Schlüssel liegen bei uns. Wenn Sie eine Sicherung löschen, wird sie entfernt.
-- **Dynamische Codes.** Die Zieladresse, der Name, den Sie dem Code geben, und sein Design werden auf unserem Server gespeichert, denn nur so lässt sich ein dynamischer Code nach dem Druck ändern.
+- **Einen Code in deinem Konto speichern.** Mit Diesen QR-Code online sichern kannst du eine Kopie online bei deiner Universal ID ablegen. Hochgeladen werden das Bild des Codes und seine Designeinstellungen, einschließlich eines eventuell hinzugefügten Logos. Sie liegen in einem privaten Speicher, den nur du und, falls du einer Organisation angehörst, deren andere Mitglieder nach der Anmeldung öffnen können. Die Daten sind bei der Übertragung und im Ruhezustand verschlüsselt, es handelt sich aber um gewöhnlichen Cloud-Speicher und nicht um Ende-zu-Ende-Verschlüsselung: Die Schlüssel liegen bei uns. Wenn du eine Sicherung löschst, wird sie entfernt.
+- **Dynamische Codes.** Die Zieladresse, der Name, den du dem Code gibst, und sein Design werden auf unserem Server gespeichert, denn nur so lässt sich ein dynamischer Code nach dem Druck ändern.
 
 ## Was ein dynamischer Code beim Scannen erfasst
 
@@ -220,17 +220,17 @@ Jeder Scan eines dynamischen Codes erzeugt einen Eintrag mit:
 - dem Land, aus dem der Scan kam, wie es das Netzwerk meldet
 - dem Namen der Website, die darauf verlinkt hat, falls vorhanden, ohne den Rest der Adresse
 
-Es werden keine IP-Adresse, keine Gerätedaten und keine persönlichen Informationen über die scannende Person gespeichert. Wer scannt, braucht weder ein Konto noch eine App. Wenn Sie einen dynamischen Code löschen, werden seine Scan-Einträge mit ihm gelöscht.
+Es werden keine IP-Adresse, keine Gerätedaten und keine persönlichen Informationen über die scannende Person gespeichert. Wer scannt, braucht weder ein Konto noch eine App. Wenn du einen dynamischen Code löschst, werden seine Scan-Einträge mit ihm gelöscht.
 
-Wenn unser Server das Telefon an Ihr Ziel weiterleitet, bittet er den Browser, dieser Website nicht mitzuteilen, dass der Besuch über den kurzen Link kam.
+Wenn unser Server das Telefon an dein Ziel weiterleitet, bittet er den Browser, dieser Website nicht mitzuteilen, dass der Besuch über den kurzen Link kam.
 
 ## Was jede Universal-App sendet
 
-Auf der Website zählt sie beim ersten Öffnen jedes Tages eins zur anonymen Tageszählung der Öffnungen hinzu, gesendet nach Ihrem ersten Klick oder Tastendruck. Diese Zählung enthält nur den Namen der App und die Art der Plattform („web“ auf der Website): keine Kennung, kein Konto und nichts darüber, was Sie tun. Eine Markierung „heute schon gezählt“ bleibt auf Ihrem Gerät und wird nie gesendet. Die Telefon- und Desktop-Apps senden sie nicht. Wenn Sie angemeldet sind, vermerkt die App außerdem für die Aktivitätsseite Ihres Kontos, dass Sie sie geöffnet haben. Keines von beiden enthält etwas über die Codes, die Sie erstellen oder scannen. Es gibt keine Analyse- oder Werbedienste von Drittanbietern.
+Auf der Website zählt sie beim ersten Öffnen jedes Tages eins zur anonymen Tageszählung der Öffnungen hinzu, gesendet nach deinem ersten Klick oder Tastendruck. Diese Zählung enthält nur den Namen der App und die Art der Plattform („web“ auf der Website): keine Kennung, kein Konto und nichts darüber, was du tust. Eine Markierung „heute schon gezählt“ bleibt auf deinem Gerät und wird nie gesendet. Die Telefon- und Desktop-Apps senden sie nicht. Wenn du angemeldet bist, vermerkt die App außerdem für die Aktivitätsseite deines Kontos, dass du sie geöffnet hast. Keines von beiden enthält etwas über die Codes, die du erstellst oder scannst. Es gibt keine Analyse- oder Werbedienste von Drittanbietern.
 
 ## Statische Codes sind von Natur aus privat
 
-Ein Code aus dem Tab Gestalten enthält Ihr Ziel direkt. Beim Scannen wird UNI·SIM nie berührt, es gibt für uns also nichts zu sehen oder zu zählen.`,
+Ein Code aus dem Tab Gestalten enthält dein Ziel direkt. Beim Scannen wird UNI·SIM nie berührt, es gibt für uns also nichts zu sehen oder zu zählen.`,
   },
 ]
 
