@@ -19,6 +19,8 @@ export default function SavePanel() {
   const config = useQrStore((s) => s.config)
   const applyPatch = useQrStore((s) => s.applyPatch)
   const setMode = useQrStore((s) => s.setMode)
+  const setContent = useQrStore((s) => s.setContent)
+  const setCodeType = useQrStore((s) => s.setCodeType)
 
   const [saved, setSaved] = useState<LocalDesign[]>([])
   const [busy, setBusy] = useState(false)
@@ -40,7 +42,8 @@ export default function SavePanel() {
     setError(null)
     try {
       const thumbnail = await renderThumbnailDataUrl(config)
-      const { ok, designs } = saveLocalDesign({ name: qrDisplayName(config), config, thumbnail })
+      const { contentKind, contentFields } = useQrStore.getState()
+      const { ok, designs } = saveLocalDesign({ name: qrDisplayName(config), config, thumbnail, contentKind, contentFields })
       setSaved(designs)
       if (!ok) {
         setError(designs.length > 0 ? `${t('studio.save_full')} ${t('studio.save_full_remove')}` : t('studio.save_full'))
@@ -59,7 +62,11 @@ export default function SavePanel() {
   // Restore the whole design. The stored config carries every field (including
   // any uploaded logo), so a full patch replaces the current one; jump to
   // Advanced so the restored styling is visible and editable.
+  // The "What's it for?" card follows too: left on whatever was there before,
+  // the next keystroke in it would overwrite the code just reopened.
   function onOpen(design: LocalDesign) {
+    setCodeType('qr')
+    setContent(design.contentKind ?? 'text', design.contentFields ?? {})
     applyPatch(design.config)
     setMode('advanced')
   }

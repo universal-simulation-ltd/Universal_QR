@@ -1,4 +1,5 @@
 import { DEFAULT_CONFIG, type QrConfig } from '@unisim/qr'
+import type { ContentKind } from '../stores/qrStore'
 
 // ── Saved-on-this-device QR designs ──────────────────────────────────────────
 // A free, no-account way to keep the QR codes you design in this browser and
@@ -23,6 +24,10 @@ export interface LocalDesign {
   /** Small PNG data URL rendered at save time, shown in the gallery. */
   thumbnail: string
   createdAt: string // ISO
+  /** The "What's it for?" choice and its fields, so a Wi-Fi or contact code
+   *  reopens in its own form. Absent on designs saved before these were kept. */
+  contentKind?: ContentKind
+  contentFields?: Record<string, string>
 }
 
 export function loadLocalDesigns(): LocalDesign[] {
@@ -64,6 +69,8 @@ export interface SaveDesignInput {
   name: string
   config: QrConfig
   thumbnail: string
+  contentKind?: ContentKind
+  contentFields?: Record<string, string>
 }
 
 export interface SaveDesignResult {
@@ -85,12 +92,11 @@ export function saveLocalDesign(input: SaveDesignInput): SaveDesignResult {
   )
   const entry: LocalDesign =
     dupeIdx >= 0
-      ? { ...existing[dupeIdx], name, config: input.config, thumbnail: input.thumbnail }
+      ? { ...existing[dupeIdx], ...input, name }
       : {
+          ...input,
           id: makeId(),
           name,
-          config: input.config,
-          thumbnail: input.thumbnail,
           createdAt: new Date().toISOString(),
         }
   const rest = existing.filter((_, i) => i !== dupeIdx)
