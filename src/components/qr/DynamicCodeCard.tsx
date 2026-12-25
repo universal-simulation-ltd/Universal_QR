@@ -2,7 +2,9 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { SelectCheckbox, useRevealOnOpen, useUniversal, buttonClass } from '@unisim/sdk'
 import { type QrDesign } from '@unisim/qr'
 import QrCanvas from './QrCanvas'
-import { downloadQr } from '../../lib/download'
+import { downloadQr, fileStem } from '../../lib/download'
+import { saveBlob } from '@unisim/media/save'
+import { EXPORT_DAYS, scanCsv } from '../../lib/scanExport'
 import EnlargeModal, { placeholderFromPreview, prewarmEnlarged } from './EnlargeModal'
 import BrandingControls from './BrandingControls'
 import {
@@ -89,6 +91,34 @@ export default function DynamicCodeCard({
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1600)
     } catch { /* clipboard blocked — the link is visible to copy manually */ }
+  }
+
+  const [exporting, setExporting] = useState(false)
+  const [exportFailed, setExportFailed] = useState(false)
+  async function onExportScans() {
+    if (exporting) return
+    setExporting(true)
+    setExportFailed(false)
+    try {
+      const rows = await getDailyScans(supabase, code.id, EXPORT_DAYS)
+      const csv = scanCsv(
+        {
+          day: t('dynamic.csv_day'),
+          scans: t('dynamic.csv_scans'),
+          name: t('dynamic.csv_name'),
+          link: t('dynamic.csv_link'),
+          destination: t('dynamic.csv_destination'),
+        },
+        { name: code.name?.trim() ?? '', link, destination: code.target_url },
+        rows,
+      )
+      saveBlob(new Blob([csv], { type: 'text/csv' }), `${fileStem(config.name)}-scans.csv`)
+    } catch (err) {
+      console.error(err)
+      setExportFailed(true)
+    } finally {
+      setExporting(false)
+    }
   }
 
   async function onSave() {
@@ -264,6 +294,14 @@ export default function DynamicCodeCard({
                 : t('dynamic.no_scans_yet')}
             </div>
           </div>
+          {code.scan_count > 0 && (
+            <div className="mt-2">
+              <button type="button" onClick={onExportScans} disabled={exporting} className={buttonClass('quiet', 'sm')} title={t('dynamic.export_scans_title')}>
+                {t('dynamic.export_scans')}
+              </button>
+              {exportFailed && <p role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">{t('dynamic.export_scans_failed')}</p>}
+            </div>
+          )}
         </div>
       </div>
 

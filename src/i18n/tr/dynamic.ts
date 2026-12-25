@@ -115,6 +115,14 @@ const dynamic: Messages['dynamic'] = {
   'backup_noun_one': 'yedek',
   'backup_noun_other': 'yedek',
   'confirm_delete_many_note': 'Silinen bir kodu tarayan herkes “etkin değil” sayfasıyla karşılaşır.',
+  'export_scans': 'Taramaları dışa aktar (CSV)',
+  'export_scans_title': 'Son 12 ayın günlük taramaları',
+  'export_scans_failed': 'Taramalar dışa aktarılamadı. Tekrar deneyin.',
+  'csv_day': 'Gün (UTC)',
+  'csv_scans': 'Tarama',
+  'csv_name': 'Ad',
+  'csv_link': 'Kısa bağlantı',
+  'csv_destination': 'Şu anki hedef',
 }
 
 export default dynamic

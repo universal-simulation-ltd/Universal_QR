@@ -116,6 +116,14 @@ const dynamic: Messages['dynamic'] = {
   'backup_noun_one': 'backup',
   'backup_noun_other': 'backup',
   'confirm_delete_many_note': 'Chi scansiona un codice eliminato finirà su una pagina «non attivo».',
+  'export_scans': 'Esporta le scansioni (CSV)',
+  'export_scans_title': 'Scansioni per giorno negli ultimi 12 mesi',
+  'export_scans_failed': 'Impossibile esportare le scansioni. Riprova.',
+  'csv_day': 'Giorno (UTC)',
+  'csv_scans': 'Scansioni',
+  'csv_name': 'Nome',
+  'csv_link': 'Link breve',
+  'csv_destination': 'Destinazione attuale',
 }
 
 export default dynamic

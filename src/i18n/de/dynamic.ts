@@ -115,6 +115,14 @@ const dynamic: Messages['dynamic'] = {
   'backup_noun_one': 'Sicherung',
   'backup_noun_other': 'Sicherungen',
   'confirm_delete_many_note': 'Wer einen gelöschten Code scannt, landet auf einer „Nicht aktiv“-Seite.',
+  'export_scans': 'Scans exportieren (CSV)',
+  'export_scans_title': 'Scans pro Tag der letzten 12 Monate',
+  'export_scans_failed': 'Die Scans konnten nicht exportiert werden. Versuch es noch einmal.',
+  'csv_day': 'Tag (UTC)',
+  'csv_scans': 'Scans',
+  'csv_name': 'Name',
+  'csv_link': 'Kurzlink',
+  'csv_destination': 'Aktuelles Ziel',
 }
 
 export default dynamic

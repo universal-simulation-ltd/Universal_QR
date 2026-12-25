@@ -115,6 +115,14 @@ const dynamic: Messages['dynamic'] = {
   'backup_noun_one': 'cópia de segurança',
   'backup_noun_other': 'cópias de segurança',
   'confirm_delete_many_note': 'Quem ler um código eliminado verá uma página a indicar que não está ativo.',
+  'export_scans': 'Exportar leituras (CSV)',
+  'export_scans_title': 'Leituras por dia nos últimos 12 meses',
+  'export_scans_failed': 'Não foi possível exportar as leituras. Tentar novamente.',
+  'csv_day': 'Dia (UTC)',
+  'csv_scans': 'Leituras',
+  'csv_name': 'Nome',
+  'csv_link': 'Ligação curta',
+  'csv_destination': 'Destino atual',
 }
 
 export default dynamic

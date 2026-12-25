@@ -121,4 +121,12 @@ export default {
   'backup_noun_one': 'backup', // the thing being deleted in "Delete {count} {noun}? This cannot be undone." (one)
   'backup_noun_other': 'backups', // the same, several
   'confirm_delete_many_note': 'Anyone who scans a deleted code will hit a "not active" page.', // added after "Delete 3 dynamic codes? This cannot be undone." when several codes are deleted at once
+  'export_scans': 'Export scans (CSV)',
+  'export_scans_title': 'Scans by day for the last 12 months',
+  'export_scans_failed': 'The scans could not be exported. Try again.',
+  'csv_day': 'Day (UTC)',
+  'csv_scans': 'Scans',
+  'csv_name': 'Name',
+  'csv_link': 'Short link',
+  'csv_destination': 'Destination now',
 } as const
