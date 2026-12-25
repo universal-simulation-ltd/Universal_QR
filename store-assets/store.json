@@ -5,6 +5,7 @@
   "captures": "draw",
   "layouts": "layouts.mjs",
   "css": "store.css",
+  "featureGraphic": "code-banner",
   "devices": ["iphone", "ipad", "android", "header"],
   "video": { "raw": ["01-designer", "03-enlarge", "04-shape", "06-barcode"], "hero": 1 },
   "screens": [

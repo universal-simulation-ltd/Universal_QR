@@ -51,8 +51,8 @@ export const PEEK_X = `${Math.round((100 * (CARD_CX - H / 2)) / (W - H))}%`
 const INK = '#1c1714'
 
 /** The code as SVG in module units, `q` modules of quiet zone round it. */
-function code(text, q) {
-  const qr = qrcode(0, 'H')
+function code(text, q, level = 'H', dot = 0.44, pupil = 'url(#qr-orange)') {
+  const qr = qrcode(0, level)
   qr.addData(text)
   qr.make()
   const n = qr.getModuleCount()
@@ -67,12 +67,12 @@ function code(text, q) {
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       if (!qr.isDark(r, c) || inEye(r, c) || inHole(r, c)) continue
-      dots += `<circle cx="${q + c + 0.5}" cy="${q + r + 0.5}" r="0.44"/>`
+      dots += `<circle cx="${q + c + 0.5}" cy="${q + r + 0.5}" r="${dot}"/>`
     }
   }
   const eye = (x, y) => `
     <path d="M${x + 1.6} ${y}h3.8a1.6 1.6 0 0 1 1.6 1.6v3.8a1.6 1.6 0 0 1-1.6 1.6h-3.8a1.6 1.6 0 0 1-1.6-1.6v-3.8a1.6 1.6 0 0 1 1.6-1.6zM${x + 1.9} ${y + 1}a.9 .9 0 0 0-.9 .9v3.2a.9 .9 0 0 0 .9 .9h3.2a.9 .9 0 0 0 .9-.9v-3.2a.9 .9 0 0 0-.9-.9z" fill="${INK}" fill-rule="evenodd"/>
-    <rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.8" fill="url(#qr-orange)"/>`
+    <rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.8" fill="${pupil}"/>`
   const logo = hole - 1
   return {
     size,
@@ -143,3 +143,75 @@ export const LAYOUTS = {
   'code-header-back': (ctx, t, caps) => codeHeader(ctx, t, caps, 'back'),
   'code-header-front': (ctx, t, caps) => codeHeader(ctx, t, caps, 'front'),
 }
+
+/**
+ * code-banner: Play's 1024×500 feature graphic. The whole banner is a code,
+ * and the words sit where the app puts your logo: in the space cleared in the
+ * middle. Each corner is styled another way the app can style one (squares,
+ * dots, diamonds), and the fourth is a real code that opens the app's page,
+ * so anyone who tries to scan the banner gets somewhere. No phone, and centred,
+ * unlike the other apps' graphics (store-listings README §7).
+ * The real code is small, so it has fewer, fuller dots and darker corner centres
+ * than the header's: with the bright orange, ZXing missed it at full size.
+ */
+const CELL = 20, COLS = 51, ROWS = 25, OX = 2
+const LOOKS = {
+  square: { ink: '#1c1714', dot: '#f06a00' },
+  dot: { ink: '#0b7a75', dot: '#0b7a75' },
+  diamond: { ink: '#b4235a', dot: '#b4235a' },
+  plain: { ink: '#e8650a', dot: '#e8650a' },
+}
+// The corner squares run off the banner's edges on purpose: whole, a reader
+// locks on to them instead of the real code. Look, left, top (FIND px square).
+const FIND = 210, BLEED = 45
+const FINDERS = [['square', -BLEED, -BLEED], ['dot', 1024 - FIND + BLEED, -BLEED], ['diamond', -BLEED, 500 - FIND + BLEED]]
+
+function bannerCode() {
+  const X = (c) => OX + c * CELL, Y = (r) => r * CELL
+  // A fixed scatter, about half dark as in a real code.
+  const dark = (r, c) => { let h = (r * 374761393 + c * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) & 255) < 122 }
+  const near = (r, c) => (c < COLS / 2 ? (r < 12.5 ? 'square' : 'diamond') : (r < 12.5 ? 'dot' : 'plain'))
+  const clear = (r, c) =>
+    FINDERS.some(([, x, y]) => X(c) + CELL > x - 12 && X(c) < x + FIND + 12 && Y(r) + CELL > y - 12 && Y(r) < y + FIND + 12) || // finders and their gap
+    (c >= 38 && r >= 13) || // the real code
+    (c >= 10 && c <= 40 && r >= 3 && r <= 21) // the words
+  let out = ''
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (!dark(r, c) || clear(r, c)) continue
+      const look = near(r, c), x = X(c), y = Y(r), f = LOOKS[look].ink, m = CELL / 2
+      out += look === 'square' ? `<rect x="${x}" y="${y}" width="${CELL + 0.3}" height="${CELL + 0.3}" fill="${f}"/>`
+        : look === 'dot' ? `<circle cx="${x + m}" cy="${y + m}" r="8.8" fill="${f}"/>`
+        : look === 'diamond' ? `<path d="M${x + m} ${y}l${m} ${m}l${-m} ${m}l${-m} ${-m}z" fill="${f}"/>`
+        : `<rect x="${x + 1}" y="${y + 1}" width="${CELL - 2}" height="${CELL - 2}" rx="6" fill="${f}"/>`
+    }
+  }
+  const radius = { square: [0, 0, 0], dot: [0.5, 0.5, 0.5], diamond: [0.31, 0.28, 0.27] }
+  const m = FIND / 7
+  for (const [look, x, y] of FINDERS) {
+    const { ink, dot } = LOOKS[look]
+    const box = (inset, k, fill) => { const w = FIND - 2 * inset * m; return `<rect x="${x + inset * m}" y="${y + inset * m}" width="${w}" height="${w}" rx="${w * k}" fill="${fill}"/>` }
+    const [a, b, d] = radius[look]
+    out += box(0, a, ink) + box(1, b, '#fbf7f0') + box(2, d, dot)
+  }
+  return `<svg class="qb-code" viewBox="0 0 1024 500" aria-hidden="true">${out}</svg>`
+}
+
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+
+function codeBanner(app, t, { strings }) {
+  const head = strings['01-hero'].headline.map((l) => l.replace(/\*/g, ''))
+  const ems = (l) => [...l].reduce((n, c) => n + (/[iltrfjI .,’]/.test(c) ? 0.33 : /[mwMW]/.test(c) ? 0.88 : 0.6), 0)
+  const size = Math.min(82, Math.round(510 / Math.max(...head.map(ems))))
+  return `<div class="qb">
+    ${bannerCode()}
+    <div class="qb-words">
+      <div class="qb-name"><img src="/icon.png" alt=""><span>${escHtml(app)}</span></div>
+      <div class="qb-head" style="font-size:${size}px"><div>${escHtml(head[0])}</div><div class="look">${escHtml(head[1])}</div></div>
+      <div class="qb-sub">${t.tagline.map(escHtml).join('<br>')}</div>
+    </div>
+    <div class="qb-real">${code(URL, 3, 'M', 0.5, '#c2410c').svg}</div>
+  </div>`
+}
+
+export const FEATURE_GRAPHICS = { 'code-banner': codeBanner }
