@@ -38,6 +38,8 @@ const atLimit = () => getT()('dynamic.at_limit')
 const atLimitMakeRoom = () =>
   getT()('dynamic.at_limit_make_room')
 
+class IconMissing extends Error {}
+
 // The "Dynamic" tab — a hosted feature that needs a Universal ID. A dynamic code encodes a short
 // redirect the owner can re-point later, and every scan is counted. Each live
 // code holds one token (the org's free "Everyday" token first, then a purchased
@@ -70,7 +72,13 @@ export default function DynamicStudio() {
     if (!orgIconUrl) { setOrgIcon(null); return }
     let alive = true
     fetch(orgIconUrl)
-      .then((r) => r.blob())
+      .then((r) => {
+        // A company logo that has since been removed answers 404 with a short
+        // error page. That is no icon: read as one, it went into the middle of
+        // the code (and into its saved design) as a broken picture.
+        if (!r.ok) throw new IconMissing()
+        return r.blob()
+      })
       .then((blob) => new Promise<string>((res, rej) => {
         const fr = new FileReader()
         fr.onload = () => res(String(fr.result))
@@ -82,7 +90,8 @@ export default function DynamicStudio() {
       // in full on every row and every list query rather than just on screen.
       .then((d) => downscaleDataUrl(d))
       .then((d) => { if (alive) setOrgIcon(d) })
-      .catch(() => { if (alive) setOrgIcon(orgIconUrl) }) // CORS-blocked: fall back to the URL
+      // CORS-blocked: fall back to the URL. A missing file: the UNI·SIM mark.
+      .catch((err) => { if (alive) setOrgIcon(err instanceof IconMissing ? null : orgIconUrl) })
     return () => { alive = false }
   }, [orgIconUrl])
 
