@@ -3,6 +3,7 @@ import QRCodeStyling from 'qr-code-styling'
 import { useQrStore } from '../../stores/qrStore'
 import { buildQrOptions, cornerStampGeometry, qrDisplayName, showsCornerMark } from '@unisim/qr'
 import { composeShapedCanvas, fillsWholeImage } from '@unisim/qr'
+import { forRender } from '../../lib/qrPayload'
 import { UNISIM_MARK } from '@unisim/qr'
 import EnlargeModal, { placeholderFromPreview, prewarmEnlarged } from './EnlargeModal'
 import { contentSummary } from './Controls'
@@ -66,7 +67,7 @@ export default function QrPreview({ compact = false }: { compact?: boolean } = {
   // QR flashing up oversized and then snapping into the plate, made worse by
   // `qr-pop` fading the wrong frame in over 320 ms.
   useEffect(() => {
-    qrRef.current = new QRCodeStyling(buildQrOptions(config))
+    qrRef.current = new QRCodeStyling(buildQrOptions(forRender(config)))
     return () => {
       qrRef.current = null
     }
@@ -100,14 +101,14 @@ export default function QrPreview({ compact = false }: { compact?: boolean } = {
         holderRef.current.innerHTML = ''
         qrRef.current.append(holderRef.current)
       }
-      qrRef.current?.update(buildQrOptions(config))
+      qrRef.current?.update(buildQrOptions(forRender(config)))
       const canvas = holderRef.current?.querySelector('canvas')
       if (canvas) style(canvas)
       return
     }
 
     let cancelled = false
-    composeShapedCanvas(config, config.size)
+    composeShapedCanvas(forRender(config), config.size)
       .then((canvas) => {
         if (cancelled || !holderRef.current) return
         canvas.dataset.composed = 'true'

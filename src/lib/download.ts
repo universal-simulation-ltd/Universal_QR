@@ -4,6 +4,7 @@ import { composeShapedCanvas, composeShapedSvg } from '@unisim/qr'
 import { UNISIM_MARK } from '@unisim/qr'
 import { saveBlob } from '@unisim/media/save'
 import { getT } from '../i18n'
+import { forRender } from './qrPayload'
 
 /** Slugify the QR's name into a safe filename stem. */
 export function fileStem(name: string): string {
@@ -94,7 +95,8 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 /** Render `config` to a small PNG data URL for a saved-design gallery thumbnail.
  *  Scales the quiet-zone margin down with the size so the thumbnail framing
  *  matches the full-size preview. */
-export async function renderThumbnailDataUrl(config: QrConfig, size = 160): Promise<string> {
+export async function renderThumbnailDataUrl(design: QrConfig, size = 160): Promise<string> {
+  const config = forRender(design)
   if (config.frameShape !== 'square') {
     // Shaped designs go through the composer, or the gallery thumbnail would
     // show a plain square code that the saved design is not.
@@ -173,10 +175,12 @@ const MIME: Record<Exclude<ExportFormat, 'svg'>, string> = {
  *  baked in so it matches the live preview), plus the download filename.
  *  Shared by `downloadQr` and the "Hosted by UNI·SIM" cloud store. */
 export async function renderQrBlob(
-  config: QrConfig,
+  design: QrConfig,
   format: ExportFormat,
 ): Promise<{ blob: Blob; fileName: string; contentType: string }> {
-  const stem = fileStem(qrDisplayName(config))
+  // The name comes from the text as typed; the modules get its UTF-8 bytes.
+  const stem = fileStem(qrDisplayName(design))
+  const config = forRender(design)
 
   // ── Shaped plate (circle / hexagon / star / …) ──────────────────────────
   // Handled first and completely separately. 'square' below is the original
@@ -287,7 +291,8 @@ export async function downloadQr(config: QrConfig, format: ExportFormat): Promis
 
 /** Copy the rendered QR (PNG, with corner stamp) to the clipboard. Returns
  *  false when the browser blocks clipboard image writes. */
-export async function copyQrToClipboard(config: QrConfig): Promise<boolean> {
+export async function copyQrToClipboard(design: QrConfig): Promise<boolean> {
+  const config = forRender(design)
   if (!navigator.clipboard || typeof ClipboardItem === 'undefined') return false
 
   if (config.frameShape !== 'square') {

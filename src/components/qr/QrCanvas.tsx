@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { renderQrCanvas, type QrDesign } from '@unisim/qr'
+import { forRender } from '../../lib/qrPayload'
 
 // A QR code drawn the way it will actually export — shaped plate, decoration
 // and corner stamp included.
@@ -43,7 +44,7 @@ export default function QrCanvas({
 
   useEffect(() => {
     let cancelled = false
-    renderQrCanvas({ ...config, size, margin }, size)
+    renderQrCanvas(forRender({ ...config, size, margin }), size)
       .then((canvas) => {
         // Several renders can be in flight; the last to FINISH is not
         // necessarily the last one asked for.

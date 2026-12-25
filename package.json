@@ -19,6 +19,7 @@
     "test:link-check": "node --experimental-strip-types scripts/linkCheck.test.mjs",
     "test:theme": "node --experimental-strip-types scripts/theme.test.mjs",
     "test:scan-result": "node --experimental-strip-types scripts/scanResult.test.mjs",
+    "test:qr-payload": "node --experimental-strip-types scripts/qrPayload.test.mjs",
     "test:informal-address": "node --test scripts/informalAddress.test.mjs",
     "electron": "electron .",
     "dist": "npm run build:desktop && electron-builder",
