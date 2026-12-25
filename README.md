@@ -64,6 +64,11 @@ Part of the [Universal Apps](https://opensource.unisim.co.uk) suite by
   what exports
 - **Export** — download as **PNG, SVG, JPEG or WebP**, or copy the PNG straight
   to your clipboard
+- **Many codes from a spreadsheet** (choose a CSV file or paste cells, one code
+  per row in the design on screen, saved together as a ZIP, each one read back)
+- **Saved designs** (kept on your device, with a backup file you can restore
+  from)
+- Accented and non-Latin text is stored as UTF-8, so it scans as typed
 
 ### Barcodes — 1D retail and shipping codes
 
@@ -108,6 +113,7 @@ they need somewhere to live in order to redirect and to count scans.
   never changes
 - **Scan analytics** — a total scan count, the time of the last scan, and a
   30-day sparkline per code
+- **Export scans** (a CSV file of one code's scans by day)
 - **Branded by default** — dynamic codes pick up your organisation's colour and
   icon automatically, with per-field overrides if you want something else
 - **Sign-in required** — codes are held against your
