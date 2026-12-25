@@ -20,6 +20,7 @@
     "test:theme": "node --experimental-strip-types scripts/theme.test.mjs",
     "test:scan-result": "node --experimental-strip-types scripts/scanResult.test.mjs",
     "test:qr-payload": "node --experimental-strip-types scripts/qrPayload.test.mjs",
+    "test:spreadsheet": "node --experimental-strip-types scripts/spreadsheet.test.mjs",
     "test:design-file": "node --experimental-strip-types scripts/designFile.test.mjs",
     "test:informal-address": "node --test scripts/informalAddress.test.mjs",
     "electron": "electron .",

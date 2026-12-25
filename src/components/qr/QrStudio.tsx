@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ChipToggle, isNativeShell, useDefaultView, useFileDrop, buttonClass } from '@unisim/sdk'
 import Controls, { ContentCard, UnisimMarkToggle, logoPickerLabel, presetLabel } from './Controls'
 import QrPreview from './QrPreview'
@@ -12,6 +12,9 @@ import { saveBlob } from '@unisim/media/save'
 import { DEFAULT_CONFIG, PRESETS, type ExportFormat, type QrConfig } from '@unisim/qr'
 import { barcodeFileStem, renderBarcodeToSvg, symbologyById } from '../../lib/barcode'
 import { useT, type MessageKey } from '../../i18n'
+
+// Loaded when asked for: it brings the ZIP writer and the reader with it.
+const BulkDialog = lazy(() => import('./BulkDialog'))
 
 // Which config keys count as "branding has been customised" — used to decide
 // whether to nudge the user towards the Branding tab (see ModeToggle). The
@@ -102,6 +105,7 @@ export default function QrStudio() {
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [bulkOpen, setBulkOpen] = useState(false)
 
   const codeType = useQrStore((s) => s.codeType)
   const symbology = useQrStore((s) => s.barcodeSymbology)
@@ -270,11 +274,21 @@ export default function QrStudio() {
                     : t('studio.scan_test_hint')}
               </p>
             </div>
+            {!isBarcode && (
+              <button type="button" onClick={() => setBulkOpen(true)} className={`${buttonClass()} w-full`}>
+                {t('studio.bulk_open')}
+              </button>
+            )}
           </div>
         </div>
       </div>
 
       <HostedStoreDialog />
+      {bulkOpen && (
+        <Suspense fallback={null}>
+          <BulkDialog onClose={() => setBulkOpen(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }
