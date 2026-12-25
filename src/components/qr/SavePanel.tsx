@@ -193,7 +193,7 @@ export default function SavePanel() {
             // controls of their own.
             <li
               key={design.id}
-              className="u-box u-box--orbit u-box--row flex items-center gap-2 bg-slate-50 p-2 sm:gap-3 dark:bg-slate-800"
+              className="u-box u-box--orbit u-box--row flex flex-wrap items-center justify-end gap-2 bg-slate-50 p-2 sm:gap-3 dark:bg-slate-800"
             >
               <SelectCheckbox
                 checked={sel.has(design.id)}
@@ -203,7 +203,7 @@ export default function SavePanel() {
               <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center overflow-hidden rounded bg-white ring-1 ring-slate-200 dark:ring-slate-600">
                 {design.thumbnail && <img src={design.thumbnail} alt="" className="h-full w-full object-contain" />}
               </span>
-              <span className="min-w-0 flex-1">
+              <span className="min-w-[7rem] flex-1">
                 <span className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200">
                   {design.name || t('studio.untitled_design')}
                 </span>
