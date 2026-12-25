@@ -125,5 +125,16 @@ export default {
   'remove_saved_design_aria': 'Remove saved design', // screen-reader label of Remove when the design has no name
   'select_aria': 'Select {name}', // screen-reader label of a row's tick box (select several, then Delete selected); {name} is the saved code's name
   'design_noun_one': 'QR code', // the thing being deleted in "Delete {count} {noun}? This cannot be undone." (one)
-  'design_noun_other': 'QR codes', // the same, several
+  'design_noun_other': 'QR codes', // the same, several,
+  'backup_file': 'Back up to a file',
+  'restore_file': 'Restore from a file',
+  'restored_one': '{count} design restored.',
+  'restored_other': '{count} designs restored.',
+  'restore_none': 'Nothing new in that file.',
+  'restore_skipped_one': '{count} was already here.',
+  'restore_skipped_other': '{count} were already here.',
+  'restore_unreadable_one': '{count} entry could not be read.',
+  'restore_unreadable_other': '{count} entries could not be read.',
+  'restore_bad': 'That is not a Universal QR backup file.',
+  'restore_full': 'Not restored: there is not enough room for those designs. Your saved designs are unchanged.',
 } as const

@@ -120,6 +120,17 @@ const studio: Messages['studio'] = {
   'select_aria': '{name} seç',
   'design_noun_one': 'QR kod',
   'design_noun_other': 'QR kod',
+  'backup_file': 'Dosyaya yedekle',
+  'restore_file': 'Dosyadan geri yükle',
+  'restored_one': '{count} tasarım geri yüklendi.',
+  'restored_other': '{count} tasarım geri yüklendi.',
+  'restore_none': 'O dosyada yeni bir şey yok.',
+  'restore_skipped_one': '{count} tanesi zaten buradaydı.',
+  'restore_skipped_other': '{count} tanesi zaten buradaydı.',
+  'restore_unreadable_one': '{count} kayıt okunamadı.',
+  'restore_unreadable_other': '{count} kayıt okunamadı.',
+  'restore_bad': 'Bu bir Universal QR yedek dosyası değil.',
+  'restore_full': 'Geri yüklenmedi: bu tasarımlar için yeterli yer yok. Kayıtlı tasarımlarınız değişmedi.',
 }
 
 export default studio

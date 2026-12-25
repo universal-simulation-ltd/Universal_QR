@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Chip, SelectCheckbox, SelectionBar, buttonClass, useSelection } from '@unisim/sdk'
 import { useQrStore } from '../../stores/qrStore'
 import { qrDisplayName } from '@unisim/qr'
@@ -7,8 +7,11 @@ import {
   loadLocalDesigns,
   saveLocalDesign,
   removeLocalDesigns,
+  restoreLocalDesigns,
   type LocalDesign,
 } from '../../lib/localDesigns'
+import { backupText, readBackup } from '../../lib/designFile'
+import { saveBlob } from '@unisim/media/save'
 import { useT } from '../../i18n'
 
 // Free, no-account "Save to this device" — keep the QR codes you design in this
@@ -26,6 +29,8 @@ export default function SavePanel() {
   const [busy, setBusy] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [restored, setRestored] = useState<string | null>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
 
   const hasData = config.data.trim().length > 0
   // Tick boxes on the saved list: select several, then Delete selected.
@@ -71,6 +76,40 @@ export default function SavePanel() {
     setMode('advanced')
   }
 
+  function onBackUp() {
+    const day = new Date().toISOString().slice(0, 10)
+    saveBlob(
+      new Blob([backupText(loadLocalDesigns())], { type: 'application/json' }),
+      `universal-qr-designs-${day}.json`,
+    )
+  }
+
+  async function onRestore(file: File | undefined) {
+    if (!file) return
+    setError(null)
+    setRestored(null)
+    try {
+      const backup = readBackup(await file.text())
+      if (!backup) {
+        setError(t('studio.restore_bad'))
+        return
+      }
+      const { ok, designs, added, skipped } = restoreLocalDesigns(backup.designs)
+      setSaved(designs)
+      if (!ok) {
+        setError(t('studio.restore_full'))
+        return
+      }
+      const said = [added > 0 ? t.plural('studio.restored', added) : t('studio.restore_none')]
+      if (added > 0 && skipped > 0) said.push(t.plural('studio.restore_skipped', skipped))
+      if (backup.unreadable > 0) said.push(t.plural('studio.restore_unreadable', backup.unreadable))
+      setRestored(said.join(' '))
+    } catch (err) {
+      console.error(err)
+      setError(t('studio.restore_bad'))
+    }
+  }
+
   // One Remove and Delete selected share the same removal. The single Remove
   // has never asked first; Delete selected asks (the SelectionBar's confirm).
   function onRemove(ids: string[]) {
@@ -112,6 +151,29 @@ export default function SavePanel() {
               : t('studio.save_to_device')}
       </button>
 
+      <div className="flex flex-wrap gap-2">
+        {saved.length > 0 && (
+          <button type="button" onClick={onBackUp} className={buttonClass('quiet', 'sm')}>
+            {t('studio.backup_file')}
+          </button>
+        )}
+        <button type="button" onClick={() => fileRef.current?.click()} className={buttonClass('quiet', 'sm')}>
+          {t('studio.restore_file')}
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          onChange={(e) => {
+            void onRestore(e.target.files?.[0])
+            // So the same file can be chosen again.
+            e.target.value = ''
+          }}
+        />
+      </div>
+
+      {restored && <p role="status" className="text-sm text-slate-600 dark:text-slate-300">{restored}</p>}
       {error && <p role="alert" className="text-sm text-rose-600 dark:text-rose-400">{error}</p>}
 
       {saved.length > 0 && (
@@ -139,7 +201,7 @@ export default function SavePanel() {
                 label={t('studio.select_aria', { name: design.name || t('studio.untitled_design') })}
               />
               <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center overflow-hidden rounded bg-white ring-1 ring-slate-200 dark:ring-slate-600">
-                <img src={design.thumbnail} alt="" className="h-full w-full object-contain" />
+                {design.thumbnail && <img src={design.thumbnail} alt="" className="h-full w-full object-contain" />}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200">

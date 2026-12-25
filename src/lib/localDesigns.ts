@@ -1,5 +1,6 @@
 import { DEFAULT_CONFIG, type QrConfig } from '@unisim/qr'
 import type { ContentKind } from '../stores/qrStore'
+import { mergeDesigns } from './designFile.ts'
 
 // ── Saved-on-this-device QR designs ──────────────────────────────────────────
 // A free, no-account way to keep the QR codes you design in this browser and
@@ -101,17 +102,33 @@ export function saveLocalDesign(input: SaveDesignInput): SaveDesignResult {
         }
   const rest = existing.filter((_, i) => i !== dupeIdx)
   const designs = [entry, ...rest]
+  return persistWithRoom(designs) ? { ok: true, designs } : { ok: false, designs: existing }
+}
+
+/** Store a longer list, or change nothing and answer false when it won't fit. */
+function persistWithRoom(designs: LocalDesign[]): boolean {
   try {
     // Spaces after the JSON are ignored when it is read back, so this first write
     // only succeeds if the list fits with the headroom to spare. The second one
     // hands the headroom back.
     localStorage.setItem(KEY, JSON.stringify(designs) + ' '.repeat(HEADROOM))
     persist(designs)
-    return { ok: true, designs }
+    return true
   } catch (err) {
-    if (isQuotaError(err)) return { ok: false, designs: existing }
+    if (isQuotaError(err)) return false
     throw err
   }
+}
+
+/** Add the designs from a backup file. All of them or none: when they do not
+ *  fit, the stored list is left as it was. */
+export function restoreLocalDesigns(
+  incoming: LocalDesign[],
+): SaveDesignResult & { added: number; skipped: number } {
+  const existing = loadLocalDesigns()
+  const { designs, added, skipped } = mergeDesigns(existing, incoming, makeId)
+  if (added > 0 && !persistWithRoom(designs)) return { ok: false, designs: existing, added: 0, skipped }
+  return { ok: true, designs, added, skipped }
 }
 
 export function removeLocalDesign(id: string): LocalDesign[] {

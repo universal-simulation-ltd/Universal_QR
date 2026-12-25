@@ -120,6 +120,17 @@ const studio: Messages['studio'] = {
   'select_aria': 'Selecionar {name}',
   'design_noun_one': 'código QR',
   'design_noun_other': 'códigos QR',
+  'backup_file': 'Guardar cópia num ficheiro',
+  'restore_file': 'Restaurar de um ficheiro',
+  'restored_one': '{count} criação restaurada.',
+  'restored_other': '{count} criações restauradas.',
+  'restore_none': 'Não há nada novo nesse ficheiro.',
+  'restore_skipped_one': '{count} já cá estava.',
+  'restore_skipped_other': '{count} já cá estavam.',
+  'restore_unreadable_one': 'Não foi possível ler {count} entrada.',
+  'restore_unreadable_other': 'Não foi possível ler {count} entradas.',
+  'restore_bad': 'Esse ficheiro não é uma cópia de segurança do Universal QR.',
+  'restore_full': 'Nada restaurado: não há espaço suficiente para essas criações. As criações guardadas não mudaram.',
 }
 
 export default studio
