@@ -29,7 +29,7 @@
     ],
     "caption": "Cole uma ligação e confirme que responde",
     "chips": [
-      "Testar ligação",
+      "Verificar ligação",
       "PNG",
       "SVG",
       "JPEG",
@@ -57,7 +57,7 @@
     "caption": "Do quadrado à estrela, com cantos a condizer",
     "chips": [
       "Círculo",
-      "Quadrado arredondado",
+      "Superelipse",
       "Hexágono",
       "Estrela",
       "Pontos",

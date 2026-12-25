@@ -29,7 +29,7 @@
     ],
     "caption": "Collez un lien et vérifiez qu’il répond",
     "chips": [
-      "Tester le lien",
+      "Vérifier le lien",
       "PNG",
       "SVG",
       "JPEG",
@@ -58,7 +58,7 @@
     "caption": "Du carré à l’étoile, avec des coins assortis",
     "chips": [
       "Cercle",
-      "Carré arrondi",
+      "Superellipse",
       "Hexagone",
       "Étoile",
       "Points",

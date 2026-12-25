@@ -5,8 +5,8 @@
       "*dein Look.*"
     ],
     "sub": {
-      "phone": "Deine Farben, dein Logo, deine Form –\nlive auf dem Handy, während du tippst.",
-      "ipad": "Deine Farben, dein Logo, deine Form –\nlive auf dem iPad, während du tippst."
+      "phone": "Deine Farben, dein Logo, deine Form,\nlive auf dem Handy, während du tippst.",
+      "ipad": "Deine Farben, dein Logo, deine Form,\nlive auf dem iPad, während du tippst."
     }
   },
   "02-hero": {
@@ -18,7 +18,7 @@
       "Dein Logo",
       "Farbverläufe",
       "Kreis, Sechseck, Stern",
-      "Wi-Fi-Codes"
+      "WLAN-Codes"
     ],
     "sub": "Entwickelt von James Markey MBE\nund dem UNI·SIM-Team"
   },
@@ -29,7 +29,7 @@
     ],
     "caption": "Link einfügen und prüfen, ob er antwortet",
     "chips": [
-      "Link testen",
+      "Link prüfen",
       "PNG",
       "SVG",
       "JPEG",
@@ -41,7 +41,7 @@
       "Deine Farben,",
       "dein Logo"
     ],
-    "caption": "Module hinter dem Logo entfernt – der Code bleibt scannbar",
+    "caption": "Module hinter dem Logo entfernt: der Code bleibt scannbar",
     "chips": [
       "Logo",
       "Farben",
@@ -66,12 +66,12 @@
   },
   "06-wifi": {
     "headline": [
-      "Wi-Fi für",
+      "WLAN für",
       "deine Gäste"
     ],
     "caption": "Scannen und verbinden, ohne Passwort einzutippen",
     "chips": [
-      "Wi-Fi",
+      "WLAN",
       "E-Mail",
       "Telefon",
       "SMS",

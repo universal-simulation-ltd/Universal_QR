@@ -29,7 +29,7 @@
     ],
     "caption": "Bir bağlantı yapıştırın, yanıt verdiğini test edin",
     "chips": [
-      "Bağlantı testi",
+      "Bağlantı kontrolü",
       "PNG",
       "SVG",
       "JPEG",
@@ -57,7 +57,7 @@
     "caption": "Kareden yıldıza, uyumlu köşelerle",
     "chips": [
       "Daire",
-      "Yuvarlak kare",
+      "Süperelips",
       "Altıgen",
       "Yıldız",
       "Noktalar",
