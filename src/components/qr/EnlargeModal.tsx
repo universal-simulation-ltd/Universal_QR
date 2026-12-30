@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Capacitor } from '@capacitor/core'
 import type { QrConfig } from '@unisim/qr'
 import { qrDisplayName } from '@unisim/qr'
 import { enlargedPngDataUrl } from '../../lib/download'
@@ -196,9 +197,12 @@ export default function EnlargeModal({
         <p className="mt-1 text-xs text-white/70">
           {t('studio.scan_trouble')}
         </p>
-        <p className="mt-1 text-xs text-white/70">
-          {t('studio.press_to_save')}
-        </p>
+        {/* Android's app has no press-and-hold menu on a picture. */}
+        {Capacitor.getPlatform() !== 'android' && (
+          <p className="mt-1 text-xs text-white/70">
+            {t('studio.press_to_save')}
+          </p>
+        )}
       </div>
     </div>,
     document.body,
