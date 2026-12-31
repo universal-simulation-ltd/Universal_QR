@@ -9,7 +9,7 @@ const controls: Messages['controls'] = {
 
   // ── Style presets ──────────────────────────────────────────────────────
   presets_title: 'Stilvorlagen',
-  presets_desc: 'Ein Ausgangspunkt – passe unten alles nach Belieben an.',
+  presets_desc: 'Ein Ausgangspunkt: passe unten alles nach Belieben an.',
   // Preset names, on chips — keep short, one word
   preset_classic: 'Klassisch',
   preset_rounded: 'Rund',
@@ -35,19 +35,19 @@ const controls: Messages['controls'] = {
   // Contrast warnings (amber box under the colours)
   contrast_inverted_background_title: 'Helle Module auf dunklem Hintergrund.',
   contrast_inverted_background_body:
-    'Der QR-Standard sieht es umgekehrt vor, und strenge Lesegeräte lehnen einen invertierten Code rundweg ab – der Tab „Scannen“ dieser App gehört dazu. Die meisten Handykameras kommen damit zurecht, aber tausche die beiden Farben, wenn der Code überall funktionieren muss.',
+    'Der QR-Standard sieht es umgekehrt vor, und strenge Lesegeräte lehnen einen invertierten Code rundweg ab. Der Tab „Scannen“ dieser App gehört dazu. Die meisten Handykameras kommen damit zurecht, aber tausche die beiden Farben, wenn der Code überall funktionieren muss.',
   contrast_inverted_star_title: 'Helle Module auf dunklem Stern.',
   contrast_inverted_star_body:
-    'Der QR-Standard sieht es umgekehrt vor, und strenge Lesegeräte lehnen einen invertierten Code rundweg ab – der Tab „Scannen“ dieser App gehört dazu. Die meisten Handykameras kommen damit zurecht, aber mach die Module dunkler oder den Stern dahinter heller, wenn der Code überall funktionieren muss.',
+    'Der QR-Standard sieht es umgekehrt vor, und strenge Lesegeräte lehnen einen invertierten Code rundweg ab. Der Tab „Scannen“ dieser App gehört dazu. Die meisten Handykameras kommen damit zurecht, aber mach die Module dunkler oder den Stern dahinter heller, wenn der Code überall funktionieren muss.',
   contrast_low_star_title: 'Wenig Kontrast zwischen den Modulen und dem Stern dahinter.',
   contrast_low_star_body:
-    '{ratio}:1, wo ein Lesegerät mindestens {min}:1 erwartet. Der Stern liegt unter dem größten Teil des Codes und ist für einen Scanner daher der Hintergrund – egal wie hell die Seite drumherum ist. Mach den Stern heller oder die Module dunkler.',
+    '{ratio}:1, wo ein Lesegerät mindestens {min}:1 erwartet. Der Stern liegt unter dem größten Teil des Codes und ist für einen Scanner daher der Hintergrund, egal wie hell die Seite drumherum ist. Mach den Stern heller oder die Module dunkler.',
   contrast_low_modules_title: 'Wenig Kontrast zwischen den Modulen und dem Hintergrund.',
   contrast_low_modules_body:
     '{ratio}:1, wo ein Lesegerät mindestens {min}:1 erwartet. So knappe Codes lassen sich oft auf dem Bildschirm scannen, versagen dann aber gedruckt oder aus der Entfernung. Mach die Modulfarbe dunkler oder den Hintergrund heller.',
   contrast_low_corners_title: 'Wenig Kontrast zwischen den Ecken und dem Hintergrund.',
   contrast_low_corners_body:
-    '{ratio}:1, wo ein Lesegerät mindestens {min}:1 erwartet. Ein Scanner sucht zuerst die drei Eckquadrate, bevor er irgendetwas anderes liest – zu wenig Kontrast ist hier also am riskantesten. Mach die Eckfarbe dunkler oder den Hintergrund heller.',
+    '{ratio}:1, wo ein Lesegerät mindestens {min}:1 erwartet. Ein Scanner sucht zuerst die drei Eckquadrate, bevor er irgendetwas anderes liest: zu wenig Kontrast ist hier also am riskantesten. Mach die Eckfarbe dunkler oder den Hintergrund heller.',
 
   // ── Shape & size ───────────────────────────────────────────────────────
   shape_title: 'Form & Größe',
@@ -65,9 +65,9 @@ const controls: Messages['controls'] = {
   star_placement_behind: 'Stern dahinter',
   star_colour: 'Sternfarbe',
   star_behind_desc:
-    'Der Stern liegt als Hintergrund hinter dem Code, und seine Zacken ragen rundherum hervor – der Look des QR-Sterns in Universal PDF. Der Code wird über den Stern gezeichnet, statt zwischen seine Zacken gequetscht zu werden. Er ist daher etwa anderthalbmal so groß wie dasselbe Design mit „Im Stern“ und entsprechend leichter zu scannen. In dieser Anordnung gibt es keinen Ring, den eine Verzierung füllen könnte, daher wird sie nicht angeboten.',
+    'Der Stern liegt als Hintergrund hinter dem Code, und seine Zacken ragen rundherum hervor: Der Look des QR-Sterns in Universal PDF. Der Code wird über den Stern gezeichnet, statt zwischen seine Zacken gequetscht zu werden. Er ist daher etwa anderthalbmal so groß wie dasselbe Design mit „Im Stern“ und entsprechend leichter zu scannen. In dieser Anordnung gibt es keinen Ring, den eine Verzierung füllen könnte, daher wird sie nicht angeboten.',
   star_inside_desc:
-    'Der Code sitzt im Stern und überschreitet nie seine Kanten. So bleibt der Stern ganz, allerdings auf Kosten eines viel kleineren Codes – die fünf Kerben schneiden in jede Seite des Quadrats, das hineinpasst.',
+    'Der Code sitzt im Stern und überschreitet nie seine Kanten. So bleibt der Stern ganz, allerdings auf Kosten eines viel kleineren Codes: Die fünf Kerben schneiden in jede Seite des Quadrats, das hineinpasst.',
   decoration: 'Verzierung',
   // Decoration buttons — keep short, one word
   decor_none: 'Keine',
@@ -77,17 +77,17 @@ const controls: Messages['controls'] = {
   decoration_matches_hint: 'Schalte es aus, um der Verzierung eine eigene Farbe zu geben.',
   decoration_colour: 'Farbe der Verzierung',
   decoration_on_note:
-    'Die Verzierung füllt den Raum, den die Form um den Code lässt – und braucht diesen Raum, daher wird der Code kleiner gezeichnet. Exportiere größer als sonst und teste das Scannen vor dem Druck. Sie liegt außerhalb des Codes, ihre Farbe ist also frei wählbar – es gibt keine Kontrastregel zu beachten.',
+    'Die Verzierung füllt den Raum, den die Form um den Code lässt, und braucht diesen Raum, daher wird der Code kleiner gezeichnet. Exportiere größer als sonst und teste das Scannen vor dem Druck. Sie liegt außerhalb des Codes, ihre Farbe ist also frei wählbar: Es gibt keine Kontrastregel zu beachten.',
   decoration_off_note:
     'Füllt den Raum, den eine geformte Grundfläche um den Code lässt. Wählst du eine aus, wird ein quadratischer Code zum Kreis, da eine quadratische Grundfläche keinen Raum zum Füllen hat.',
   // How much of the image the code fills on a shaped plate
-  frame_note_rounded: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – der Rest ist das abgerundete Quadrat um ihn herum.',
-  frame_note_circle: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – der Rest ist der Kreis um ihn herum.',
-  frame_note_squircle: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – der Rest ist die Squircle-Form um ihn herum.',
-  frame_note_hexagon: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – der Rest ist das Sechseck um ihn herum.',
-  frame_note_star: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – der Rest ist der Stern um ihn herum.',
-  frame_note_star_behind: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px) – die Zacken des Sterns ragen um ihn herum hervor.',
-  frame_note_never_trimmed: 'Der Code wird nie auf die Form zugeschnitten – dann ließe er sich nicht mehr scannen.',
+  frame_note_rounded: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Der Rest ist das abgerundete Quadrat um ihn herum.',
+  frame_note_circle: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Der Rest ist der Kreis um ihn herum.',
+  frame_note_squircle: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Der Rest ist die Squircle-Form um ihn herum.',
+  frame_note_hexagon: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Der Rest ist das Sechseck um ihn herum.',
+  frame_note_star: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Der Rest ist der Stern um ihn herum.',
+  frame_note_star_behind: 'Der Code füllt {pct} % des {size} px großen Bildes ({inner} px): Die Zacken des Sterns ragen um ihn herum hervor.',
+  frame_note_never_trimmed: 'Der Code wird nie auf die Form zugeschnitten: Dann ließe er sich nicht mehr scannen.',
   module_style: 'Modulstil',
   // Module-shape buttons — keep short (a grid of six)
   dot_square: 'Quadrat',
@@ -174,13 +174,13 @@ const controls: Messages['controls'] = {
   barcode_type: 'Barcode-Typ',
   barcode_value: 'Wert',
   barcode_value_aria: '{format}-Wert',
-  barcode_static_note: 'Barcodes sind statisch und ungestaltet – keine Farben, kein Logo, keine Form.',
+  barcode_static_note: 'Barcodes sind statisch und ungestaltet: keine Farben, kein Logo, keine Form.',
   // One-line hint under the field, per format
-  barcode_hint_code128: 'Beliebiger Text oder Zahlen – der gängigste Allzweck-Barcode.',
+  barcode_hint_code128: 'Beliebiger Text oder Zahlen: Der gängigste Allzweck-Barcode.',
   barcode_hint_ean13: '12 Ziffern (die 13. Ziffer, die Prüfziffer, wird ergänzt) oder alle 13 einfügen.',
   barcode_hint_upca: '11 Ziffern (Prüfziffer wird ergänzt) oder alle 12 einfügen.',
   barcode_hint_code39: 'Großbuchstaben A–Z, 0–9 und - . $ / + % oder Leerzeichen.',
-  barcode_hint_itf14: 'Versandkarton-Code – 13 Ziffern (Prüfziffer wird ergänzt) oder alle 14.',
+  barcode_hint_itf14: 'Versandkarton-Code: 13 Ziffern (Prüfziffer wird ergänzt) oder alle 14.',
   // Validation errors, in red under the field
   barcode_error_code128: 'Gib bis zu {max} Zeichen ein.',
   barcode_error_ean13: 'EAN-13 braucht 12 oder 13 Ziffern.',

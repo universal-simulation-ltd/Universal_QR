@@ -189,7 +189,7 @@ export default function BulkDialog({ onClose }: { onClose: () => void }) {
                     <span className="min-w-0 truncate">{r.data}</span>
                   </li>
                 ))}
-                {rows.length > 3 && <li className="text-xs text-slate-400">…</li>}
+                {rows.length > 3 && <li className="text-xs text-slate-500 dark:text-slate-400">…</li>}
               </ul>
             )}
 

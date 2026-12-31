@@ -287,7 +287,7 @@ export default function DynamicStudio() {
             as, the grid track fixed below. */}
         <p className="mt-2 text-slate-600 dark:text-slate-300">
           {t.rich('dynamic.intro', {
-            link: <code className="break-words text-slate-500 dark:text-slate-400">opensource.unisim.co.uk/qr/r/…</code>,
+            link: <code className="break-words text-slate-600 dark:text-slate-400">opensource.unisim.co.uk/qr/r/…</code>,
           })}
         </p>
       </header>
@@ -451,7 +451,7 @@ export default function DynamicStudio() {
           <section>
             <h2 className="mb-3 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('dynamic.your_codes')}</h2>
             {codes === null ? (
-              <p className="text-sm text-slate-400">{t('dynamic.loading')}</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">{t('dynamic.loading')}</p>
             ) : codes.length === 0 ? (
               // No codes yet: an empty state, so the suite's Viewfinder box with
               // nothing in frame (BRANDING.md → Boxes, D), all four corners

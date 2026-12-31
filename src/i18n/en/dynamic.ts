@@ -17,17 +17,17 @@ export default {
   // Dynamic tab — header
   'title': 'Dynamic QR codes', // page heading
   'requires_universal_id': 'Requires Universal ID', // small chip beside the heading; keep short
-  'intro': 'One printed code, a destination you can change any time — plus a live scan count. The link stays fixed ({link}); you repoint where it sends people whenever you like.', // link = the literal web address, shown as code
+  'intro': 'One printed code, a destination you can change any time, plus a live scan count. The link stays fixed ({link}); you repoint where it sends people whenever you like.', // link = the literal web address, shown as code
 
   // Dynamic tab — signed out
   'signin_title': 'Create a Universal ID to make dynamic QR codes for FREE.', // heading of the sign-in card; FREE is deliberately in capitals
-  'signin_body': 'A dynamic code holds a short link we keep for you under your {id} — that’s how you can change where it goes after it’s printed, and see how often it’s scanned. The {qr} tab stays 100% free and on your device.', // id = "Universal ID" in bold; qr = the Design tab's name (app.tab_qr), as a link
+  'signin_body': 'A dynamic code holds a short link we keep for you under your {id}. That’s how you can change where it goes after it’s printed, and see how often it’s scanned. The {qr} tab stays 100% free and on your device.', // id = "Universal ID" in bold; qr = the Design tab's name (app.tab_qr), as a link
   'signin_body_qr_tab': 'Design', // the name of the Design tab, inside signin_body — must match the tab's own label
 
   // Dynamic tab — branding for new codes
   'branding_title': 'Branding for new codes', // collapsible section heading
-  'branding_hint_org': 'Defaults to your organisation’s icon and colour. Each code keeps the look it was created with — change an existing one with Fine-tune branding on its card.', // "Fine-tune branding" = the edit_branding button on each code's card
-  'branding_hint_no_org': 'Each code keeps the look it was created with — change an existing one with Fine-tune branding on its card. Add a logo and brand colour to your organisation and they’ll fill in here automatically.',
+  'branding_hint_org': 'Defaults to your organisation’s icon and colour. Each code keeps the look it was created with. Change an existing one with Fine-tune branding on its card.', // "Fine-tune branding" = the edit_branding button on each code's card
+  'branding_hint_no_org': 'Each code keeps the look it was created with. Change an existing one with Fine-tune branding on its card. Add a logo and brand colour to your organisation and they’ll fill in here automatically.',
   'branding_reset': 'Reset', // small button, puts the branding back to the defaults
   'branding_preview_caption': 'Example · unisim.co.uk', // caption under the example QR; keep the web address as it is
   'branding_preview_label': 'Example dynamic QR with your branding', // screen-reader description of the example QR
@@ -52,7 +52,7 @@ export default {
   'at_limit_make_room': "You've used your free dynamic codes. Delete one to make room.", // shown at the free limit, web and phone apps alike
 
   // Dynamic tab — errors
-  'error_branding_too_large': 'That branding is too big to save — try a smaller centre logo.',
+  'error_branding_too_large': 'That branding is too big to save. Try a smaller centre logo.',
   'error_no_org': 'Online codes are kept with your company, and your Universal ID doesn’t have one yet. Setting one up is free.', // since 2026-10-02 the hub no longer creates a company for you
   'setup_company_button': 'Set up a company →',
   'error_could_not_create': 'Could not create this dynamic code.',
@@ -62,7 +62,7 @@ export default {
   // Dynamic tab — the list of codes
   'your_codes': 'Your dynamic codes', // small uppercase list heading
   'card_key': 'Dynamic code', // the key tab on each dynamic code's card; shown in capitals, keep short
-  'empty': 'No dynamic codes yet. Create your first one on the left — you can re-point it and watch the scans roll in.',
+  'empty': 'No dynamic codes yet. Create your first one on the left. You can re-point it and watch the scans roll in.',
 
   // A dynamic code's card
   'tap_to_enlarge': 'Tap to enlarge', // tooltip on the small QR
@@ -76,7 +76,7 @@ export default {
   'redirects_to': 'Redirects to', // small uppercase label above the destination
   'change_destination': 'Change destination', // small button
   'save_destination': 'Save destination', // button
-  'destination_hint': 'The printed code stays the same — only where it sends people changes.',
+  'destination_hint': 'The printed code stays the same: only where it sends people changes.',
   'error_could_not_update_destination': 'Could not update the destination.',
   'total_scans': 'Total scans', // small uppercase label under the scan count
   'last_scan': 'Last scan', // label above the date and time of the latest scan
@@ -92,14 +92,14 @@ export default {
   'brand_preview_caption': 'Preview · {target}', // caption under the preview; target = the destination's website name
   'brand_preview_label': 'Preview of {name} with this branding', // screen-reader description; name = the code's label or website name
   'save_branding': 'Save branding', // button
-  'brand_save_hint': 'The link and the scan count are untouched — but anything already printed keeps the old look, so re-download it.',
+  'brand_save_hint': 'The link and the scan count are untouched, but anything already printed keeps the old look, so re-download it.',
   'error_could_not_save_branding': 'Could not save this code’s branding.',
-  'error_design_too_large': 'That design is too big to save — try a smaller centre logo.',
+  'error_design_too_large': 'That design is too big to save. Try a smaller centre logo.',
 
   // "Back up this QR code" dialog
   'backup_title': 'Save this QR code', // dialog heading
   'backup_close': 'Close', // screen-reader label of the ✕ button
-  'backup_sign_in': 'Create a {id} to back up your QR codes online for FREE — then open them on any device.', // id = "Universal ID" in bold; FREE is deliberately in capitals
+  'backup_sign_in': 'Create a {id} to back up your QR codes online for FREE, then open them on any device.', // id = "Universal ID" in bold; FREE is deliberately in capitals
   'backup_backing_up': 'Backing up…',
   'backup_backed_up': '✓ Backed up',
   'backup_back_up_online': 'Back up this QR online', // button
@@ -110,7 +110,7 @@ export default {
   'backup_none_yet': 'None yet.',
   'backup_open': 'Open', // button, opens the saved QR image
   'backup_delete_title': 'Delete this backup', // tooltip on Delete
-  'backup_missing': '{file} is listed here, but there is no file behind it — this save never finished, so nothing was ever stored. Your save slot is still being held for it.', // file = the file name in bold
+  'backup_missing': '{file} is listed here, but there is no file behind it. This save never finished, so nothing was ever stored. Your save slot is still being held for it.', // file = the file name in bold
   'backup_remove_entry': 'Remove this entry and free the save', // button
   'backup_could_not_store': 'Could not store this QR code.',
   'backup_could_not_delete': 'Could not delete this QR code.',

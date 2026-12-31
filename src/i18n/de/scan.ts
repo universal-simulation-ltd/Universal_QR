@@ -4,7 +4,7 @@ const scan: Messages['scan'] = {
   // Heading
   'headline': 'Scanne einen {em}',
   'headline_em': 'QR-Code oder Barcode',
-  'intro': 'Richte deine Kamera auf einen beliebigen QR-Code oder 1D-Barcode (EAN, UPC, Code 128, Code 39…). Die Auswertung erfolgt auf deinem Gerät – das Kamerabild verlässt es nie.',
+  'intro': 'Richte deine Kamera auf einen beliebigen QR-Code oder 1D-Barcode (EAN, UPC, Code 128, Code 39…). Die Auswertung erfolgt auf deinem Gerät: Das Kamerabild verlässt es nie.',
 
   // Over the viewfinder while the camera is not running
   'status_waiting': 'Warte auf Kamerazugriff…',
@@ -33,7 +33,7 @@ const scan: Messages['scan'] = {
   'warn_lookalike': 'Diese Adresse enthält Buchstaben aus einem anderen Alphabet, die einen bekannten Namen nachahmen können. Dein Browser zeigt sie als {host} an.',
   'warn_credentials': 'Der Teil vor „@“ ist nicht das Ziel dieses Links. Tatsächlich öffnet er {host}.',
   'warn_ip': 'Er führt zu einer Nummer (einer IP-Adresse) statt zu einer benannten Website.',
-  'warn_shortener': 'Das ist ein gekürzter Link – wohin er wirklich führt, siehst du erst nach dem Öffnen.',
+  'warn_shortener': 'Das ist ein gekürzter Link: wohin er wirklich führt, siehst du erst nach dem Öffnen.',
   'blocked': 'Dieser Code enthält eine „{scheme}:“-Adresse, die Code ausführen oder Dateien auf deinem Gerät öffnen könnte. Universal QR öffnet sie nicht.',
   'wifi_network': 'Wi-Fi-Netzwerk',
   'wifi_password': 'Passwort',
@@ -53,8 +53,8 @@ const scan: Messages['scan'] = {
   'blocked_browser': 'Der Kamerazugriff ist für diese Website blockiert. Erlaube ihn über das Kamerasymbol in der Adressleiste deines Browsers und versuche es dann erneut.',
   'remembered_native': 'Dein Gerät merkt sich die Antwort, du wirst also nur einmal gefragt.',
   'remembered_browser': 'Dein Browser merkt sich die Kameraberechtigung dieser Website.',
-  'granted_native': 'Der Kamerazugriff ist auf diesem Gerät erlaubt – „Scannen“ öffnet direkt den Sucher.',
-  'granted_browser': 'Der Kamerazugriff ist für diese Website erlaubt – „Scannen“ öffnet direkt den Sucher.',
+  'granted_native': 'Der Kamerazugriff ist auf diesem Gerät erlaubt: „Scannen“ öffnet direkt den Sucher.',
+  'granted_browser': 'Der Kamerazugriff ist für diese Website erlaubt: „Scannen“ öffnet direkt den Sucher.',
 }
 
 export default scan

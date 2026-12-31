@@ -8,7 +8,7 @@ const studio: Messages['studio'] = {
   // Header
   'headline': 'QR-Codes, die {em}. Für immer.',
   'headline_em': 'einfach funktionieren',
-  'lead': 'Wähle deine Farben, forme die Module, füge ein Logo ein – alles entsteht live auf deinem Gerät. Lade den Code als PNG, SVG, JPEG oder WebP herunter.',
+  'lead': 'Wähle deine Farben, forme die Module, füge ein Logo ein. Alles entsteht live auf deinem Gerät. Lade den Code als PNG, SVG, JPEG oder WebP herunter.',
 
   // Mode switch + reset
   'mode_aria': 'Editormodus',
@@ -27,7 +27,7 @@ const studio: Messages['studio'] = {
   'copy_png': 'PNG in die Zwischenablage kopieren',
   'back_up_online': 'Zum späteren Öffnen speichern',
   'copied': '✓ In die Zwischenablage kopiert',
-  'copy_unsupported': 'Kopieren nicht unterstützt – lade die Datei herunter',
+  'copy_unsupported': 'Kopieren nicht unterstützt. Lade die Datei herunter',
   'scan_test_hint': 'Teste den Code immer per Scan, bevor du ihn klein druckst.',
   'export_failed': 'Der Export ist leider fehlgeschlagen: {message}',
   'nothing_to_export': 'Noch nichts zu exportieren.',
@@ -35,7 +35,7 @@ const studio: Messages['studio'] = {
 
   // Branding panel
   'presets_title': 'Stilvorlagen',
-  'presets_hint': 'Ein Ausgangspunkt – passe Farben und Logo unten an.',
+  'presets_hint': 'Ein Ausgangspunkt: passe Farben und Logo unten an.',
   'colours_title': 'Farben',
   'modules': 'Module',
   'background': 'Hintergrund',
@@ -74,28 +74,28 @@ const studio: Messages['studio'] = {
   'enlarged_aria': 'Vergrößerter QR-Code für {name}',
   'click_to_dismiss': 'Zum Schließen klicken',
   'point_camera': 'Richte die Kamera eines anderen Handys auf diesen Code',
-  'scan_trouble': 'Klappt es nicht? Stell die Bildschirmhelligkeit auf das Maximum und achte darauf, dass die Kamera nicht im Nahaufnahmemodus (Makro) ist – geh etwas zurück, damit der ganze Code im Bild ist.',
+  'scan_trouble': 'Klappt es nicht? Stell die Bildschirmhelligkeit auf das Maximum und achte darauf, dass die Kamera nicht im Nahaufnahmemodus (Makro) ist. Geh etwas zurück, damit der ganze Code im Bild ist.',
   'press_to_save': 'Halte auf dem Handy den Code gedrückt, um ihn als Bild zu speichern oder zu teilen.',
 
   // Regenerate style
   'regenerate': 'Stil neu würfeln',
   'regenerate_title': 'Zufällig einen Stil wählen',
-  'regenerate_title_from': '{preset} – zufällig einen anderen Stil wählen',
+  'regenerate_title_from': '{preset}: zufällig einen anderen Stil wählen',
 
   // Link test (under the address box)
   'test_link': 'Link testen',
   'check_link': 'Link prüfen',
   'check_link_title': 'Fragt bei der Adresse nach, ob dort etwas antwortet. Die Anfrage geht direkt von diesem Gerät an die Website, nicht über UNI·SIM.',
-  'no_scheme': 'Kein {https} am Anfang – manche Scanner öffnen das, andere lesen es als reinen Text.',
+  'no_scheme': 'Kein {https} am Anfang: manche Scanner öffnen das, andere lesen es als reinen Text.',
   'add_https': 'https:// hinzufügen',
-  'insecure': 'Eine {http}-Adresse. Sie öffnet sich, aber Handys zeigen sie als „Nicht sicher“ an – und von dieser Seite aus lässt sie sich nicht prüfen.',
+  'insecure': 'Eine {http}-Adresse. Sie öffnet sich, aber Handys zeigen sie als „Nicht sicher“ an, und von dieser Seite aus lässt sie sich nicht prüfen.',
   'checking': 'Adresse wird geprüft…',
   'responds': 'Die Adresse antwortet',
-  'responds_title': 'Unter dieser Adresse hat etwas geantwortet. Eine echte Seite lässt sich dabei nicht von einem 404-Fehler unterscheiden – öffne sie, um sicherzugehen.',
-  'offline': 'Du bist offline – nicht geprüft',
-  'timeout': 'Noch keine Antwort – vielleicht nur langsam',
+  'responds_title': 'Unter dieser Adresse hat etwas geantwortet. Eine echte Seite lässt sich dabei nicht von einem 404-Fehler unterscheiden. Öffne sie, um sicherzugehen.',
+  'offline': 'Du bist offline, nicht geprüft',
+  'timeout': 'Noch keine Antwort. Vielleicht nur langsam',
   'unreachable': 'Von diesem Browser aus nicht erreichbar',
-  'not_proof_title': 'Kein Beweis, dass der Link kaputt ist – manche Websites lehnen diese Art der Prüfung ab. Öffne ihn in einem Tab, um sicherzugehen.',
+  'not_proof_title': 'Kein Beweis, dass der Link kaputt ist. Manche Websites lehnen diese Art der Prüfung ab. Öffne ihn in einem Tab, um sicherzugehen.',
 
   // Barcode preview
   'barcode_enter': 'Gib einen Wert ein, um die Vorschau deines Barcodes zu sehen.',
@@ -105,7 +105,7 @@ const studio: Messages['studio'] = {
   // Save to this device
   'save_title': 'Dein Design speichern',
   'no_account': 'Ohne Konto',
-  'save_body': 'Behalte diesen QR-Code auf diesem Gerät und öffne ihn später wieder – kostenlos, ohne Anmeldung. Er bleibt in deinem Browser und verlässt ihn nie.',
+  'save_body': 'Behalte diesen QR-Code auf diesem Gerät und öffne ihn später wieder: kostenlos, ohne Anmeldung. Er bleibt in deinem Browser und verlässt ihn nie.',
   'saved': '✓ Auf diesem Gerät gespeichert',
   'saving': 'Wird gespeichert…',
   'enter_url_to_save': 'URL zum Speichern eingeben',

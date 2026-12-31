@@ -8,7 +8,7 @@ const studio: Messages['studio'] = {
   // Header
   'headline': 'Códigos QR que {em}. Para sempre.',
   'headline_em': 'simplesmente funcionam',
-  'lead': 'Escolha as cores, dê forma aos módulos, acrescente um logótipo — tudo é desenhado em tempo real, no seu dispositivo. Transfira em PNG, SVG, JPEG ou WebP.',
+  'lead': 'Escolha as cores, dê forma aos módulos, acrescente um logótipo. Tudo é desenhado em tempo real, no seu dispositivo. Transfira em PNG, SVG, JPEG ou WebP.',
 
   // Mode switch + reset
   'mode_aria': 'Modo do editor',
@@ -27,7 +27,7 @@ const studio: Messages['studio'] = {
   'copy_png': 'Copiar PNG para a área de transferência',
   'back_up_online': 'Guardar para abrir mais tarde',
   'copied': '✓ Copiado para a área de transferência',
-  'copy_unsupported': 'Copiar não é suportado — use Transferir',
+  'copy_unsupported': 'Copiar não é suportado. Use Transferir',
   'scan_test_hint': 'Teste sempre a leitura antes de imprimir em tamanhos pequenos.',
   'export_failed': 'Lamentamos, a exportação falhou: {message}',
   'nothing_to_export': 'Ainda não há nada para exportar.',
@@ -35,7 +35,7 @@ const studio: Messages['studio'] = {
 
   // Branding panel
   'presets_title': 'Estilos predefinidos',
-  'presets_hint': 'Um ponto de partida — ajuste as cores e o logótipo abaixo.',
+  'presets_hint': 'Um ponto de partida: ajuste as cores e o logótipo abaixo.',
   'colours_title': 'Cores',
   'modules': 'Módulos',
   'background': 'Fundo',
@@ -74,28 +74,28 @@ const studio: Messages['studio'] = {
   'enlarged_aria': 'Código QR ampliado de {name}',
   'click_to_dismiss': 'Clique para fechar',
   'point_camera': 'Aponte a câmara de outro telemóvel para este código',
-  'scan_trouble': 'Com dificuldades? Aumente o brilho do ecrã ao máximo e confirme que a câmara não está em modo de grande plano (macro) — afaste-a um pouco para que o código inteiro fique enquadrado.',
+  'scan_trouble': 'Com dificuldades? Aumente o brilho do ecrã ao máximo e confirme que a câmara não está em modo de grande plano (macro). Afaste-a um pouco para que o código inteiro fique enquadrado.',
   'press_to_save': 'Num telemóvel, mantenha o código premido para o guardar ou partilhar como imagem.',
 
   // Regenerate style
   'regenerate': 'Trocar estilo',
   'regenerate_title': 'Escolher um estilo ao acaso',
-  'regenerate_title_from': '{preset} — escolher outro estilo ao acaso',
+  'regenerate_title_from': '{preset}: escolher outro estilo ao acaso',
 
   // Link test (under the address box)
   'test_link': 'Testar ligação',
   'check_link': 'Verificar ligação',
   'check_link_title': 'Pergunta ao endereço se alguma coisa responde. O pedido vai diretamente deste dispositivo para esse site, sem passar pela UNI·SIM.',
-  'no_scheme': 'Sem {https} no início — alguns leitores abrem isto, outros leem-no como texto simples.',
+  'no_scheme': 'Sem {https} no início: alguns leitores abrem isto, outros leem-no como texto simples.',
   'add_https': 'Adicionar https://',
-  'insecure': 'Um endereço {http}. Abre, mas os telemóveis mostram-no como «Não seguro» — e não pode ser verificado a partir desta página.',
+  'insecure': 'Um endereço {http}. Abre, mas os telemóveis mostram-no como «Não seguro», e não pode ser verificado a partir desta página.',
   'checking': 'A verificar o endereço…',
   'responds': 'O endereço responde',
-  'responds_title': 'Alguma coisa respondeu nesse endereço. Não é possível distinguir uma página real de um erro 404 — abra-a para ter a certeza.',
-  'offline': 'Está offline — não verificado',
-  'timeout': 'Ainda sem resposta — pode estar só lento',
+  'responds_title': 'Alguma coisa respondeu nesse endereço. Não é possível distinguir uma página real de um erro 404. Abra-a para ter a certeza.',
+  'offline': 'Está offline, não verificado',
+  'timeout': 'Ainda sem resposta. Pode estar só lento',
   'unreachable': 'Inacessível a partir deste navegador',
-  'not_proof_title': 'Não prova que a ligação está quebrada — alguns sites recusam este tipo de verificação. Abra-a num separador para ter a certeza.',
+  'not_proof_title': 'Não prova que a ligação está quebrada. Alguns sites recusam este tipo de verificação. Abra-a num separador para ter a certeza.',
 
   // Barcode preview
   'barcode_enter': 'Introduza um valor para pré-visualizar o código de barras.',
@@ -105,7 +105,7 @@ const studio: Messages['studio'] = {
   // Save to this device
   'save_title': 'Guardar o design',
   'no_account': 'Sem conta',
-  'save_body': 'Mantenha este código QR neste dispositivo e volte a abri-lo mais tarde — gratuito, sem iniciar sessão. Fica no seu navegador e nunca sai dele.',
+  'save_body': 'Mantenha este código QR neste dispositivo e volte a abri-lo mais tarde: gratuito, sem iniciar sessão. Fica no seu navegador e nunca sai dele.',
   'saved': '✓ Guardado neste dispositivo',
   'saving': 'A guardar…',
   'enter_url_to_save': 'Introduza um URL para guardar',

@@ -15,7 +15,7 @@ export default {
 
   // ── Style presets ──────────────────────────────────────────────────────
   presets_title: 'Style presets', // section heading; also the screen-reader name of the chip row
-  presets_desc: 'A starting point — tweak anything below.',
+  presets_desc: 'A starting point: tweak anything below.',
   // Preset names, on chips — keep short, one word
   preset_classic: 'Classic',
   preset_rounded: 'Rounded',
@@ -42,13 +42,13 @@ export default {
   // sentence followed by the rest. {ratio} is like "2.4", {min} is "3".
   contrast_inverted_background_title: 'Light modules on a dark background.',
   contrast_inverted_background_body:
-    "The QR standard expects the opposite, and strict readers refuse an inverted code outright — this app's own Scan tab is one of them. Most phone cameras cope, but swap the two colours if the code has to work everywhere.",
+    "The QR standard expects the opposite, and strict readers refuse an inverted code outright. This app's own Scan tab is one of them. Most phone cameras cope, but swap the two colours if the code has to work everywhere.",
   contrast_inverted_star_title: 'Light modules on a dark star.',
   contrast_inverted_star_body:
-    "The QR standard expects the opposite, and strict readers refuse an inverted code outright — this app's own Scan tab is one of them. Most phone cameras cope, but darken the modules or lighten the star behind them if the code has to work everywhere.",
+    "The QR standard expects the opposite, and strict readers refuse an inverted code outright. This app's own Scan tab is one of them. Most phone cameras cope, but darken the modules or lighten the star behind them if the code has to work everywhere.",
   contrast_low_star_title: 'Not much contrast between the modules and the star behind them.',
   contrast_low_star_body:
-    '{ratio}:1, where a reader wants at least {min}:1. The star sits under most of the code, so it is a background as far as a scanner is concerned — however light the page around it is. Lighten the star or darken the modules.',
+    '{ratio}:1, where a reader wants at least {min}:1. The star sits under most of the code, so it is a background as far as a scanner is concerned, however light the page around it is. Lighten the star or darken the modules.',
   contrast_low_modules_title: 'Not much contrast between the modules and the background.',
   contrast_low_modules_body:
     '{ratio}:1, where a reader wants at least {min}:1. Codes this close tend to scan on screen and then fail printed or at a distance. Darken the module colour or lighten the background.',
@@ -72,9 +72,9 @@ export default {
   star_placement_behind: 'Star behind it', // button — keep short
   star_colour: 'Star colour', // colour picker label
   star_behind_desc:
-    'The star sits behind the code as a backdrop, with its points showing around it — the look of the QR star mark in Universal PDF. The code is drawn over the star rather than squeezed inside its points, so it is around half again as big as the same design set to Inside, and correspondingly easier to scan. Decoration has no ring to fill in this arrangement, so it is not offered.',
+    'The star sits behind the code as a backdrop, with its points showing around it: the look of the QR star mark in Universal PDF. The code is drawn over the star rather than squeezed inside its points, so it is around half again as big as the same design set to Inside, and correspondingly easier to scan. Decoration has no ring to fill in this arrangement, so it is not offered.',
   star_inside_desc:
-    'The code sits inside the star, never crossing its edges. That keeps the star whole, at the cost of a much smaller code — the five notches cut into every side of the square that fits.',
+    'The code sits inside the star, never crossing its edges. That keeps the star whole, at the cost of a much smaller code: the five notches cut into every side of the square that fits.',
   decoration: 'Decoration', // label above the decoration buttons
   // Decoration buttons — keep short, one word
   decor_none: 'None',
@@ -84,18 +84,18 @@ export default {
   decoration_matches_hint: 'Turn off to give the decoration its own colour.',
   decoration_colour: 'Decoration colour', // colour picker label
   decoration_on_note:
-    'Decoration fills the space the shape leaves around the code — and needs that space, so the code is drawn smaller to make it. Export larger than usual, and scan-test before printing. It sits outside the code, so its colour is free — there is no contrast rule to satisfy.',
+    'Decoration fills the space the shape leaves around the code, and needs that space, so the code is drawn smaller to make it. Export larger than usual, and scan-test before printing. It sits outside the code, so its colour is free: there is no contrast rule to satisfy.',
   decoration_off_note:
     'Fills the space a shaped plate leaves around the code. Choosing one switches a square code to a circle, since a square plate has no space to fill.',
   // How much of the image the code fills on a shaped plate. {pct} is a
   // percentage number, {size} and {inner} are pixel counts.
-  frame_note_rounded: 'The code fills {pct}% of the {size}px image ({inner}px) — the rest is the rounded square around it.', // the package says "the rounded around it"; fixed here
-  frame_note_circle: 'The code fills {pct}% of the {size}px image ({inner}px) — the rest is the circle around it.',
-  frame_note_squircle: 'The code fills {pct}% of the {size}px image ({inner}px) — the rest is the squircle around it.',
-  frame_note_hexagon: 'The code fills {pct}% of the {size}px image ({inner}px) — the rest is the hexagon around it.',
-  frame_note_star: 'The code fills {pct}% of the {size}px image ({inner}px) — the rest is the star around it.',
-  frame_note_star_behind: "The code fills {pct}% of the {size}px image ({inner}px) — the star's points show around it.",
-  frame_note_never_trimmed: 'The code is never trimmed to fit the shape — that would stop it scanning.', // follows the sentence above
+  frame_note_rounded: 'The code fills {pct}% of the {size}px image ({inner}px): the rest is the rounded square around it.', // the package says "the rounded around it"; fixed here
+  frame_note_circle: 'The code fills {pct}% of the {size}px image ({inner}px): the rest is the circle around it.',
+  frame_note_squircle: 'The code fills {pct}% of the {size}px image ({inner}px): the rest is the squircle around it.',
+  frame_note_hexagon: 'The code fills {pct}% of the {size}px image ({inner}px): the rest is the hexagon around it.',
+  frame_note_star: 'The code fills {pct}% of the {size}px image ({inner}px): the rest is the star around it.',
+  frame_note_star_behind: "The code fills {pct}% of the {size}px image ({inner}px): the star's points show around it.",
+  frame_note_never_trimmed: 'The code is never trimmed to fit the shape: that would stop it scanning.', // follows the sentence above
   module_style: 'Module style', // label above the module-shape buttons
   // Module-shape buttons — keep short (a grid of six)
   dot_square: 'Square',
@@ -182,13 +182,13 @@ export default {
   barcode_type: 'Barcode type', // label above the barcode-format buttons
   barcode_value: 'Value', // label above the barcode's one text field
   barcode_value_aria: '{format} value', // screen reader only; {format} is e.g. "EAN-13"
-  barcode_static_note: 'Barcodes are static and unstyled — no colours, logo or shape.', // follows the format's hint
+  barcode_static_note: 'Barcodes are static and unstyled: no colours, logo or shape.', // follows the format's hint
   // One-line hint under the field, per format
-  barcode_hint_code128: 'Any text or numbers — the most common general-purpose barcode.',
+  barcode_hint_code128: 'Any text or numbers: the most common general-purpose barcode.',
   barcode_hint_ean13: '12 digits (the 13th check digit is added for you), or paste all 13.',
   barcode_hint_upca: '11 digits (check digit added), or paste all 12.',
   barcode_hint_code39: 'Uppercase A–Z, 0–9 and - . $ / + % or space.',
-  barcode_hint_itf14: 'Shipping-carton code — 13 digits (check digit added) or all 14.',
+  barcode_hint_itf14: 'Shipping-carton code: 13 digits (check digit added) or all 14.',
   // Validation errors, in red under the field
   barcode_error_code128: 'Enter up to {max} characters.',
   barcode_error_ean13: 'EAN-13 needs 12 or 13 digits.',

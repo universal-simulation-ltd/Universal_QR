@@ -248,9 +248,9 @@ export default function HostedStoreDialog() {
                 <div className="mt-4">
                   <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('dynamic.backup_your_backups')}</p>
                   {listLoading ? (
-                    <p className="text-xs text-slate-400">{t('dynamic.loading')}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{t('dynamic.loading')}</p>
                   ) : uploads.length === 0 ? (
-                    <p className="text-xs text-slate-400">{t('dynamic.backup_none_yet')}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{t('dynamic.backup_none_yet')}</p>
                   ) : (
                     <>
                     <SelectionBar
@@ -272,7 +272,7 @@ export default function HostedStoreDialog() {
                             />
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200">{u.file_name || 'qr-code.png'}</span>
-                              <span className="block text-[10px] text-slate-400">{new Date(u.created_at).toLocaleDateString(intlLocale(t.lang))}</span>
+                              <span className="block text-[10px] text-slate-500 dark:text-slate-400">{new Date(u.created_at).toLocaleDateString(intlLocale(t.lang))}</span>
                             </span>
                             <button onClick={() => onOpen(u)} disabled={busy} className={`${buttonClass(undefined, 'sm')} shrink-0`}>{t('dynamic.backup_open')}</button>
                             <button onClick={() => onDelete(u)} disabled={busy} className={`${buttonClass('quiet', 'sm')} shrink-0`} title={t('dynamic.backup_delete_title')}>{t('dynamic.delete')}</button>

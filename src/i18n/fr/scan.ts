@@ -4,7 +4,7 @@ const scan: Messages['scan'] = {
   // Heading
   'headline': 'Scanner un {em}',
   'headline_em': 'QR code ou un code-barres',
-  'intro': 'Pointez votre appareil photo vers n’importe quel QR code ou code-barres 1D (EAN, UPC, Code 128, Code 39…). Le décodage se fait sur votre appareil — l’image de l’appareil photo ne le quitte jamais.',
+  'intro': 'Pointez votre appareil photo vers n’importe quel QR code ou code-barres 1D (EAN, UPC, Code 128, Code 39…). Le décodage se fait sur votre appareil : l’image de l’appareil photo ne le quitte jamais.',
 
   // Over the viewfinder while the camera is not running
   'status_waiting': 'En attente de l’accès à l’appareil photo…',
@@ -53,8 +53,8 @@ const scan: Messages['scan'] = {
   'blocked_browser': 'L’accès à l’appareil photo est bloqué pour ce site. Autorisez-le depuis l’icône d’appareil photo dans la barre d’adresse de votre navigateur, puis réessayez.',
   'remembered_native': 'Votre appareil mémorise la réponse : la question ne vous est posée qu’une seule fois.',
   'remembered_browser': 'Votre navigateur mémorise l’autorisation d’accès à l’appareil photo pour ce site.',
-  'granted_native': 'L’accès à l’appareil photo est autorisé sur cet appareil — Scanner s’ouvre directement sur le viseur.',
-  'granted_browser': 'L’accès à l’appareil photo est autorisé pour ce site — Scanner s’ouvre directement sur le viseur.',
+  'granted_native': 'L’accès à l’appareil photo est autorisé sur cet appareil : Scanner s’ouvre directement sur le viseur.',
+  'granted_browser': 'L’accès à l’appareil photo est autorisé pour ce site : Scanner s’ouvre directement sur le viseur.',
 }
 
 export default scan

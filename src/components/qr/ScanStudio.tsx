@@ -209,7 +209,7 @@ export default function ScanStudio() {
       <header className="max-w-2xl">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
           {t.rich('scan.headline', {
-            em: <span className="text-orange-600 dark:text-orange-400">{t('scan.headline_em')}</span>,
+            em: <span className="text-orange-700 md:text-orange-600 dark:text-orange-400">{t('scan.headline_em')}</span>,
           })}
         </h1>
         <p className="mt-2 text-slate-600 dark:text-slate-300">
@@ -289,7 +289,7 @@ export default function ScanStudio() {
         )}
 
         {permission === 'granted' && (
-          <p className="px-1 text-xs text-slate-500 dark:text-slate-400">{grantedHint()}</p>
+          <p className="px-1 text-xs text-slate-600 dark:text-slate-400">{grantedHint()}</p>
         )}
 
         <div>

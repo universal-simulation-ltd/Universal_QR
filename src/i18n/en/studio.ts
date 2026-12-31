@@ -14,7 +14,7 @@ export default {
   // Header
   'headline': 'QR codes that {em}. Forever.', // page title; {em} is headline_em, shown in orange
   'headline_em': 'just work', // the orange words inside headline
-  'lead': 'Pick your colours, shape the modules, drop in a logo — it renders live, on your device. Download as PNG, SVG, JPEG or WebP.', // paragraph under the headline
+  'lead': 'Pick your colours, shape the modules, drop in a logo. It renders live, on your device. Download as PNG, SVG, JPEG or WebP.', // paragraph under the headline
 
   // Mode switch + reset
   'mode_aria': 'Editor mode', // screen-reader label of the Simple / Branding / Advanced tabs
@@ -33,7 +33,7 @@ export default {
   'copy_png': 'Copy PNG to clipboard', // menu item
   'back_up_online': 'Save to reopen later', // menu item: opens the dialog that saves the code on this device (no account) or backs it up online (Universal ID). It used to say "Back up online to unisim.co.uk", which hid the free on-device save behind an account-sounding label
   'copied': '✓ Copied to clipboard', // line under the export button after copying
-  'copy_unsupported': 'Copy not supported — use Download', // line under the export button when copying failed
+  'copy_unsupported': 'Copy not supported. Use Download', // line under the export button when copying failed
   'scan_test_hint': 'Always scan-test before printing at small sizes.', // line under the export button
   'export_failed': 'Sorry, that export failed: {message}', // alert; {message} is the reason
   'nothing_to_export': 'Nothing to export yet.', // the reason inside export_failed
@@ -41,7 +41,7 @@ export default {
 
   // Branding panel
   'presets_title': 'Style presets', // section heading, and the label of its list of styles
-  'presets_hint': 'A starting point — tweak the colours and logo below.',
+  'presets_hint': 'A starting point: tweak the colours and logo below.',
   'colours_title': 'Colours', // section heading
   'modules': 'Modules', // colour picker: the colour of the QR code's dots
   'background': 'Background', // colour picker
@@ -80,28 +80,28 @@ export default {
   'enlarged_aria': 'Enlarged QR code for {name}', // screen-reader label of the full-screen view; {name} is the code's name or address
   'click_to_dismiss': 'Click to dismiss', // faint hint down each side of the full-screen view, keep short
   'point_camera': 'Point another phone\'s camera at this code',
-  'scan_trouble': 'Struggling? Turn your screen brightness up to max, and make sure the camera isn\'t in close-up (macro) mode — pull back a little so the whole code is in frame.',
+  'scan_trouble': 'Struggling? Turn your screen brightness up to max, and make sure the camera isn\'t in close-up (macro) mode. Pull back a little so the whole code is in frame.',
   'press_to_save': 'On a phone, press and hold the code to save or share it as an image.',
 
   // Regenerate style
   'regenerate': 'Regenerate style', // button: picks a new random style, keep short
   'regenerate_title': 'Pick a style at random', // tooltip of regenerate
-  'regenerate_title_from': '{preset} — pick another style at random', // tooltip of regenerate; {preset} is the current style's name
+  'regenerate_title_from': '{preset}: pick another style at random', // tooltip of regenerate; {preset} is the current style's name
 
   // Link test (under the address box)
   'test_link': 'Test link', // button: opens the address in a new tab, keep short
   'check_link': 'Check link', // button beside Test link: asks the address whether anything answers, keep short
-  'check_link_title': 'Asks the address whether anything answers. The request goes straight from this device to that site — not through UNI·SIM.', // tooltip of check_link
-  'no_scheme': 'No {https} in front — some scanners will open this, others will read it as plain text.', // {https} is "https://" in code type
+  'check_link_title': 'Asks the address whether anything answers. The request goes straight from this device to that site, not through UNI·SIM.', // tooltip of check_link
+  'no_scheme': 'No {https} in front: some scanners will open this, others will read it as plain text.', // {https} is "https://" in code type
   'add_https': 'Add https://', // small button; keep https:// as is
-  'insecure': 'An {http} address. It will open, but phones show it as “Not secure” — and it can’t be checked from this page.', // {http} is "http://" in code type; “Not secure” is what phone browsers show
+  'insecure': 'An {http} address. It will open, but phones show it as “Not secure”, and it can’t be checked from this page.', // {http} is "http://" in code type; “Not secure” is what phone browsers show
   'checking': 'Checking the address…', // status beside Test link, keep short
   'responds': 'The address responds', // status beside Test link, keep short
-  'responds_title': 'Something answered at that address. It can\'t tell a real page from a 404 — open it to be sure.', // tooltip of responds
-  'offline': 'You’re offline — not checked', // status beside Test link, keep short
-  'timeout': 'No answer yet — it may just be slow', // status beside Test link, keep short
+  'responds_title': 'Something answered at that address. It can\'t tell a real page from a 404. Open it to be sure.', // tooltip of responds
+  'offline': 'You’re offline, not checked', // status beside Test link, keep short
+  'timeout': 'No answer yet. It may just be slow', // status beside Test link, keep short
   'unreachable': 'Couldn’t reach it from this browser', // status beside Test link, keep short
-  'not_proof_title': 'Not proof the link is broken — some sites refuse this kind of check. Open it in a tab to be sure.', // tooltip of offline / timeout / unreachable
+  'not_proof_title': 'Not proof the link is broken. Some sites refuse this kind of check. Open it in a tab to be sure.', // tooltip of offline / timeout / unreachable
 
   // Barcode preview
   'barcode_enter': 'Enter a value to preview your barcode.',
@@ -111,7 +111,7 @@ export default {
   // Save to this device
   'save_title': 'Save your design', // card heading
   'no_account': 'No account', // chip beside save_title, keep short
-  'save_body': 'Keep this QR code on this device and reopen it later — free, no sign-in. It stays in your browser and never leaves it.',
+  'save_body': 'Keep this QR code on this device and reopen it later: free, no sign-in. It stays in your browser and never leaves it.',
   'saved': '✓ Saved to this device', // save button after saving
   'saving': 'Saving…', // save button while saving
   'enter_url_to_save': 'Enter a URL to save', // save button while there is nothing to save

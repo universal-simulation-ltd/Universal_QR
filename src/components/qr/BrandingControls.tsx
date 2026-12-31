@@ -80,7 +80,7 @@ export default function BrandingControls({
       {/* Live preview — a large, contained square */}
       <div className="flex shrink-0 flex-col items-center gap-1.5 self-center sm:self-start">
         <BrandPreview config={config} data={previewData} label={previewLabel} />
-        <p className="text-center text-[11px] text-slate-400">{previewCaption}</p>
+        <p className="text-center text-[11px] text-slate-500 dark:text-slate-400">{previewCaption}</p>
       </div>
 
       {/* Controls */}
@@ -97,7 +97,7 @@ export default function BrandingControls({
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <ColorField label={t('controls.colour_modules')} value={config.fgColor} onChange={(v) => onPatch({ fgColor: v })}>
             {colorFollowsOrg?.canFollow
-              ? <button type="button" onClick={colorFollowsOrg.onFollow} className="text-[11px] font-semibold text-slate-400 hover:text-orange-700 dark:hover:text-orange-400">{t('controls.brand_use_org')}</button>
+              ? <button type="button" onClick={colorFollowsOrg.onFollow} className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-orange-700 dark:hover:text-orange-400">{t('controls.brand_use_org')}</button>
               : null}
           </ColorField>
           <ColorField label={t('controls.colour_background')} value={config.bgColor} onChange={(v) => onPatch({ bgColor: v })} disabled={config.bgTransparent} />
@@ -142,7 +142,7 @@ export default function BrandingControls({
           <div className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded border border-slate-200 bg-slate-50">
             {config.logoDataUrl
               ? <img src={config.logoDataUrl} alt="" className="h-full w-full object-contain" />
-              : <span className="text-[8px] font-semibold text-slate-400">{config.unisimMark ? 'UNI·SIM' : t('controls.brand_logo_none_preview')}</span>}
+              : <span className="text-[8px] font-semibold text-slate-500 dark:text-slate-400">{config.unisimMark ? 'UNI·SIM' : t('controls.brand_logo_none_preview')}</span>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             <BrandChip active={logo.mode === 'org'} disabled={!logo.orgIconAvailable} onClick={() => logo.onMode('org')}>{t('controls.brand_org_icon')}</BrandChip>

@@ -9,7 +9,7 @@ const controls: Messages['controls'] = {
 
   // ── Style presets ──────────────────────────────────────────────────────
   presets_title: 'Estilos predefinidos',
-  presets_desc: 'Um ponto de partida — ajuste o que quiser abaixo.',
+  presets_desc: 'Um ponto de partida: ajuste o que quiser abaixo.',
   // Preset names, on chips — keep short, one word
   preset_classic: 'Clássico',
   preset_rounded: 'Arredondado',
@@ -35,13 +35,13 @@ const controls: Messages['controls'] = {
   // Contrast warnings (amber box under the colours)
   contrast_inverted_background_title: 'Módulos claros sobre um fundo escuro.',
   contrast_inverted_background_body:
-    'A norma QR espera o contrário, e os leitores mais rigorosos recusam logo um código invertido — o próprio separador Ler desta app é um deles. A maioria das câmaras de telemóvel consegue lê-lo, mas troque as duas cores se o código tiver de funcionar em todo o lado.',
+    'A norma QR espera o contrário, e os leitores mais rigorosos recusam logo um código invertido. O próprio separador Ler desta app é um deles. A maioria das câmaras de telemóvel consegue lê-lo, mas troque as duas cores se o código tiver de funcionar em todo o lado.',
   contrast_inverted_star_title: 'Módulos claros sobre uma estrela escura.',
   contrast_inverted_star_body:
-    'A norma QR espera o contrário, e os leitores mais rigorosos recusam logo um código invertido — o próprio separador Ler desta app é um deles. A maioria das câmaras de telemóvel consegue lê-lo, mas escureça os módulos ou clareie a estrela por trás deles se o código tiver de funcionar em todo o lado.',
+    'A norma QR espera o contrário, e os leitores mais rigorosos recusam logo um código invertido. O próprio separador Ler desta app é um deles. A maioria das câmaras de telemóvel consegue lê-lo, mas escureça os módulos ou clareie a estrela por trás deles se o código tiver de funcionar em todo o lado.',
   contrast_low_star_title: 'Pouco contraste entre os módulos e a estrela por trás deles.',
   contrast_low_star_body:
-    '{ratio}:1, quando um leitor precisa de pelo menos {min}:1. A estrela fica por baixo da maior parte do código, por isso, para um leitor, é um fundo — por mais clara que seja a página à volta. Clareie a estrela ou escureça os módulos.',
+    '{ratio}:1, quando um leitor precisa de pelo menos {min}:1. A estrela fica por baixo da maior parte do código, por isso, para um leitor, é um fundo, por mais clara que seja a página à volta. Clareie a estrela ou escureça os módulos.',
   contrast_low_modules_title: 'Pouco contraste entre os módulos e o fundo.',
   contrast_low_modules_body:
     '{ratio}:1, quando um leitor precisa de pelo menos {min}:1. Códigos com tão pouco contraste costumam ser lidos no ecrã e depois falhar quando impressos ou vistos à distância. Escureça a cor dos módulos ou clareie o fundo.',
@@ -65,9 +65,9 @@ const controls: Messages['controls'] = {
   star_placement_behind: 'Estrela por trás',
   star_colour: 'Cor da estrela',
   star_behind_desc:
-    'A estrela fica por trás do código como pano de fundo, com as pontas visíveis à volta — o aspeto da marca da estrela QR no Universal PDF. O código é desenhado por cima da estrela em vez de ser encaixado entre as pontas, por isso fica cerca de uma vez e meia maior do que o mesmo design com a opção «Dentro da estrela», e proporcionalmente mais fácil de ler. Nesta disposição, a decoração não tem nenhum anel para preencher, por isso não está disponível.',
+    'A estrela fica por trás do código como pano de fundo, com as pontas visíveis à volta: o aspeto da marca da estrela QR no Universal PDF. O código é desenhado por cima da estrela em vez de ser encaixado entre as pontas, por isso fica cerca de uma vez e meia maior do que o mesmo design com a opção «Dentro da estrela», e proporcionalmente mais fácil de ler. Nesta disposição, a decoração não tem nenhum anel para preencher, por isso não está disponível.',
   star_inside_desc:
-    'O código fica dentro da estrela, sem nunca ultrapassar as suas arestas. Assim a estrela mantém-se inteira, à custa de um código muito mais pequeno — os cinco recortes da estrela entram em todos os lados do quadrado que lá cabe.',
+    'O código fica dentro da estrela, sem nunca ultrapassar as suas arestas. Assim a estrela mantém-se inteira, à custa de um código muito mais pequeno: os cinco recortes da estrela entram em todos os lados do quadrado que lá cabe.',
   decoration: 'Decoração',
   // Decoration buttons — keep short, one word
   decor_none: 'Nenhuma',
@@ -77,17 +77,17 @@ const controls: Messages['controls'] = {
   decoration_matches_hint: 'Desative para dar uma cor própria à decoração.',
   decoration_colour: 'Cor da decoração',
   decoration_on_note:
-    'A decoração preenche o espaço que a forma deixa à volta do código — e precisa desse espaço, por isso o código é desenhado mais pequeno para o criar. Exporte num tamanho maior do que o habitual e teste a leitura antes de imprimir. Fica fora do código, por isso a sua cor é livre — não há nenhuma regra de contraste a cumprir.',
+    'A decoração preenche o espaço que a forma deixa à volta do código, e precisa desse espaço, por isso o código é desenhado mais pequeno para o criar. Exporte num tamanho maior do que o habitual e teste a leitura antes de imprimir. Fica fora do código, por isso a sua cor é livre: não há nenhuma regra de contraste a cumprir.',
   decoration_off_note:
     'Preenche o espaço que uma placa com forma deixa à volta do código. Escolher uma decoração muda um código quadrado para círculo, porque uma placa quadrada não tem espaço para preencher.',
   // How much of the image the code fills on a shaped plate
-  frame_note_rounded: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — o resto é o quadrado de cantos arredondados à volta.',
-  frame_note_circle: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — o resto é o círculo à volta.',
-  frame_note_squircle: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — o resto é o quadrado arredondado à volta.',
-  frame_note_hexagon: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — o resto é o hexágono à volta.',
-  frame_note_star: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — o resto é a estrela à volta.',
-  frame_note_star_behind: 'O código ocupa {pct}% da imagem de {size}px ({inner}px) — as pontas da estrela aparecem à volta dele.',
-  frame_note_never_trimmed: 'O código nunca é cortado para caber na forma — isso impediria a leitura.',
+  frame_note_rounded: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): o resto é o quadrado de cantos arredondados à volta.',
+  frame_note_circle: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): o resto é o círculo à volta.',
+  frame_note_squircle: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): o resto é o quadrado arredondado à volta.',
+  frame_note_hexagon: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): o resto é o hexágono à volta.',
+  frame_note_star: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): o resto é a estrela à volta.',
+  frame_note_star_behind: 'O código ocupa {pct}% da imagem de {size}px ({inner}px): as pontas da estrela aparecem à volta dele.',
+  frame_note_never_trimmed: 'O código nunca é cortado para caber na forma: isso impediria a leitura.',
   module_style: 'Estilo dos módulos',
   // Module-shape buttons — keep short (a grid of six)
   dot_square: 'Quadrado',
@@ -174,13 +174,13 @@ const controls: Messages['controls'] = {
   barcode_type: 'Tipo de código de barras',
   barcode_value: 'Valor',
   barcode_value_aria: '{format}: valor',
-  barcode_static_note: 'Os códigos de barras são estáticos e sem estilo — sem cores, logótipo nem forma.',
+  barcode_static_note: 'Os códigos de barras são estáticos e sem estilo: sem cores, logótipo nem forma.',
   // One-line hint under the field, per format
-  barcode_hint_code128: 'Qualquer texto ou números — o código de barras de uso geral mais comum.',
+  barcode_hint_code128: 'Qualquer texto ou números: o código de barras de uso geral mais comum.',
   barcode_hint_ean13: '12 dígitos (o 13.º, de controlo, é acrescentado automaticamente) ou cole os 13.',
   barcode_hint_upca: '11 dígitos (dígito de controlo acrescentado) ou cole os 12.',
   barcode_hint_code39: 'A–Z em maiúsculas, 0–9 e - . $ / + % ou espaço.',
-  barcode_hint_itf14: 'Código de caixas de transporte — 13 dígitos (dígito de controlo acrescentado) ou os 14.',
+  barcode_hint_itf14: 'Código de caixas de transporte: 13 dígitos (dígito de controlo acrescentado) ou os 14.',
   // Validation errors, in red under the field
   barcode_error_code128: 'Introduza até {max} caracteres.',
   barcode_error_ean13: 'O EAN-13 precisa de 12 ou 13 dígitos.',

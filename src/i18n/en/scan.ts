@@ -7,7 +7,7 @@ export default {
   // Heading
   'headline': 'Scan a {em}', // page heading; {em} is headline_em, highlighted in orange
   'headline_em': 'QR code or barcode', // highlighted end of "Scan a QR code or barcode"
-  'intro': 'Point your camera at any QR code or 1D barcode (EAN, UPC, Code 128, Code 39…). Decoding happens on your device — the camera feed never leaves it.', // EAN, UPC, Code 128 and Code 39 are barcode format names, never translated
+  'intro': 'Point your camera at any QR code or 1D barcode (EAN, UPC, Code 128, Code 39…). Decoding happens on your device: the camera feed never leaves it.', // EAN, UPC, Code 128 and Code 39 are barcode format names, never translated
 
   // Over the viewfinder while the camera is not running
   'status_waiting': 'Waiting for camera access…', // while the camera permission prompt is up
@@ -66,6 +66,6 @@ export default {
   'blocked_browser': 'Camera access is blocked for this site. Allow it from the camera icon in your browser’s address bar, then try again.', // web browser
   'remembered_native': 'Your device remembers the answer, so you are only asked once.', // small line under the ask-on-open checkbox, in the phone app
   'remembered_browser': 'Your browser remembers this site’s camera permission.', // small line under the ask-on-open checkbox, in a browser
-  'granted_native': 'Camera access is allowed on this device — Scan opens straight to the viewfinder.', // small line under the camera, in the phone app; "Scan" is the tab name
-  'granted_browser': 'Camera access is allowed for this site — Scan opens straight to the viewfinder.', // small line under the camera, in a browser; "Scan" is the tab name
+  'granted_native': 'Camera access is allowed on this device: Scan opens straight to the viewfinder.', // small line under the camera, in the phone app; "Scan" is the tab name
+  'granted_browser': 'Camera access is allowed for this site: Scan opens straight to the viewfinder.', // small line under the camera, in a browser; "Scan" is the tab name
 } as const

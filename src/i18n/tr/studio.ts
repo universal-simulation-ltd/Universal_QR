@@ -8,7 +8,7 @@ const studio: Messages['studio'] = {
   // Header
   'headline': 'QR kodlar {em}. Sonsuza dek.',
   'headline_em': 'sorunsuz çalışır',
-  'lead': 'Renklerinizi seçin, modüllere şekil verin, bir logo ekleyin — kod cihazınızda anında oluşturulur. PNG, SVG, JPEG veya WebP olarak indirin.',
+  'lead': 'Renklerinizi seçin, modüllere şekil verin, bir logo ekleyin. Kod cihazınızda anında oluşturulur. PNG, SVG, JPEG veya WebP olarak indirin.',
 
   // Mode switch + reset
   'mode_aria': 'Düzenleyici modu',
@@ -27,7 +27,7 @@ const studio: Messages['studio'] = {
   'copy_png': 'PNG’yi panoya kopyala',
   'back_up_online': 'Daha sonra açmak için kaydet',
   'copied': '✓ Panoya kopyalandı',
-  'copy_unsupported': 'Kopyalama desteklenmiyor — İndir’i kullanın',
+  'copy_unsupported': 'Kopyalama desteklenmiyor. İndir’i kullanın',
   'scan_test_hint': 'Küçük boyutlarda basmadan önce mutlaka tarayarak test edin.',
   'export_failed': 'Üzgünüz, dışa aktarma başarısız oldu: {message}',
   'nothing_to_export': 'Henüz dışa aktarılacak bir şey yok.',
@@ -35,7 +35,7 @@ const studio: Messages['studio'] = {
 
   // Branding panel
   'presets_title': 'Hazır stiller',
-  'presets_hint': 'Bir başlangıç noktası — renkleri ve logoyu aşağıdan ayarlayın.',
+  'presets_hint': 'Bir başlangıç noktası: renkleri ve logoyu aşağıdan ayarlayın.',
   'colours_title': 'Renkler',
   'modules': 'Modüller',
   'background': 'Arka plan',
@@ -74,28 +74,28 @@ const studio: Messages['studio'] = {
   'enlarged_aria': 'Büyütülmüş QR kod: {name}',
   'click_to_dismiss': 'Kapatmak için tıklayın',
   'point_camera': 'Başka bir telefonun kamerasını bu koda doğrultun',
-  'scan_trouble': 'Sorun mu yaşıyorsunuz? Ekran parlaklığını en yükseğe çıkarın ve kameranın yakın çekim (makro) modunda olmadığından emin olun — kodun tamamı kadraja girecek şekilde biraz geri çekin.',
+  'scan_trouble': 'Sorun mu yaşıyorsunuz? Ekran parlaklığını en yükseğe çıkarın ve kameranın yakın çekim (makro) modunda olmadığından emin olun. Kodun tamamı kadraja girecek şekilde biraz geri çekin.',
   'press_to_save': 'Telefonda, kodu görsel olarak kaydetmek veya paylaşmak için üzerine basılı tutun.',
 
   // Regenerate style
   'regenerate': 'Stili yenile',
   'regenerate_title': 'Rastgele bir stil seç',
-  'regenerate_title_from': '{preset} — rastgele başka bir stil seç',
+  'regenerate_title_from': '{preset}: rastgele başka bir stil seç',
 
   // Link test (under the address box)
   'test_link': 'Bağlantıyı test et',
   'check_link': 'Bağlantıyı kontrol et',
   'check_link_title': 'Adreste bir şeyin yanıt verip vermediğini sorar. İstek UNI·SIM üzerinden değil, doğrudan bu cihazdan o siteye gider.',
-  'no_scheme': 'Başında {https} yok — bazı tarayıcılar bunu açar, bazıları ise düz metin olarak okur.',
+  'no_scheme': 'Başında {https} yok: bazı tarayıcılar bunu açar, bazıları ise düz metin olarak okur.',
   'add_https': 'https:// ekle',
-  'insecure': 'Bir {http} adresi. Açılır, ancak telefonlar bunu “Güvenli değil” olarak gösterir — ve bu sayfadan kontrol edilemez.',
+  'insecure': 'Bir {http} adresi. Açılır, ancak telefonlar bunu “Güvenli değil” olarak gösterir ve bu sayfadan kontrol edilemez.',
   'checking': 'Adres kontrol ediliyor…',
   'responds': 'Adres yanıt veriyor',
-  'responds_title': 'O adreste bir şey yanıt verdi. Gerçek bir sayfayı 404’ten ayırt edemez — emin olmak için açın.',
-  'offline': 'Çevrimdışı — kontrol edilmedi',
-  'timeout': 'Henüz yanıt yok — yalnızca yavaş olabilir',
+  'responds_title': 'O adreste bir şey yanıt verdi. Gerçek bir sayfayı 404’ten ayırt edemez. Emin olmak için açın.',
+  'offline': 'Çevrimdışı, kontrol edilmedi',
+  'timeout': 'Henüz yanıt yok. Yalnızca yavaş olabilir',
   'unreachable': 'Bu tarayıcıdan ulaşılamadı',
-  'not_proof_title': 'Bu, bağlantının bozuk olduğunu kanıtlamaz — bazı siteler bu tür kontrolleri reddeder. Emin olmak için bir sekmede açın.',
+  'not_proof_title': 'Bu, bağlantının bozuk olduğunu kanıtlamaz. Bazı siteler bu tür kontrolleri reddeder. Emin olmak için bir sekmede açın.',
 
   // Barcode preview
   'barcode_enter': 'Barkodunuzu önizlemek için bir değer girin.',
@@ -105,7 +105,7 @@ const studio: Messages['studio'] = {
   // Save to this device
   'save_title': 'Tasarımınızı kaydedin',
   'no_account': 'Hesapsız',
-  'save_body': 'Bu QR kodu bu cihazda tutun ve daha sonra yeniden açın — ücretsiz, giriş yapmadan. Tarayıcınızda kalır ve oradan hiç çıkmaz.',
+  'save_body': 'Bu QR kodu bu cihazda tutun ve daha sonra yeniden açın: ücretsiz, giriş yapmadan. Tarayıcınızda kalır ve oradan hiç çıkmaz.',
   'saved': '✓ Bu cihaza kaydedildi',
   'saving': 'Kaydediliyor…',
   'enter_url_to_save': 'Kaydetmek için bir URL girin',

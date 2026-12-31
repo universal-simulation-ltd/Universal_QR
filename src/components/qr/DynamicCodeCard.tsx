@@ -227,7 +227,7 @@ export default function DynamicCodeCard({
                 <button
                   type="button"
                   onClick={onCopy}
-                  className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                  className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                   aria-label={t('dynamic.copy_link_label')}
                 >
                   {copied ? '✓' : t('dynamic.copy')}
@@ -271,7 +271,7 @@ export default function DynamicCodeCard({
                   </button>
                   <button type="button" onClick={() => { setEditing(false); setError(null) }} className={buttonClass('quiet', 'sm')}>{t('dynamic.cancel')}</button>
                 </div>
-                <p className="text-[11px] text-slate-400">{t('dynamic.destination_hint')}</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">{t('dynamic.destination_hint')}</p>
               </div>
             ) : (
               <a href={code.target_url} target="_blank" rel="noreferrer" className="mt-1 block truncate text-sm text-slate-700 underline-offset-2 hover:text-orange-700 hover:underline dark:text-slate-300 dark:hover:text-orange-400" title={code.target_url}>
@@ -285,10 +285,10 @@ export default function DynamicCodeCard({
           <div className="mt-3 flex items-center gap-4">
             <div>
               <div className="text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">{code.scan_count.toLocaleString(intlLocale(t.lang))}</div>
-              <div className="text-[11px] uppercase tracking-wide text-slate-400">{t('dynamic.total_scans')}</div>
+              <div className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('dynamic.total_scans')}</div>
             </div>
             <Sparkline daily={daily} />
-            <div className="ml-auto text-right text-[11px] text-slate-400">
+            <div className="ml-auto text-right text-[11px] text-slate-500 dark:text-slate-400">
               {code.last_scan_at
                 ? <>{t('dynamic.last_scan')}<br /><span className="text-slate-600 dark:text-slate-300">{new Date(code.last_scan_at).toLocaleString(intlLocale(t.lang))}</span></>
                 : t('dynamic.no_scans_yet')}
@@ -356,7 +356,7 @@ export default function DynamicCodeCard({
               {savingBrand ? t('dynamic.saving') : t('dynamic.save_branding')}
             </button>
             <button type="button" onClick={() => { setBrandOpen(false); setBrandError(null) }} className={buttonClass('quiet', 'sm')}>{t('dynamic.cancel')}</button>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
               {t('dynamic.brand_save_hint')}
             </p>
           </div>

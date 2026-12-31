@@ -8,7 +8,7 @@ const studio: Messages['studio'] = {
   // Header
   'headline': 'Des QR codes qui {em}. Pour toujours.',
   'headline_em': 'marchent, tout simplement',
-  'lead': 'Choisissez vos couleurs, façonnez les modules, ajoutez un logo — le rendu se fait en direct, sur votre appareil. Téléchargez en PNG, SVG, JPEG ou WebP.',
+  'lead': 'Choisissez vos couleurs, façonnez les modules, ajoutez un logo. Le rendu se fait en direct, sur votre appareil. Téléchargez en PNG, SVG, JPEG ou WebP.',
 
   // Mode switch + reset
   'mode_aria': 'Mode de l’éditeur',
@@ -27,7 +27,7 @@ const studio: Messages['studio'] = {
   'copy_png': 'Copier le PNG dans le presse-papiers',
   'back_up_online': 'Enregistrer pour rouvrir plus tard',
   'copied': '✓ Copié dans le presse-papiers',
-  'copy_unsupported': 'Copie non prise en charge — utilisez Télécharger',
+  'copy_unsupported': 'Copie non prise en charge. Utilisez Télécharger',
   'scan_test_hint': 'Testez toujours le scan avant d’imprimer en petit format.',
   'export_failed': 'Désolé, l’exportation a échoué : {message}',
   'nothing_to_export': 'Rien à exporter pour l’instant.',
@@ -35,7 +35,7 @@ const studio: Messages['studio'] = {
 
   // Branding panel
   'presets_title': 'Styles prédéfinis',
-  'presets_hint': 'Un point de départ — ajustez les couleurs et le logo ci-dessous.',
+  'presets_hint': 'Un point de départ : ajustez les couleurs et le logo ci-dessous.',
   'colours_title': 'Couleurs',
   'modules': 'Modules',
   'background': 'Fond',
@@ -74,28 +74,28 @@ const studio: Messages['studio'] = {
   'enlarged_aria': 'QR code agrandi pour {name}',
   'click_to_dismiss': 'Cliquez pour fermer',
   'point_camera': 'Pointez l’appareil photo d’un autre téléphone vers ce code',
-  'scan_trouble': 'Des difficultés ? Réglez la luminosité de l’écran au maximum et vérifiez que l’appareil photo n’est pas en mode gros plan (macro) — reculez un peu pour que tout le code soit dans le cadre.',
+  'scan_trouble': 'Des difficultés ? Réglez la luminosité de l’écran au maximum et vérifiez que l’appareil photo n’est pas en mode gros plan (macro). Reculez un peu pour que tout le code soit dans le cadre.',
   'press_to_save': 'Sur un téléphone, appuyez longuement sur le code pour l’enregistrer ou le partager en tant qu’image.',
 
   // Regenerate style
   'regenerate': 'Changer de style',
   'regenerate_title': 'Choisir un style au hasard',
-  'regenerate_title_from': '{preset} — choisir un autre style au hasard',
+  'regenerate_title_from': '{preset} : choisir un autre style au hasard',
 
   // Link test (under the address box)
   'test_link': 'Tester le lien',
   'check_link': 'Vérifier le lien',
   'check_link_title': 'Demande à l’adresse si quelque chose répond. La requête va directement de cet appareil à ce site, sans passer par UNI·SIM.',
-  'no_scheme': 'Pas de {https} au début — certains lecteurs ouvriront cette adresse, d’autres la liront comme du simple texte.',
+  'no_scheme': 'Pas de {https} au début : certains lecteurs ouvriront cette adresse, d’autres la liront comme du simple texte.',
   'add_https': 'Ajouter https://',
-  'insecure': 'Une adresse en {http}. Elle s’ouvrira, mais les téléphones l’afficheront comme « Non sécurisé » — et elle ne peut pas être vérifiée depuis cette page.',
+  'insecure': 'Une adresse en {http}. Elle s’ouvrira, mais les téléphones l’afficheront comme « Non sécurisé », et elle ne peut pas être vérifiée depuis cette page.',
   'checking': 'Vérification de l’adresse…',
   'responds': 'L’adresse répond',
-  'responds_title': 'Quelque chose a répondu à cette adresse. Impossible de distinguer une vraie page d’une erreur 404 — ouvrez-la pour vous en assurer.',
-  'offline': 'Vous êtes hors ligne — non vérifié',
-  'timeout': 'Pas encore de réponse — c’est peut-être juste lent',
+  'responds_title': 'Quelque chose a répondu à cette adresse. Impossible de distinguer une vraie page d’une erreur 404. Ouvrez-la pour vous en assurer.',
+  'offline': 'Vous êtes hors ligne, non vérifié',
+  'timeout': 'Pas encore de réponse. C’est peut-être juste lent',
   'unreachable': 'Injoignable depuis ce navigateur',
-  'not_proof_title': 'Cela ne prouve pas que le lien est cassé — certains sites refusent ce type de vérification. Ouvrez-le dans un onglet pour vous en assurer.',
+  'not_proof_title': 'Cela ne prouve pas que le lien est cassé. Certains sites refusent ce type de vérification. Ouvrez-le dans un onglet pour vous en assurer.',
 
   // Barcode preview
   'barcode_enter': 'Saisissez une valeur pour prévisualiser votre code-barres.',
@@ -105,7 +105,7 @@ const studio: Messages['studio'] = {
   // Save to this device
   'save_title': 'Enregistrer votre création',
   'no_account': 'Sans compte',
-  'save_body': 'Conservez ce QR code sur cet appareil et rouvrez-le plus tard — gratuitement, sans connexion. Il reste dans votre navigateur et ne le quitte jamais.',
+  'save_body': 'Conservez ce QR code sur cet appareil et rouvrez-le plus tard : gratuitement, sans connexion. Il reste dans votre navigateur et ne le quitte jamais.',
   'saved': '✓ Enregistré sur cet appareil',
   'saving': 'Enregistrement…',
   'enter_url_to_save': 'Saisissez une URL à enregistrer',

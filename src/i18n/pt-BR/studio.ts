@@ -8,7 +8,7 @@ const studio: Messages['studio'] = {
   // Header
   'headline': 'QR codes que {em}. Para sempre.',
   'headline_em': 'simplesmente funcionam',
-  'lead': 'Escolha as cores, dê forma aos módulos, coloque um logotipo — tudo aparece em tempo real, no seu dispositivo. Baixe em PNG, SVG, JPEG ou WebP.',
+  'lead': 'Escolha as cores, dê forma aos módulos, coloque um logotipo. Tudo aparece em tempo real, no seu dispositivo. Baixe em PNG, SVG, JPEG ou WebP.',
 
   // Mode switch + reset
   'mode_aria': 'Modo do editor',
@@ -27,7 +27,7 @@ const studio: Messages['studio'] = {
   'copy_png': 'Copiar PNG para a área de transferência',
   'back_up_online': 'Salvar para abrir depois',
   'copied': '✓ Copiado para a área de transferência',
-  'copy_unsupported': 'Não é possível copiar — use Baixar',
+  'copy_unsupported': 'Não é possível copiar. Use Baixar',
   'scan_test_hint': 'Sempre teste a leitura antes de imprimir em tamanhos pequenos.',
   'export_failed': 'Desculpe, a exportação falhou: {message}',
   'nothing_to_export': 'Nada para exportar ainda.',
@@ -35,7 +35,7 @@ const studio: Messages['studio'] = {
 
   // Branding panel
   'presets_title': 'Estilos predefinidos',
-  'presets_hint': 'Um ponto de partida — ajuste as cores e o logotipo abaixo.',
+  'presets_hint': 'Um ponto de partida: ajuste as cores e o logotipo abaixo.',
   'colours_title': 'Cores',
   'modules': 'Módulos',
   'background': 'Fundo',
@@ -74,28 +74,28 @@ const studio: Messages['studio'] = {
   'enlarged_aria': 'QR code ampliado de {name}',
   'click_to_dismiss': 'Clique para fechar',
   'point_camera': 'Aponte a câmera de outro celular para este código',
-  'scan_trouble': 'Com dificuldade? Aumente o brilho da tela ao máximo e confira se a câmera não está no modo de close (macro) — afaste um pouco o celular para que o código inteiro caiba no enquadramento.',
+  'scan_trouble': 'Com dificuldade? Aumente o brilho da tela ao máximo e confira se a câmera não está no modo de close (macro). Afaste um pouco o celular para que o código inteiro caiba no enquadramento.',
   'press_to_save': 'No celular, toque e segure o código para salvá-lo ou compartilhá-lo como imagem.',
 
   // Regenerate style
   'regenerate': 'Trocar estilo',
   'regenerate_title': 'Escolher um estilo aleatório',
-  'regenerate_title_from': '{preset} — escolher outro estilo aleatório',
+  'regenerate_title_from': '{preset}: escolher outro estilo aleatório',
 
   // Link test (under the address box)
   'test_link': 'Testar link',
   'check_link': 'Verificar link',
   'check_link_title': 'Pergunta ao endereço se há algo respondendo. A solicitação vai direto deste dispositivo para esse site, sem passar pela UNI·SIM.',
-  'no_scheme': 'Sem {https} no início — alguns leitores vão abrir o endereço, outros vão lê-lo como texto simples.',
+  'no_scheme': 'Sem {https} no início: alguns leitores vão abrir o endereço, outros vão lê-lo como texto simples.',
   'add_https': 'Adicionar https://',
-  'insecure': 'Um endereço {http}. Ele abre, mas os celulares o mostram como “Não seguro” — e não é possível verificá-lo por esta página.',
+  'insecure': 'Um endereço {http}. Ele abre, mas os celulares o mostram como “Não seguro”, e não é possível verificá-lo por esta página.',
   'checking': 'Verificando o endereço…',
   'responds': 'O endereço responde',
-  'responds_title': 'Algo respondeu nesse endereço. Não dá para distinguir uma página real de um erro 404 — abra o link para ter certeza.',
-  'offline': 'Você está off-line — não verificado',
-  'timeout': 'Sem resposta ainda — pode ser só lentidão',
+  'responds_title': 'Algo respondeu nesse endereço. Não dá para distinguir uma página real de um erro 404. Abra o link para ter certeza.',
+  'offline': 'Você está off-line, não verificado',
+  'timeout': 'Sem resposta ainda. Pode ser só lentidão',
   'unreachable': 'Não foi possível acessar deste navegador',
-  'not_proof_title': 'Isso não prova que o link está quebrado — alguns sites recusam esse tipo de verificação. Abra em uma aba para ter certeza.',
+  'not_proof_title': 'Isso não prova que o link está quebrado. Alguns sites recusam esse tipo de verificação. Abra em uma aba para ter certeza.',
 
   // Barcode preview
   'barcode_enter': 'Digite um valor para ver a prévia do código de barras.',
@@ -105,7 +105,7 @@ const studio: Messages['studio'] = {
   // Save to this device
   'save_title': 'Salve seu design',
   'no_account': 'Sem conta',
-  'save_body': 'Guarde este QR code neste dispositivo e abra de novo quando quiser — gratuito e sem login. Ele fica no seu navegador e nunca sai dele.',
+  'save_body': 'Guarde este QR code neste dispositivo e abra de novo quando quiser: gratuito e sem login. Ele fica no seu navegador e nunca sai dele.',
   'saved': '✓ Salvo neste dispositivo',
   'saving': 'Salvando…',
   'enter_url_to_save': 'Digite uma URL para salvar',

@@ -4,7 +4,7 @@ const scan: Messages['scan'] = {
   // Heading
   'headline': '{em} tarayın',
   'headline_em': 'QR kod veya barkod',
-  'intro': 'Kameranızı herhangi bir QR koda veya 1D barkoda (EAN, UPC, Code 128, Code 39…) doğrultun. Kod çözme cihazınızda gerçekleşir — kamera görüntüsü cihazdan hiç çıkmaz.',
+  'intro': 'Kameranızı herhangi bir QR koda veya 1D barkoda (EAN, UPC, Code 128, Code 39…) doğrultun. Kod çözme cihazınızda gerçekleşir: kamera görüntüsü cihazdan hiç çıkmaz.',
 
   // Over the viewfinder while the camera is not running
   'status_waiting': 'Kamera erişimi bekleniyor…',
@@ -53,8 +53,8 @@ const scan: Messages['scan'] = {
   'blocked_browser': 'Bu site için kamera erişimi engellendi. Tarayıcınızın adres çubuğundaki kamera simgesinden izin verin, sonra yeniden deneyin.',
   'remembered_native': 'Cihazınız yanıtı hatırlar, bu yüzden yalnızca bir kez sorulur.',
   'remembered_browser': 'Tarayıcınız bu sitenin kamera iznini hatırlar.',
-  'granted_native': 'Bu cihazda kamera erişimine izin verildi — Tara sekmesi doğrudan kamera görüntüsüyle açılır.',
-  'granted_browser': 'Bu site için kamera erişimine izin verildi — Tara sekmesi doğrudan kamera görüntüsüyle açılır.',
+  'granted_native': 'Bu cihazda kamera erişimine izin verildi: Tara sekmesi doğrudan kamera görüntüsüyle açılır.',
+  'granted_browser': 'Bu site için kamera erişimine izin verildi: Tara sekmesi doğrudan kamera görüntüsüyle açılır.',
 }
 
 export default scan

@@ -194,7 +194,7 @@ export default function QrStudio() {
                 the promise a static code keeps: it never expires (James,
                 2026-09-30). It was "QR Codes that just. work. FOREVER.". */}
             {t.rich('studio.headline', {
-              em: <span className="text-orange-600 dark:text-orange-400">{t('studio.headline_em')}</span>,
+              em: <span className="text-orange-700 md:text-orange-600 dark:text-orange-400">{t('studio.headline_em')}</span>,
             })}
           </h1>
           <p className="mt-2 hidden text-slate-600 sm:block dark:text-slate-300">
@@ -403,7 +403,7 @@ function ExportButton({
             dropUp ? 'bottom-full mb-2' : 'mt-2'
           }`}
         >
-          <p className="px-3 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+          <p className="px-3 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             {t('studio.download_as')}
           </p>
           {otherFormats.map((f) => (

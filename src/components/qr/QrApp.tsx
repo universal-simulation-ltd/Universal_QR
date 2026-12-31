@@ -84,7 +84,7 @@ function TopTab({
     >
       <span className="flex flex-col items-start gap-1 text-left">
         <span>{label}</span>
-        <span className="hidden text-[11px] font-medium text-slate-400 md:block">{hint}</span>
+        <span className="hidden text-[11px] font-medium text-slate-600 dark:text-slate-400 md:block">{hint}</span>
       </span>
     </button>
   )

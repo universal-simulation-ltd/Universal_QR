@@ -236,7 +236,7 @@ export default function QrPreview({ compact = false }: { compact?: boolean } = {
           {title}
         </div>
         {hasData && summary.detail && (
-          <div className="text-xs text-slate-500 truncate dark:text-slate-400" title={summary.detail}>
+          <div className="text-xs text-slate-600 truncate dark:text-slate-400" title={summary.detail}>
             {summary.detail}
           </div>
         )}

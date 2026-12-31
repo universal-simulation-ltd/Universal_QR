@@ -12,17 +12,17 @@ const dynamic: Messages['dynamic'] = {
   // Dynamic tab — header
   'title': 'QR codes dinâmicos',
   'requires_universal_id': 'Requer um Universal ID',
-  'intro': 'Um código impresso, um destino que você pode mudar a qualquer momento — e uma contagem de leituras em tempo real. O link continua fixo ({link}); você escolhe para onde ele leva as pessoas sempre que quiser.',
+  'intro': 'Um código impresso, um destino que você pode mudar a qualquer momento, e uma contagem de leituras em tempo real. O link continua fixo ({link}); você escolhe para onde ele leva as pessoas sempre que quiser.',
 
   // Dynamic tab — signed out
   'signin_title': 'Crie um Universal ID para fazer QR codes dinâmicos GRÁTIS.',
-  'signin_body': 'Um QR code dinâmico contém um link curto que guardamos para você no seu {id} — é assim que dá para mudar o destino depois de imprimir e ver quantas leituras ele teve. A aba {qr} continua 100% gratuita e no seu dispositivo.',
+  'signin_body': 'Um QR code dinâmico contém um link curto que guardamos para você no seu {id}. É assim que dá para mudar o destino depois de imprimir e ver quantas leituras ele teve. A aba {qr} continua 100% gratuita e no seu dispositivo.',
   'signin_body_qr_tab': 'Criar',
 
   // Dynamic tab — branding for new codes
   'branding_title': 'Marca dos novos códigos',
-  'branding_hint_org': 'Por padrão, usa o ícone e a cor da sua organização. Cada código mantém o visual com que foi criado — para mudar um que já existe, use Afinar marca no cartão dele.',
-  'branding_hint_no_org': 'Cada código mantém o visual com que foi criado — para mudar um que já existe, use Afinar marca no cartão dele. Adicione um logotipo e uma cor de marca à sua organização e eles aparecem aqui automaticamente.',
+  'branding_hint_org': 'Por padrão, usa o ícone e a cor da sua organização. Cada código mantém o visual com que foi criado. Para mudar um que já existe, use Afinar marca no cartão dele.',
+  'branding_hint_no_org': 'Cada código mantém o visual com que foi criado. Para mudar um que já existe, use Afinar marca no cartão dele. Adicione um logotipo e uma cor de marca à sua organização e eles aparecem aqui automaticamente.',
   'branding_reset': 'Redefinir',
   'branding_preview_caption': 'Exemplo · unisim.co.uk',
   'branding_preview_label': 'Exemplo de QR code dinâmico com a sua marca',
@@ -47,7 +47,7 @@ const dynamic: Messages['dynamic'] = {
   'at_limit_make_room': 'Você usou seus códigos dinâmicos gratuitos. Exclua um para liberar espaço.',
 
   // Dynamic tab — errors
-  'error_branding_too_large': 'Essa marca é grande demais para salvar — tente um logotipo central menor.',
+  'error_branding_too_large': 'Essa marca é grande demais para salvar. Tente um logotipo central menor.',
   'error_no_org': 'Os códigos online ficam salvos com a sua empresa, e seu Universal ID ainda não tem uma. Criar é grátis.',
   'setup_company_button': 'Criar uma empresa →',
   'error_could_not_create': 'Não foi possível criar este código dinâmico.',
@@ -57,7 +57,7 @@ const dynamic: Messages['dynamic'] = {
   // Dynamic tab — the list of codes
   'your_codes': 'Seus códigos dinâmicos',
   'card_key': 'Código dinâmico',
-  'empty': 'Nenhum código dinâmico ainda. Crie o primeiro à esquerda — você pode redirecioná-lo quando quiser e acompanhar as leituras chegando.',
+  'empty': 'Nenhum código dinâmico ainda. Crie o primeiro à esquerda. Você pode redirecioná-lo quando quiser e acompanhar as leituras chegando.',
 
   // A dynamic code's card
   'tap_to_enlarge': 'Toque para ampliar',
@@ -71,7 +71,7 @@ const dynamic: Messages['dynamic'] = {
   'redirects_to': 'Redireciona para',
   'change_destination': 'Mudar destino',
   'save_destination': 'Salvar destino',
-  'destination_hint': 'O código impresso continua o mesmo — só muda para onde ele leva as pessoas.',
+  'destination_hint': 'O código impresso continua o mesmo: só muda para onde ele leva as pessoas.',
   'error_could_not_update_destination': 'Não foi possível atualizar o destino.',
   'total_scans': 'Total de leituras',
   'last_scan': 'Última leitura',
@@ -87,9 +87,9 @@ const dynamic: Messages['dynamic'] = {
   'brand_preview_caption': 'Prévia · {target}',
   'brand_preview_label': 'Prévia de {name} com esta marca',
   'save_branding': 'Salvar marca',
-  'brand_save_hint': 'O link e a contagem de leituras não mudam — mas o que já foi impresso mantém o visual antigo, então baixe o código de novo.',
+  'brand_save_hint': 'O link e a contagem de leituras não mudam, mas o que já foi impresso mantém o visual antigo, então baixe o código de novo.',
   'error_could_not_save_branding': 'Não foi possível salvar a marca deste código.',
-  'error_design_too_large': 'Esse design é grande demais para salvar — tente um logotipo central menor.',
+  'error_design_too_large': 'Esse design é grande demais para salvar. Tente um logotipo central menor.',
 
   // "Back up this QR code" dialog
   'backup_title': 'Salvar este QR code',
@@ -105,7 +105,7 @@ const dynamic: Messages['dynamic'] = {
   'backup_none_yet': 'Nenhum ainda.',
   'backup_open': 'Abrir',
   'backup_delete_title': 'Excluir este backup',
-  'backup_missing': '{file} aparece aqui, mas não há nenhum arquivo por trás dele — esse salvamento nunca foi concluído, então nada chegou a ser armazenado. A vaga de salvamento continua reservada para ele.',
+  'backup_missing': '{file} aparece aqui, mas não há nenhum arquivo por trás dele. Esse salvamento nunca foi concluído, então nada chegou a ser armazenado. A vaga de salvamento continua reservada para ele.',
   'backup_remove_entry': 'Remover esta entrada e liberar a vaga',
   'backup_could_not_store': 'Não foi possível armazenar este QR code.',
   'backup_could_not_delete': 'Não foi possível excluir este QR code.',

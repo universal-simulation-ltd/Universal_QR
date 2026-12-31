@@ -9,7 +9,7 @@ const controls: Messages['controls'] = {
 
   // ── Style presets ──────────────────────────────────────────────────────
   presets_title: 'Styles prédéfinis',
-  presets_desc: 'Un point de départ — ajustez ce que vous voulez ci-dessous.',
+  presets_desc: 'Un point de départ : ajustez ce que vous voulez ci-dessous.',
   // Preset names, on chips — keep short, one word
   preset_classic: 'Classique',
   preset_rounded: 'Arrondi',
@@ -35,13 +35,13 @@ const controls: Messages['controls'] = {
   // Contrast warnings (amber box under the colours)
   contrast_inverted_background_title: 'Modules clairs sur fond sombre.',
   contrast_inverted_background_body:
-    'La norme QR prévoit l’inverse, et les lecteurs stricts refusent purement et simplement un code inversé — l’onglet Scanner de cette application en fait partie. La plupart des appareils photo de téléphone s’en accommodent, mais inversez les deux couleurs si le code doit fonctionner partout.',
+    'La norme QR prévoit l’inverse, et les lecteurs stricts refusent purement et simplement un code inversé. L’onglet Scanner de cette application en fait partie. La plupart des appareils photo de téléphone s’en accommodent, mais inversez les deux couleurs si le code doit fonctionner partout.',
   contrast_inverted_star_title: 'Modules clairs sur une étoile sombre.',
   contrast_inverted_star_body:
-    'La norme QR prévoit l’inverse, et les lecteurs stricts refusent purement et simplement un code inversé — l’onglet Scanner de cette application en fait partie. La plupart des appareils photo de téléphone s’en accommodent, mais foncez les modules ou éclaircissez l’étoile derrière eux si le code doit fonctionner partout.',
+    'La norme QR prévoit l’inverse, et les lecteurs stricts refusent purement et simplement un code inversé. L’onglet Scanner de cette application en fait partie. La plupart des appareils photo de téléphone s’en accommodent, mais foncez les modules ou éclaircissez l’étoile derrière eux si le code doit fonctionner partout.',
   contrast_low_star_title: 'Contraste insuffisant entre les modules et l’étoile derrière eux.',
   contrast_low_star_body:
-    '{ratio}:1, alors qu’un lecteur demande au moins {min}:1. L’étoile se trouve sous la majeure partie du code : pour un scanner, c’est donc un fond — aussi clair que soit la page autour. Éclaircissez l’étoile ou foncez les modules.',
+    '{ratio}:1, alors qu’un lecteur demande au moins {min}:1. L’étoile se trouve sous la majeure partie du code : pour un scanner, c’est donc un fond, aussi clair que soit la page autour. Éclaircissez l’étoile ou foncez les modules.',
   contrast_low_modules_title: 'Contraste insuffisant entre les modules et le fond.',
   contrast_low_modules_body:
     '{ratio}:1, alors qu’un lecteur demande au moins {min}:1. Des codes aussi peu contrastés se scannent souvent à l’écran, puis échouent une fois imprimés ou vus de loin. Foncez la couleur des modules ou éclaircissez le fond.',
@@ -65,9 +65,9 @@ const controls: Messages['controls'] = {
   star_placement_behind: 'Étoile derrière',
   star_colour: 'Couleur de l’étoile',
   star_behind_desc:
-    'L’étoile se place derrière le code comme une toile de fond, ses branches dépassant tout autour — le style de l’étoile QR d’Universal PDF. Le code est dessiné par-dessus l’étoile au lieu d’être comprimé entre ses branches : il est donc environ une fois et demie plus grand que le même design réglé sur Dans l’étoile, et d’autant plus facile à scanner. Dans cette disposition, la décoration n’a pas d’anneau à remplir : elle n’est donc pas proposée.',
+    'L’étoile se place derrière le code comme une toile de fond, ses branches dépassant tout autour : le style de l’étoile QR d’Universal PDF. Le code est dessiné par-dessus l’étoile au lieu d’être comprimé entre ses branches : il est donc environ une fois et demie plus grand que le même design réglé sur Dans l’étoile, et d’autant plus facile à scanner. Dans cette disposition, la décoration n’a pas d’anneau à remplir : elle n’est donc pas proposée.',
   star_inside_desc:
-    'Le code se place à l’intérieur de l’étoile, sans jamais dépasser de ses bords. L’étoile reste ainsi entière, au prix d’un code beaucoup plus petit — les cinq creux de l’étoile entament chaque côté du carré qui peut y tenir.',
+    'Le code se place à l’intérieur de l’étoile, sans jamais dépasser de ses bords. L’étoile reste ainsi entière, au prix d’un code beaucoup plus petit : les cinq creux de l’étoile entament chaque côté du carré qui peut y tenir.',
   decoration: 'Décoration',
   // Decoration buttons — keep short, one word
   decor_none: 'Aucune',
@@ -77,17 +77,17 @@ const controls: Messages['controls'] = {
   decoration_matches_hint: 'Désactivez pour donner à la décoration sa propre couleur.',
   decoration_colour: 'Couleur de la décoration',
   decoration_on_note:
-    'La décoration remplit l’espace que la forme laisse autour du code — et elle a besoin de cet espace : le code est donc dessiné plus petit pour lui en faire. Exportez en plus grand que d’habitude et testez le scan avant d’imprimer. Elle se trouve en dehors du code : sa couleur est donc libre, aucune règle de contraste ne s’applique.',
+    'La décoration remplit l’espace que la forme laisse autour du code, et elle a besoin de cet espace : le code est donc dessiné plus petit pour lui en faire. Exportez en plus grand que d’habitude et testez le scan avant d’imprimer. Elle se trouve en dehors du code : sa couleur est donc libre, aucune règle de contraste ne s’applique.',
   decoration_off_note:
     'Remplit l’espace qu’une forme laisse autour du code. En choisir une transforme un code carré en cercle, puisqu’une forme carrée ne laisse aucun espace à remplir.',
   // How much of the image the code fills on a shaped plate
-  frame_note_rounded: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — le reste est le carré à coins arrondis qui l’entoure.',
-  frame_note_circle: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — le reste est le cercle qui l’entoure.',
-  frame_note_squircle: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — le reste est le carré arrondi qui l’entoure.',
-  frame_note_hexagon: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — le reste est l’hexagone qui l’entoure.',
-  frame_note_star: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — le reste est l’étoile qui l’entoure.',
-  frame_note_star_behind: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) — les branches de l’étoile dépassent tout autour.',
-  frame_note_never_trimmed: 'Le code n’est jamais rogné pour épouser la forme — il ne pourrait plus être scanné.',
+  frame_note_rounded: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : le reste est le carré à coins arrondis qui l’entoure.',
+  frame_note_circle: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : le reste est le cercle qui l’entoure.',
+  frame_note_squircle: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : le reste est le carré arrondi qui l’entoure.',
+  frame_note_hexagon: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : le reste est l’hexagone qui l’entoure.',
+  frame_note_star: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : le reste est l’étoile qui l’entoure.',
+  frame_note_star_behind: 'Le code occupe {pct} % de l’image de {size} px ({inner} px) : les branches de l’étoile dépassent tout autour.',
+  frame_note_never_trimmed: 'Le code n’est jamais rogné pour épouser la forme : il ne pourrait plus être scanné.',
   module_style: 'Style des modules',
   // Module-shape buttons — keep short (a grid of six)
   dot_square: 'Carré',
@@ -174,13 +174,13 @@ const controls: Messages['controls'] = {
   barcode_type: 'Type de code-barres',
   barcode_value: 'Valeur',
   barcode_value_aria: 'Valeur {format}',
-  barcode_static_note: 'Les codes-barres sont statiques et sans style — ni couleurs, ni logo, ni forme.',
+  barcode_static_note: 'Les codes-barres sont statiques et sans style : ni couleurs, ni logo, ni forme.',
   // One-line hint under the field, per format
-  barcode_hint_code128: 'Texte ou chiffres, au choix — le code-barres polyvalent le plus courant.',
+  barcode_hint_code128: 'Texte ou chiffres, au choix : le code-barres polyvalent le plus courant.',
   barcode_hint_ean13: '12 chiffres (le 13e, de contrôle, est ajouté pour vous), ou collez les 13.',
   barcode_hint_upca: '11 chiffres (chiffre de contrôle ajouté), ou collez les 12.',
   barcode_hint_code39: 'Majuscules A–Z, 0–9 et - . $ / + % ou espace.',
-  barcode_hint_itf14: 'Code des cartons d’expédition — 13 chiffres (chiffre de contrôle ajouté) ou les 14.',
+  barcode_hint_itf14: 'Code des cartons d’expédition : 13 chiffres (chiffre de contrôle ajouté) ou les 14.',
   // Validation errors, in red under the field
   barcode_error_code128: 'Saisissez {max} caractères au maximum.',
   barcode_error_ean13: 'EAN-13 : 12 ou 13 chiffres requis.',

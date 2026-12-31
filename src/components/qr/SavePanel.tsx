@@ -207,7 +207,7 @@ export default function SavePanel() {
                 <span className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200">
                   {design.name || t('studio.untitled_design')}
                 </span>
-                <span className="block truncate text-[10px] text-slate-400" title={design.config.data}>
+                <span className="block truncate text-[10px] text-slate-500 dark:text-slate-400" title={design.config.data}>
                   {design.config.data}
                 </span>
               </span>

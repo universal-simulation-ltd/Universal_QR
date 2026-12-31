@@ -4,7 +4,7 @@ const scan: Messages['scan'] = {
   // Heading
   'headline': 'Ler um {em}',
   'headline_em': 'código QR ou código de barras',
-  'intro': 'Aponte a câmara para qualquer código QR ou código de barras 1D (EAN, UPC, Code 128, Code 39…). A descodificação é feita no seu dispositivo — a imagem da câmara nunca sai dele.',
+  'intro': 'Aponte a câmara para qualquer código QR ou código de barras 1D (EAN, UPC, Code 128, Code 39…). A descodificação é feita no seu dispositivo: a imagem da câmara nunca sai dele.',
 
   // Over the viewfinder while the camera is not running
   'status_waiting': 'A aguardar acesso à câmara…',
@@ -53,8 +53,8 @@ const scan: Messages['scan'] = {
   'blocked_browser': 'O acesso à câmara está bloqueado para este site. Permita-o no ícone da câmara na barra de endereço do navegador e tente novamente.',
   'remembered_native': 'O dispositivo memoriza a resposta, por isso o pedido só aparece uma vez.',
   'remembered_browser': 'O navegador memoriza a autorização de acesso à câmara deste site.',
-  'granted_native': 'O acesso à câmara está autorizado neste dispositivo — o separador Ler abre diretamente no visor.',
-  'granted_browser': 'O acesso à câmara está autorizado para este site — o separador Ler abre diretamente no visor.',
+  'granted_native': 'O acesso à câmara está autorizado neste dispositivo: o separador Ler abre diretamente no visor.',
+  'granted_browser': 'O acesso à câmara está autorizado para este site: o separador Ler abre diretamente no visor.',
 }
 
 export default scan

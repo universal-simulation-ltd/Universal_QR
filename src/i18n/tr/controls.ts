@@ -9,7 +9,7 @@ const controls: Messages['controls'] = {
 
   // ── Style presets ──────────────────────────────────────────────────────
   presets_title: 'Hazır stiller',
-  presets_desc: 'Bir başlangıç noktası — aşağıdaki her şeyi ayarlayabilirsiniz.',
+  presets_desc: 'Bir başlangıç noktası: aşağıdaki her şeyi ayarlayabilirsiniz.',
   // Preset names, on chips — keep short, one word
   preset_classic: 'Klasik',
   preset_rounded: 'Yuvarlak',
@@ -36,10 +36,10 @@ const controls: Messages['controls'] = {
   // sentence followed by the rest. {ratio} is like "2.4", {min} is "3".
   contrast_inverted_background_title: 'Koyu arka plan üzerinde açık modüller.',
   contrast_inverted_background_body:
-    'QR standardı bunun tersini bekler ve katı okuyucular ters çevrilmiş bir kodu doğrudan reddeder — bu uygulamanın kendi Tara sekmesi de bunlardan biridir. Çoğu telefon kamerası bununla başa çıkar, ancak kodun her yerde çalışması gerekiyorsa iki rengin yerini değiştirin.',
+    'QR standardı bunun tersini bekler ve katı okuyucular ters çevrilmiş bir kodu doğrudan reddeder. Bu uygulamanın kendi Tara sekmesi de bunlardan biridir. Çoğu telefon kamerası bununla başa çıkar, ancak kodun her yerde çalışması gerekiyorsa iki rengin yerini değiştirin.',
   contrast_inverted_star_title: 'Koyu bir yıldız üzerinde açık modüller.',
   contrast_inverted_star_body:
-    'QR standardı bunun tersini bekler ve katı okuyucular ters çevrilmiş bir kodu doğrudan reddeder — bu uygulamanın kendi Tara sekmesi de bunlardan biridir. Çoğu telefon kamerası bununla başa çıkar, ancak kodun her yerde çalışması gerekiyorsa modüllerin rengini koyulaştırın ya da arkalarındaki yıldızın rengini açın.',
+    'QR standardı bunun tersini bekler ve katı okuyucular ters çevrilmiş bir kodu doğrudan reddeder. Bu uygulamanın kendi Tara sekmesi de bunlardan biridir. Çoğu telefon kamerası bununla başa çıkar, ancak kodun her yerde çalışması gerekiyorsa modüllerin rengini koyulaştırın ya da arkalarındaki yıldızın rengini açın.',
   contrast_low_star_title: 'Modüller ile arkalarındaki yıldız arasında kontrast düşük.',
   contrast_low_star_body:
     '{ratio}:1; oysa bir okuyucu en az {min}:1 ister. Yıldız kodun büyük bölümünün altında durur; bu yüzden çevresindeki sayfa ne kadar açık olursa olsun, tarayıcı açısından bir arka plandır. Yıldızın rengini açın ya da modüllerin rengini koyulaştırın.',
@@ -66,9 +66,9 @@ const controls: Messages['controls'] = {
   star_placement_behind: 'Yıldız arkada',
   star_colour: 'Yıldız rengi',
   star_behind_desc:
-    'Yıldız, kodun arkasında bir fon olarak durur ve uçları kodun çevresinde görünür — Universal PDF’teki QR yıldız işaretinin görünümü. Kod, yıldızın uçlarının arasına sıkıştırılmak yerine yıldızın üzerine çizilir; bu yüzden aynı tasarımın “Yıldızın içinde” ayarındaki hâlinden yaklaşık bir buçuk kat büyüktür ve buna bağlı olarak taranması daha kolaydır. Bu düzende süslemenin dolduracağı bir halka olmadığından süsleme sunulmaz.',
+    'Yıldız, kodun arkasında bir fon olarak durur ve uçları kodun çevresinde görünür: Universal PDF’teki QR yıldız işaretinin görünümü. Kod, yıldızın uçlarının arasına sıkıştırılmak yerine yıldızın üzerine çizilir; bu yüzden aynı tasarımın “Yıldızın içinde” ayarındaki hâlinden yaklaşık bir buçuk kat büyüktür ve buna bağlı olarak taranması daha kolaydır. Bu düzende süslemenin dolduracağı bir halka olmadığından süsleme sunulmaz.',
   star_inside_desc:
-    'Kod yıldızın içinde durur ve kenarlarını hiçbir zaman aşmaz. Bu, yıldızı bütün tutar, ancak kod çok daha küçük olur — yıldızın beş girintisi, içine sığan karenin her kenarını daraltır.',
+    'Kod yıldızın içinde durur ve kenarlarını hiçbir zaman aşmaz. Bu, yıldızı bütün tutar, ancak kod çok daha küçük olur: yıldızın beş girintisi, içine sığan karenin her kenarını daraltır.',
   decoration: 'Süsleme',
   // Decoration buttons — keep short, one word
   decor_none: 'Yok',
@@ -78,18 +78,18 @@ const controls: Messages['controls'] = {
   decoration_matches_hint: 'Süslemeye kendi rengini vermek için kapatın.',
   decoration_colour: 'Süsleme rengi',
   decoration_on_note:
-    'Süsleme, şeklin kodun çevresinde bıraktığı alanı doldurur — ve bu alana ihtiyaç duyar; bu yüzden kod, yer açmak için daha küçük çizilir. Her zamankinden büyük dışa aktarın ve basmadan önce tarayarak test edin. Süsleme kodun dışında durduğu için rengi serbesttir — uyulması gereken bir kontrast kuralı yoktur.',
+    'Süsleme, şeklin kodun çevresinde bıraktığı alanı doldurur ve bu alana ihtiyaç duyar; bu yüzden kod, yer açmak için daha küçük çizilir. Her zamankinden büyük dışa aktarın ve basmadan önce tarayarak test edin. Süsleme kodun dışında durduğu için rengi serbesttir: uyulması gereken bir kontrast kuralı yoktur.',
   decoration_off_note:
     'Şekilli bir zeminin kodun çevresinde bıraktığı alanı doldurur. Birini seçmek kare bir kodu daireye çevirir, çünkü kare bir zeminde doldurulacak alan yoktur.',
   // How much of the image the code fills on a shaped plate. {pct} is a
   // percentage number, {size} and {inner} are pixel counts.
-  frame_note_rounded: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — geri kalanı çevresindeki yuvarlatılmış karedir.',
-  frame_note_circle: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — geri kalanı çevresindeki dairedir.',
-  frame_note_squircle: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — geri kalanı çevresindeki yuvarlak karedir.',
-  frame_note_hexagon: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — geri kalanı çevresindeki altıgendir.',
-  frame_note_star: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — geri kalanı çevresindeki yıldızdır.',
-  frame_note_star_behind: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur — yıldızın uçları çevresinde görünür.',
-  frame_note_never_trimmed: 'Kod hiçbir zaman şekle sığdırmak için kırpılmaz — bu, taranmasını engeller.',
+  frame_note_rounded: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: geri kalanı çevresindeki yuvarlatılmış karedir.',
+  frame_note_circle: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: geri kalanı çevresindeki dairedir.',
+  frame_note_squircle: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: geri kalanı çevresindeki yuvarlak karedir.',
+  frame_note_hexagon: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: geri kalanı çevresindeki altıgendir.',
+  frame_note_star: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: geri kalanı çevresindeki yıldızdır.',
+  frame_note_star_behind: 'Kod, {size}px boyutundaki görselin %{pct} kadarını ({inner}px) doldurur: yıldızın uçları çevresinde görünür.',
+  frame_note_never_trimmed: 'Kod hiçbir zaman şekle sığdırmak için kırpılmaz: bu, taranmasını engeller.',
   module_style: 'Modül stili',
   // Module-shape buttons — keep short (a grid of six)
   dot_square: 'Kare',
@@ -176,13 +176,13 @@ const controls: Messages['controls'] = {
   barcode_type: 'Barkod türü',
   barcode_value: 'Değer',
   barcode_value_aria: '{format} değeri',
-  barcode_static_note: 'Barkodlar statik ve sadedir — renk, logo ya da şekil eklenmez.',
+  barcode_static_note: 'Barkodlar statik ve sadedir: renk, logo ya da şekil eklenmez.',
   // One-line hint under the field, per format
-  barcode_hint_code128: 'Her türlü metin veya sayı — en yaygın genel amaçlı barkod.',
+  barcode_hint_code128: 'Her türlü metin veya sayı: en yaygın genel amaçlı barkod.',
   barcode_hint_ean13: '12 basamak (13. kontrol basamağı otomatik eklenir) ya da 13 basamağın tamamını yapıştırın.',
   barcode_hint_upca: '11 basamak (kontrol basamağı eklenir) ya da 12 basamağın tamamını yapıştırın.',
   barcode_hint_code39: 'Büyük harf A–Z, 0–9 ve - . $ / + % ya da boşluk.',
-  barcode_hint_itf14: 'Sevkiyat kolisi kodu — 13 basamak (kontrol basamağı eklenir) ya da 14 basamağın tamamı.',
+  barcode_hint_itf14: 'Sevkiyat kolisi kodu: 13 basamak (kontrol basamağı eklenir) ya da 14 basamağın tamamı.',
   // Validation errors, in red under the field
   barcode_error_code128: 'En fazla {max} karakter girin.',
   barcode_error_ean13: 'EAN-13 için 12 veya 13 basamak gerekir.',

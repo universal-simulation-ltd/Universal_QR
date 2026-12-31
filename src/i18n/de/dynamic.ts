@@ -12,17 +12,17 @@ const dynamic: Messages['dynamic'] = {
   // Dynamic tab — header
   'title': 'Dynamische QR-Codes',
   'requires_universal_id': 'Erfordert eine Universal ID',
-  'intro': 'Ein gedruckter Code, ein Ziel, das du jederzeit ändern kannst – dazu eine Live-Zählung der Scans. Der Link bleibt gleich ({link}); wohin er führt, legst du fest, wann immer du willst.',
+  'intro': 'Ein gedruckter Code, ein Ziel, das du jederzeit ändern kannst, dazu eine Live-Zählung der Scans. Der Link bleibt gleich ({link}); wohin er führt, legst du fest, wann immer du willst.',
 
   // Dynamic tab — signed out
   'signin_title': 'Leg dir eine Universal ID an und erstelle dynamische QR-Codes KOSTENLOS.',
-  'signin_body': 'Ein dynamischer QR-Code enthält einen Kurzlink, den wir für dich unter deiner {id} verwalten – so kannst du nach dem Drucken ändern, wohin er führt, und sehen, wie oft er gescannt wird. Der Tab {qr} bleibt zu 100 % kostenlos und auf deinem Gerät.',
+  'signin_body': 'Ein dynamischer QR-Code enthält einen Kurzlink, den wir für dich unter deiner {id} verwalten. So kannst du nach dem Drucken ändern, wohin er führt, und sehen, wie oft er gescannt wird. Der Tab {qr} bleibt zu 100 % kostenlos und auf deinem Gerät.',
   'signin_body_qr_tab': 'Gestalten',
 
   // Dynamic tab — branding for new codes
   'branding_title': 'Branding für neue Codes',
-  'branding_hint_org': 'Standardmäßig mit dem Logo und der Farbe deiner Organisation. Jeder Code behält das Aussehen, mit dem er erstellt wurde – ändere einen bestehenden über „Branding feinjustieren“ auf seiner Karte.',
-  'branding_hint_no_org': 'Jeder Code behält das Aussehen, mit dem er erstellt wurde – ändere einen bestehenden über „Branding feinjustieren“ auf seiner Karte. Füge deiner Organisation ein Logo und eine Markenfarbe hinzu, dann erscheinen sie hier automatisch.',
+  'branding_hint_org': 'Standardmäßig mit dem Logo und der Farbe deiner Organisation. Jeder Code behält das Aussehen, mit dem er erstellt wurde. Ändere einen bestehenden über „Branding feinjustieren“ auf seiner Karte.',
+  'branding_hint_no_org': 'Jeder Code behält das Aussehen, mit dem er erstellt wurde. Ändere einen bestehenden über „Branding feinjustieren“ auf seiner Karte. Füge deiner Organisation ein Logo und eine Markenfarbe hinzu, dann erscheinen sie hier automatisch.',
   'branding_reset': 'Zurücksetzen',
   'branding_preview_caption': 'Beispiel · unisim.co.uk',
   'branding_preview_label': 'Beispiel für einen dynamischen QR-Code mit deinem Branding',
@@ -46,7 +46,7 @@ const dynamic: Messages['dynamic'] = {
   'at_limit_make_room': 'Du hast deine kostenlosen dynamischen Codes aufgebraucht. Lösche einen, um Platz zu schaffen.',
 
   // Dynamic tab — errors
-  'error_branding_too_large': 'Dieses Branding ist zu groß zum Speichern – versuch es mit einem kleineren Logo in der Mitte.',
+  'error_branding_too_large': 'Dieses Branding ist zu groß zum Speichern. Versuch es mit einem kleineren Logo in der Mitte.',
   'error_no_org': 'Online-Codes werden bei deinem Unternehmen gespeichert, und deine Universal ID hat noch keins. Die Einrichtung ist kostenlos.',
   'setup_company_button': 'Unternehmen einrichten →',
   'error_could_not_create': 'Dieser dynamische Code konnte nicht erstellt werden.',
@@ -56,7 +56,7 @@ const dynamic: Messages['dynamic'] = {
   // Dynamic tab — the list of codes
   'your_codes': 'Deine dynamischen Codes',
   'card_key': 'Dynamischer Code',
-  'empty': 'Noch keine dynamischen Codes. Erstelle links deinen ersten – du kannst sein Ziel jederzeit ändern und zusehen, wie die Scans eintrudeln.',
+  'empty': 'Noch keine dynamischen Codes. Erstelle links deinen ersten. Du kannst sein Ziel jederzeit ändern und zusehen, wie die Scans eintrudeln.',
 
   // A dynamic code's card
   'tap_to_enlarge': 'Zum Vergrößern tippen',
@@ -70,7 +70,7 @@ const dynamic: Messages['dynamic'] = {
   'redirects_to': 'Leitet weiter zu',
   'change_destination': 'Ziel ändern',
   'save_destination': 'Ziel speichern',
-  'destination_hint': 'Der gedruckte Code bleibt gleich – nur das Ziel ändert sich.',
+  'destination_hint': 'Der gedruckte Code bleibt gleich: nur das Ziel ändert sich.',
   'error_could_not_update_destination': 'Das Ziel konnte nicht aktualisiert werden.',
   'total_scans': 'Scans insgesamt',
   'last_scan': 'Letzter Scan',
@@ -86,14 +86,14 @@ const dynamic: Messages['dynamic'] = {
   'brand_preview_caption': 'Vorschau · {target}',
   'brand_preview_label': 'Vorschau von {name} mit diesem Branding',
   'save_branding': 'Branding speichern',
-  'brand_save_hint': 'Link und Scanzahl bleiben unverändert – bereits Gedrucktes behält aber das alte Aussehen, lade den Code also neu herunter.',
+  'brand_save_hint': 'Link und Scanzahl bleiben unverändert, bereits Gedrucktes behält aber das alte Aussehen, lade den Code also neu herunter.',
   'error_could_not_save_branding': 'Das Branding dieses Codes konnte nicht gespeichert werden.',
-  'error_design_too_large': 'Dieses Design ist zu groß zum Speichern – versuch es mit einem kleineren Logo in der Mitte.',
+  'error_design_too_large': 'Dieses Design ist zu groß zum Speichern. Versuch es mit einem kleineren Logo in der Mitte.',
 
   // "Back up this QR code" dialog
   'backup_title': 'Diesen QR-Code speichern',
   'backup_close': 'Schließen',
-  'backup_sign_in': 'Leg dir eine {id} an, um deine QR-Codes KOSTENLOS online zu sichern – und öffne sie auf jedem Gerät.',
+  'backup_sign_in': 'Leg dir eine {id} an, um deine QR-Codes KOSTENLOS online zu sichern, und öffne sie auf jedem Gerät.',
   'backup_backing_up': 'Wird gesichert…',
   'backup_backed_up': '✓ Gesichert',
   'backup_back_up_online': 'Diesen QR-Code online sichern',
@@ -104,7 +104,7 @@ const dynamic: Messages['dynamic'] = {
   'backup_none_yet': 'Noch keine.',
   'backup_open': 'Öffnen',
   'backup_delete_title': 'Diese Sicherung löschen',
-  'backup_missing': '{file} ist hier aufgeführt, aber dahinter steckt keine Datei – dieses Speichern wurde nie abgeschlossen, also wurde auch nie etwas abgelegt. Dein Speicherplatz ist dafür weiterhin reserviert.',
+  'backup_missing': '{file} ist hier aufgeführt, aber dahinter steckt keine Datei. Dieses Speichern wurde nie abgeschlossen, also wurde auch nie etwas abgelegt. Dein Speicherplatz ist dafür weiterhin reserviert.',
   'backup_remove_entry': 'Eintrag entfernen und Speicherplatz freigeben',
   'backup_could_not_store': 'Dieser QR-Code konnte nicht gespeichert werden.',
   'backup_could_not_delete': 'Dieser QR-Code konnte nicht gelöscht werden.',

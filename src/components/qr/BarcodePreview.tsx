@@ -64,7 +64,7 @@ export default function BarcodePreview({ onError }: { onError: (message: string 
         <div className="flex min-h-[140px] items-center justify-center rounded-xl bg-slate-50 p-4">
           <canvas ref={canvasRef} className={drawable ? 'max-w-full' : 'hidden'} />
           {!drawable && (
-            <p className="text-center text-sm text-slate-400">
+            <p className="text-center text-sm text-slate-500 dark:text-slate-400">
               {trimmed.length === 0
                 ? t('studio.barcode_enter')
                 : t('studio.barcode_fix')}
