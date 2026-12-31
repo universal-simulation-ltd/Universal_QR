@@ -29,7 +29,7 @@ const ABOUT: AboutAppConfig = {
   repo:    REPO_URL,
   subject: 'What you type',
   except:  'a code you save to your account',
-  headline: 'Other QR sites build your code on their servers — and a dynamic one can be changed or tracked later.',
+  headline: 'Other QR sites build your code on their servers, and a dynamic one can be changed or tracked later.',
   version: __APP_VERSION__,
   credits,
   noticesHref: 'https://github.com/universal-simulation-ltd/Universal_QR/blob/main/THIRD-PARTY-NOTICES.md',
