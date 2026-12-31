@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "AGPL-3.0-or-later",
-  "description": "Universal QR — design branded, styled QR codes entirely in your browser.",
+  "description": "Universal QR: design branded, styled QR codes entirely in your browser.",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
