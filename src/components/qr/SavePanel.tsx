@@ -200,7 +200,8 @@ export default function SavePanel() {
                 onChange={() => sel.toggle(design.id)}
                 label={t('studio.select_aria', { name: design.name || t('studio.untitled_design') })}
               />
-              <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center overflow-hidden rounded bg-white ring-1 ring-slate-200 dark:ring-slate-600">
+              {/* ml-1: 12px after the tick box on a phone too (the row's 8px and this). */}
+              <span className="ml-1 flex h-10 w-10 shrink-0 sm:ml-0 sm:h-12 sm:w-12 items-center justify-center overflow-hidden rounded bg-white ring-1 ring-slate-200 dark:ring-slate-600">
                 {design.thumbnail && <img src={design.thumbnail} alt="" className="h-full w-full object-contain" />}
               </span>
               <span className="min-w-[7rem] flex-1">

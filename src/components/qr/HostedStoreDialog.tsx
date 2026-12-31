@@ -270,7 +270,8 @@ export default function HostedStoreDialog() {
                               onChange={() => sel.toggle(u.id)}
                               label={t('studio.select_aria', { name: u.file_name || 'qr-code.png' })}
                             />
-                            <span className="min-w-0 flex-1">
+                            {/* ml-1: 12px after the tick box (the row's 8px and this). */}
+                            <span className="ml-1 min-w-0 flex-1">
                               <span className="block truncate text-xs font-medium text-slate-700 dark:text-slate-200">{u.file_name || 'qr-code.png'}</span>
                               <span className="block text-[10px] text-slate-500 dark:text-slate-400">{new Date(u.created_at).toLocaleDateString(intlLocale(t.lang))}</span>
                             </span>
