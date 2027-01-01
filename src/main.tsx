@@ -8,7 +8,10 @@ import App from './App'
 import { I18nRoot } from './i18n'
 import { UsageTracker } from '@unisim/sdk'
 import { useQrStore } from './stores/qrStore'
+import { installAndroidBack } from './lib/androidBack'
 import './index.css'
+
+installAndroidBack()
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
 
