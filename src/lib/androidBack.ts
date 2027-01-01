@@ -16,3 +16,17 @@ export function installAndroidBack(): void {
     }),
   )
 }
+
+/**
+ * A page that loads ON one of the layer stack's entries steps back off them.
+ *
+ * The entries outlive the page: signing in from a dialog reloads it (the SDK
+ * leaves practice mode that way), and so does a refresh with a dialog open.
+ * The new page has nothing open and the stack counts from nought, so each
+ * entry left behind was a Back that did nothing. Call before the app renders.
+ */
+export function leaveStaleLayerEntries(): void {
+  const state: unknown = window.history.state
+  const n = (state as { unisimPhoneLayer?: unknown } | null)?.unisimPhoneLayer
+  if (typeof n === 'number' && n > 0) window.history.go(-n)
+}

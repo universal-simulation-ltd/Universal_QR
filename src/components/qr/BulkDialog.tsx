@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ChipGroup, ChipToggle, buttonClass } from '@unisim/sdk'
+import { ChipGroup, ChipToggle, usePhoneLayer, buttonClass } from '@unisim/sdk'
 import { saveBlob } from '@unisim/media/save'
 import { useQrStore } from '../../stores/qrStore'
 import { makeBulkZip, type BulkFormat, type BulkResult } from '../../lib/bulk'
@@ -41,6 +41,9 @@ export default function BulkDialog({ onClose }: { onClose: () => void }) {
       stop.current = true
     }
   }, [])
+
+  // Back closes it, as Escape does (one history entry while it is open).
+  usePhoneLayer('sheet', onClose)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

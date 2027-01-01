@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Capacitor } from '@capacitor/core'
+import { usePhoneLayer } from '@unisim/sdk'
 import type { QrConfig } from '@unisim/qr'
 import { qrDisplayName } from '@unisim/qr'
 import { enlargedPngDataUrl } from '../../lib/download'
@@ -104,6 +105,9 @@ export default function EnlargeModal({
                         or stays blank rather than lying */ })
     return () => { cancelled = true }
   }, [config, size])
+
+  // Back closes it, as Escape does (one history entry while it is open).
+  usePhoneLayer('sheet', onClose)
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) { if (e.key === 'Escape') onClose() }

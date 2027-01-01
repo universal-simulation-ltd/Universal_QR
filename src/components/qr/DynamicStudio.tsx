@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
-import { Chip, SignInDialog, SelectionBar, phoneConfirm, useSelection, useUniversal, useUser, useCredits, useAppFreeToken, useOrgBranding, withReturnUrl, buttonClass, useTwoStepVerifiedTick } from '@unisim/sdk'
+import { Chip, SignInDialog, SelectionBar, phoneConfirm, usePhoneLayer, useSelection, useUniversal, useUser, useCredits, useAppFreeToken, useOrgBranding, withReturnUrl, buttonClass, useTwoStepVerifiedTick } from '@unisim/sdk'
 import { CONTAINER } from '../../lib/layout'
 import { DEFAULT_CONFIG, type QrDesign } from '@unisim/qr'
 import { useQrStore } from '../../stores/qrStore'
@@ -152,6 +152,9 @@ export default function DynamicStudio() {
   const sel = useSelection(codes?.map((c) => c.id) ?? [])
 
   const signedIn = !!session?.user && session.user.is_anonymous !== true
+  // Back closes the sign-in box first. It is the SDK's and keeps no history
+  // entry of its own, so its layer is here (one entry while it is open).
+  usePhoneLayer('sheet', () => setSignInOpen(false), { open: signInOpen && !signedIn })
   const tokens = credits ?? 0
   const canCreate = freeToken === 'available' || tokens > 0
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { SignInDialog, SelectCheckbox, SelectionBar, useSelection, useUniversal, useUser, useOrg, useHostedUploads, withReturnUrl, type HostedUpload, buttonClass } from '@unisim/sdk'
+import { SignInDialog, SelectCheckbox, SelectionBar, usePhoneLayer, useSelection, useUniversal, useUser, useOrg, useHostedUploads, withReturnUrl, type HostedUpload, buttonClass } from '@unisim/sdk'
 import { useQrStore } from '../../stores/qrStore'
 import { useFreeAllowance, isNearLimit } from '../../lib/useFreeAllowance'
 import { storeCurrentQr, deleteHostedQr, openHostedQr, HostedObjectMissingError } from '../../lib/hostedStore'
@@ -57,9 +57,18 @@ export default function HostedStoreDialog() {
   const [justStored, setJustStored] = useState(false)
   const [signInOpen, setSignInOpen] = useState(false)
 
+  const signedIn = !!session?.user && session.user.is_anonymous !== true
+
+  // Back (the browser's, Android's) closes the top one first: the sign-in box
+  // if it is up, then this dialog. Each is one history entry while it is open,
+  // taken back when it closes any other way (the SDK's layer stack). The
+  // sign-in box is the SDK's and keeps no entry of its own, so its layer is
+  // here; it is gone once signed in, whether or not it said so.
+  usePhoneLayer('sheet', () => close(), { open })
+  usePhoneLayer('sheet', () => setSignInOpen(false), { open: open && signInOpen && !signedIn })
+
   if (!open) return null
 
-  const signedIn = !!session?.user && session.user.is_anonymous !== true
   const hasData = config.data.trim().length > 0
 
   function close() {

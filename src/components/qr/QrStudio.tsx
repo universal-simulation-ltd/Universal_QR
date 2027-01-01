@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ChipToggle, isNativeShell, useDefaultView, useFileDrop, buttonClass } from '@unisim/sdk'
+import { ChipToggle, isNativeShell, useDefaultView, useFileDrop, usePhoneLayer, buttonClass } from '@unisim/sdk'
 import Controls, { ContentCard, UnisimMarkToggle, logoPickerLabel, presetLabel } from './Controls'
 import QrPreview from './QrPreview'
 import PinnedPreview from './PinnedPreview'
@@ -323,6 +323,11 @@ function ExportButton({
   const t = useT()
   const wrapRef = useRef<HTMLDivElement>(null)
   const [dropUp, setDropUp] = useState(false)
+
+  // Back (the browser's, Android's) closes the menu first: one history entry
+  // while it is open, taken back when it closes any other way (the SDK's layer
+  // stack, which src/lib/androidBack.ts relies on).
+  usePhoneLayer('sheet', () => setMenuOpen(false), { open: menuOpen })
 
   // Close on a click anywhere else, or on Escape. Both listeners only exist
   // while the menu is open.
