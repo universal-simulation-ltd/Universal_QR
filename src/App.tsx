@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core'
 import { DefaultViewSelect, UniversalAppsNavBar, UpdateNotice, type AboutAppConfig } from '@unisim/sdk'
 // Generated — `npm run credits` after any dependency change. Never edit it by
 // hand: it is read off the installed tree, so a hand-kept list drifts from the
@@ -132,6 +133,9 @@ export default function App() {
         <QrApp />
       </main>
 
+      {/* The website's footer, so not in the phone app: About and the source
+          link are in Tune this app there. */}
+      {!Capacitor.isNativePlatform() && (
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className={`${CONTAINER} py-4 flex flex-row items-center gap-3 sm:gap-4 text-xs text-slate-500 dark:text-slate-400`}>
           <span>
@@ -164,6 +168,7 @@ export default function App() {
           </a>
         </div>
       </footer>
+      )}
     </div>
   )
 }

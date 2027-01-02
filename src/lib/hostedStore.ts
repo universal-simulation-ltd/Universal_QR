@@ -5,6 +5,8 @@ import {
   downloadHostedObject,
   type HostedUpload,
 } from '@unisim/sdk'
+import { Capacitor } from '@capacitor/core'
+import { saveBlob } from '@unisim/media/save'
 import { renderQrBlob } from './download'
 import { hostedQrPath, hostedQrPathCandidates, hostedQrRemovalPaths, newObjectId, sidecarPath } from './hostedPaths'
 import type { QrConfig } from '@unisim/qr'
@@ -135,7 +137,9 @@ export class HostedObjectMissingError extends Error {
 }
 
 /**
- * Open a hosted QR in a new tab (download → object URL).
+ * Open a hosted QR in a new tab (download → object URL). In the phone app,
+ * hand it to the share sheet instead (Save Image, Files, another app): a
+ * phone's web view ignores window.open on a blob, so nothing used to happen.
  *
  * Tries every candidate path in turn (see `hostedQrPathCandidates`), so the
  * saves the old three-step store flow filed as `pending` still open: their
@@ -149,6 +153,10 @@ export async function openHostedQr(supabase: Supabase, upload: HostedUpload): Pr
   for (const path of hostedQrPathCandidates(upload)) {
     const { data, error } = await downloadHostedObject(supabase, { backend: upload.storage_backend, path })
     if (data && !error) {
+      if (Capacitor.isNativePlatform()) {
+        saveBlob(data, upload.file_name || 'qr-code.png')
+        return
+      }
       const url = URL.createObjectURL(data)
       window.open(url, '_blank', 'noopener')
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000)

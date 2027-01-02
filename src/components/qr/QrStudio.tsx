@@ -358,7 +358,13 @@ function ExportButton({
     if (!menuOpen) {
       const rect = wrapRef.current?.getBoundingClientRect()
       const height = 48 + (otherFormats.length + 2) * 37 + 9
-      setDropUp(!!rect && window.innerHeight - rect.bottom < height + 16)
+      // On a phone the section tray is docked over the foot of the screen, so
+      // the room ends at its top edge, not at the window's.
+      const dock = document.querySelector('.u-tabs--dock')
+      const foot = dock && getComputedStyle(dock).position === 'fixed'
+        ? dock.getBoundingClientRect().top
+        : window.innerHeight
+      setDropUp(!!rect && foot - rect.bottom < height + 16)
     }
     setMenuOpen(!menuOpen)
   }
@@ -404,7 +410,9 @@ function ExportButton({
       {menuOpen && (
         <div
           role="menu"
-          className={`absolute right-0 z-20 w-full min-w-[15rem] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 ${
+          // Above the phone's pinned preview (z-40), which a menu opening
+          // upwards can reach.
+          className={`absolute right-0 z-[45] w-full min-w-[15rem] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-lg dark:border-slate-700 dark:bg-slate-800 ${
             dropUp ? 'bottom-full mb-2' : 'mt-2'
           }`}
         >
