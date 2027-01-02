@@ -200,7 +200,7 @@ If you entered details on a page you now doubt, change the password you used the
 
 - **Designing and exporting codes.** The QR code and barcode images are drawn in the app. Your text, colours and any logo you add are not uploaded.
 - **Your current design** is remembered in the app's storage on this device so it is still there next time.
-- **Save to this device** keeps a small gallery of designs in the same local storage. It needs no account. Clearing the app's data, or your browser's site data, removes it.
+- **Save to this device** keeps a small gallery of designs in the same local storage. It needs no account. Clearing the app's data, or your browser's site data, removes it. What you make while signed in shows only while that account is signed in. What you make signed out shows to everyone who uses this browser.
 - **Scanning.** The camera picture is decoded on your device and never uploaded.
 
 ## One check, when you ask

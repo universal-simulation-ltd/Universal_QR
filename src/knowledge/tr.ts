@@ -200,7 +200,7 @@ Artık şüphelendiğiniz bir sayfaya bilgi girdiyseniz orada kullandığınız 
 
 - **Kod tasarlama ve dışa aktarma.** QR kod ve barkod görüntüleri uygulamada çizilir. Metniniz, renkleriniz ve eklediğiniz logo yüklenmez.
 - **Mevcut tasarımınız**, bir sonraki sefere hâlâ orada olması için bu cihazdaki uygulama depolamasında hatırlanır.
-- **Bu cihaza kaydet**, aynı yerel depolamada küçük bir tasarım galerisi tutar. Hesap gerektirmez. Uygulamanın verilerini ya da tarayıcınızın site verilerini temizlemek onu kaldırır.
+- **Bu cihaza kaydet**, aynı yerel depolamada küçük bir tasarım galerisi tutar. Hesap gerektirmez. Uygulamanın verilerini ya da tarayıcınızın site verilerini temizlemek onu kaldırır. Oturum açıkken yaptıklarınız yalnızca o hesabın oturumu açıkken görünür. Oturum açmadan yaptıklarınızı bu tarayıcıyı kullanan herkes görür.
 - **Tarama.** Kamera görüntüsü cihazınızda çözülür ve hiçbir zaman yüklenmez.
 
 ## Tek bir kontrol, siz istediğinizde

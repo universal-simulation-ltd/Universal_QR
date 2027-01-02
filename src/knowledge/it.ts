@@ -200,7 +200,7 @@ Se hai inserito dei dati in una pagina di cui ora dubiti, cambia la password che
 
 - **Progettazione ed esportazione dei codici.** Le immagini dei codici QR e dei codici a barre vengono disegnate nell'app. Il tuo testo, i colori e l'eventuale logo che aggiungi non vengono caricati online.
 - **Il progetto attuale** viene ricordato nella memoria dell'app su questo dispositivo, così lo ritrovi la volta successiva.
-- **Salva su questo dispositivo** conserva una piccola galleria di progetti nella stessa memoria locale. Non richiede un account. Cancellando i dati dell'app, o i dati del sito nel browser, la galleria viene eliminata.
+- **Salva su questo dispositivo** conserva una piccola galleria di progetti nella stessa memoria locale. Non richiede un account. Cancellando i dati dell'app, o i dati del sito nel browser, la galleria viene eliminata. Ciò che crei dopo l'accesso si vede solo mentre quell'account è connesso. Ciò che crei senza accesso è visibile a chiunque usi questo browser.
 - **Scansione.** L'immagine della fotocamera viene decodificata sul tuo dispositivo e non viene mai caricata online.
 
 ## Un controllo, quando lo chiedi tu

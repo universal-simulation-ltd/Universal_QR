@@ -1,6 +1,8 @@
-import { DEFAULT_CONFIG, type QrConfig } from '@unisim/qr'
+import { DEFAULT_CONFIG, qrDisplayName, type QrConfig } from '@unisim/qr'
 import type { ContentKind } from '../stores/qrStore'
-import { mergeDesigns } from './designFile.ts'
+import { accountKey } from './accountCopy.ts'
+import { mergeDesigns, sameness } from './designFile.ts'
+import { deviceOwner } from './deviceOwner.ts'
 
 // ── Saved-on-this-device QR designs ──────────────────────────────────────────
 // A free, no-account way to keep the QR codes you design in this browser and
@@ -8,6 +10,10 @@ import { mergeDesigns } from './designFile.ts'
 // uploaded centre logo as a data URI) plus a small rendered thumbnail for the
 // gallery. Nothing leaves the device — the cloud counterpart is a Universal ID
 // sign-in link, since Universal QR itself never talks to a backend.
+//
+// Each account has a list of its own and sees everybody's after it: the designs
+// saved signed out, or before accounts were told apart (lib/deviceOwner.ts).
+// Saving a changed version of one of those makes it that account's.
 
 const KEY = 'unisim.qr.designs.v1'
 // There is no fixed limit on how many designs are kept: the limit is the storage
@@ -29,11 +35,22 @@ export interface LocalDesign {
    *  reopens in its own form. Absent on designs saved before these were kept. */
   contentKind?: ContentKind
   contentFields?: Record<string, string>
+  /** The account whose list it is in. Not stored: the list says it. Absent = everybody's. */
+  owner?: string
 }
 
+type Who = string | null
+const me = (): Who => deviceOwner() ?? null
+
+/** What whoever is here sees. */
 export function loadLocalDesigns(): LocalDesign[] {
+  const who = me()
+  return [...(who ? loadList(who) : []), ...loadList(null)]
+}
+
+function loadList(who: Who): LocalDesign[] {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = localStorage.getItem(accountKey(KEY, who))
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
@@ -43,7 +60,8 @@ export function loadLocalDesigns(): LocalDesign[] {
     // geometry and a blank code, not a cosmetic difference.
     return (parsed as LocalDesign[]).map((d) => ({
       ...d,
-      config: { ...DEFAULT_CONFIG, ...d.config }
+      config: { ...DEFAULT_CONFIG, ...d.config },
+      ...(who ? { owner: who } : {})
     }))
   } catch {
     return []
@@ -52,9 +70,11 @@ export function loadLocalDesigns(): LocalDesign[] {
 
 /** Write the whole list, or leave what is stored exactly as it was and throw.
  *  Never shortens the list to make it fit: a design only goes when it is removed. */
-function persist(list: LocalDesign[]): void {
-  localStorage.setItem(KEY, JSON.stringify(list))
+function persist(list: LocalDesign[], who: Who): void {
+  localStorage.setItem(accountKey(KEY, who), stored(list))
 }
+
+const stored = (list: LocalDesign[]): string => JSON.stringify(list.map((d) => ({ ...d, owner: undefined })))
 
 function isQuotaError(err: unknown): boolean {
   const name = (err as { name?: string } | null)?.name
@@ -88,31 +108,53 @@ export interface SaveDesignResult {
 export function saveLocalDesign(input: SaveDesignInput): SaveDesignResult {
   const existing = loadLocalDesigns()
   const name = input.name.trim()
-  const dupeIdx = existing.findIndex(
-    (d) => d.config.data === input.config.data && d.name === name,
-  )
-  const entry: LocalDesign =
-    dupeIdx >= 0
-      ? { ...existing[dupeIdx], ...input, name }
-      : {
-          ...input,
-          id: makeId(),
-          name,
-          createdAt: new Date().toISOString(),
-        }
-  const rest = existing.filter((_, i) => i !== dupeIdx)
-  const designs = [entry, ...rest]
-  return persistWithRoom(designs) ? { ok: true, designs } : { ok: false, designs: existing }
+  // Their own first: loadLocalDesigns lists those before everybody's.
+  const dupe = existing.find((d) => d.config.data === input.config.data && d.name === name)
+  const entry: LocalDesign = dupe
+    ? { ...dupe, ...input, name }
+    : {
+        ...input,
+        id: makeId(),
+        name,
+        createdAt: new Date().toISOString(),
+      }
+  // Saved again with nothing changed, one of everybody's stays everybody's.
+  const who = dupe && !dupe.owner && sameness(dupe) === sameness(entry) ? null : me()
+  const list = [entry, ...loadList(who).filter((d) => d.id !== entry.id)]
+  if (!persistWithRoom(list, who)) return { ok: false, designs: existing }
+  // In its new list first, then out of the old one.
+  if (who && dupe && !dupe.owner) persist(loadList(null).filter((d) => d.id !== entry.id), null)
+  return { ok: true, designs: loadLocalDesigns() }
+}
+
+/**
+ * Somebody signed in with a code on the screen that they made signed out: the
+ * one their account was editing goes in its list before it is written over.
+ * Nothing to do for the app's own address, or a code already saved. False when
+ * there was no room.
+ */
+export function setDesignAside(config: QrConfig, contentKind?: ContentKind, contentFields?: Record<string, string>): boolean {
+  if (!config.data.trim() || (config.data === DEFAULT_CONFIG.data && !config.logoDataUrl)) return true
+  if (loadLocalDesigns().some((d) => d.config.data === config.data && d.config.logoDataUrl === config.logoDataUrl)) return true
+  const entry: LocalDesign = {
+    id: makeId(),
+    name: qrDisplayName(config),
+    config,
+    thumbnail: '',
+    createdAt: new Date().toISOString(),
+    ...(contentKind ? { contentKind, contentFields: contentFields ?? {} } : {}),
+  }
+  return persistWithRoom([entry, ...loadList(me())], me())
 }
 
 /** Store a longer list, or change nothing and answer false when it won't fit. */
-function persistWithRoom(designs: LocalDesign[]): boolean {
+function persistWithRoom(designs: LocalDesign[], who: Who): boolean {
   try {
     // Spaces after the JSON are ignored when it is read back, so this first write
     // only succeeds if the list fits with the headroom to spare. The second one
     // hands the headroom back.
-    localStorage.setItem(KEY, JSON.stringify(designs) + ' '.repeat(HEADROOM))
-    persist(designs)
+    localStorage.setItem(accountKey(KEY, who), stored(designs) + ' '.repeat(HEADROOM))
+    persist(designs, who)
     return true
   } catch (err) {
     if (isQuotaError(err)) return false
@@ -127,8 +169,12 @@ export function restoreLocalDesigns(
 ): SaveDesignResult & { added: number; skipped: number } {
   const existing = loadLocalDesigns()
   const { designs, added, skipped } = mergeDesigns(existing, incoming, makeId)
-  if (added > 0 && !persistWithRoom(designs)) return { ok: false, designs: existing, added: 0, skipped }
-  return { ok: true, designs, added, skipped }
+  if (added > 0) {
+    // The new ones come after everything there, and go in the list of whoever is here.
+    const list = [...loadList(me()), ...designs.slice(existing.length)]
+    if (!persistWithRoom(list, me())) return { ok: false, designs: existing, added: 0, skipped }
+  }
+  return { ok: true, designs: loadLocalDesigns(), added, skipped }
 }
 
 export function removeLocalDesign(id: string): LocalDesign[] {
@@ -138,7 +184,10 @@ export function removeLocalDesign(id: string): LocalDesign[] {
 /** Remove several saved designs at once (the list's "Delete selected"). */
 export function removeLocalDesigns(ids: readonly string[]): LocalDesign[] {
   const gone = new Set(ids)
-  const designs = loadLocalDesigns().filter((d) => !gone.has(d.id))
-  persist(designs)
-  return designs
+  for (const who of new Set([me(), null])) {
+    const list = loadList(who)
+    const left = list.filter((d) => !gone.has(d.id))
+    if (left.length < list.length) persist(left, who)
+  }
+  return loadLocalDesigns()
 }

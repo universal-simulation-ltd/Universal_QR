@@ -200,7 +200,7 @@ Si vous avez saisi des informations sur une page dont vous doutez à présent, c
 
 - **La conception et l'export des codes.** Les images des QR codes et des codes-barres sont dessinées dans l'application. Votre texte, vos couleurs et le logo éventuel que vous ajoutez ne sont pas envoyés en ligne.
 - **Votre création en cours** est mémorisée dans le stockage de l'application sur cet appareil, pour que vous la retrouviez la prochaine fois.
-- **Enregistrer sur cet appareil** conserve une petite galerie de créations dans ce même stockage local. Aucun compte n'est nécessaire. Effacer les données de l'application, ou les données de site de votre navigateur, la supprime.
+- **Enregistrer sur cet appareil** conserve une petite galerie de créations dans ce même stockage local. Aucun compte n'est nécessaire. Effacer les données de l'application, ou les données de site de votre navigateur, la supprime. Ce que vous créez en étant connecté n'apparaît que lorsque ce compte est connecté. Ce que vous créez sans connexion est visible par toutes les personnes qui utilisent ce navigateur.
 - **Le scan.** L'image de l'appareil photo est décodée sur votre appareil et n'est jamais envoyée en ligne.
 
 ## Une vérification, quand vous la demandez

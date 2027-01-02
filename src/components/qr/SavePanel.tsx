@@ -10,6 +10,7 @@ import {
   restoreLocalDesigns,
   type LocalDesign,
 } from '../../lib/localDesigns'
+import { deviceOwnerKnown, onDeviceOwner } from '../../lib/deviceOwner'
 import { backupText, readBackup } from '../../lib/designFile'
 import { saveBlob } from '@unisim/media/save'
 import { useT } from '../../i18n'
@@ -38,6 +39,8 @@ export default function SavePanel() {
 
   useEffect(() => {
     setSaved(loadLocalDesigns())
+    // Somebody signed in or out: the list is theirs now.
+    return onDeviceOwner(() => setSaved(loadLocalDesigns()))
   }, [])
 
   async function onSave() {
@@ -47,6 +50,7 @@ export default function SavePanel() {
     setError(null)
     try {
       const thumbnail = await renderThumbnailDataUrl(config)
+      await deviceOwnerKnown()
       const { contentKind, contentFields } = useQrStore.getState()
       const { ok, designs } = saveLocalDesign({ name: qrDisplayName(config), config, thumbnail, contentKind, contentFields })
       setSaved(designs)
@@ -94,6 +98,7 @@ export default function SavePanel() {
         setError(t('studio.restore_bad'))
         return
       }
+      await deviceOwnerKnown()
       const { ok, designs, added, skipped } = restoreLocalDesigns(backup.designs)
       setSaved(designs)
       if (!ok) {

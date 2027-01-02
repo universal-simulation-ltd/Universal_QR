@@ -23,6 +23,7 @@
     "test:scan-export": "node --experimental-strip-types scripts/scanExport.test.mjs",
     "test:spreadsheet": "node --experimental-strip-types scripts/spreadsheet.test.mjs",
     "test:design-file": "node --experimental-strip-types scripts/designFile.test.mjs",
+    "test:account-designs": "node --experimental-strip-types --test scripts/accountDesigns.test.mjs",
     "test:informal-address": "node --test scripts/informalAddress.test.mjs",
     "electron": "electron .",
     "dist": "npm run build:desktop && electron-builder",

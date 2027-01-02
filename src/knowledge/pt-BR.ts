@@ -200,7 +200,7 @@ Se você informou dados em uma página da qual agora desconfia, troque a senha q
 
 - **Criar e exportar códigos.** As imagens de QR code e de código de barras são desenhadas no app. Seu texto, suas cores e qualquer logotipo que você adicionar não são enviados.
 - **Seu design atual** fica guardado no armazenamento do app neste dispositivo, para que continue lá na próxima vez.
-- **Salvar neste dispositivo** mantém uma pequena galeria de designs no mesmo armazenamento local. Não exige conta. Limpar os dados do app, ou os dados do site no navegador, apaga essa galeria.
+- **Salvar neste dispositivo** mantém uma pequena galeria de designs no mesmo armazenamento local. Não exige conta. Limpar os dados do app, ou os dados do site no navegador, apaga essa galeria. O que você cria com a sessão iniciada só aparece enquanto essa conta está conectada. O que você cria sem entrar aparece para todas as pessoas que usam este navegador.
 - **Leitura.** A imagem da câmera é decodificada no seu dispositivo e nunca é enviada.
 
 ## Uma verificação, quando você pede

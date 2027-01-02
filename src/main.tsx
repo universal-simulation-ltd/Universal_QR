@@ -5,6 +5,7 @@ import ReactDOM from 'react-dom/client'
 import { UniversalProvider, installBoxStyles, installButtonStyles, installTabStyles, isNativeShell } from '@unisim/sdk'
 import type { ProductCode } from '@unisim/sdk'
 import App from './App'
+import { useDeviceOwner } from './hooks/useDeviceOwner'
 import { I18nRoot } from './i18n'
 import { UsageTracker } from '@unisim/sdk'
 import { useQrStore } from './stores/qrStore'
@@ -75,9 +76,16 @@ const universalConfig = {
   signInInMenu: false,
 }
 
+// Whose designs are shown.
+function DeviceOwner() {
+  useDeviceOwner()
+  return null
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <UniversalProvider config={universalConfig}>
+      <DeviceOwner />
       <UsageTracker />
       {/* Keeps getT() and <html lang> on the suite language (src/i18n). */}
       <I18nRoot>

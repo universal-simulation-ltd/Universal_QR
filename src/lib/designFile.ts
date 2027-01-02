@@ -110,7 +110,7 @@ export function readBackup(text: string): { designs: LocalDesign[]; unreadable: 
 }
 
 /** What makes two saved designs the same one: the name and every setting. */
-function sameness(d: LocalDesign): string {
+export function sameness(d: LocalDesign): string {
   const config = { ...DEFAULT_CONFIG, ...d.config }
   return JSON.stringify([d.name, ...Object.keys(DEFAULT_CONFIG).map((k) => config[k as keyof QrConfig])])
 }

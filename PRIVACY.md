@@ -18,6 +18,9 @@ can go and check it.
 | **Save to this device** — a small gallery of designs | the same local storage; no account needed | [`src/lib/localDesigns.ts`](src/lib/localDesigns.ts) |
 | Scanning a code with the camera | decoded on your device; the picture is never uploaded, and the camera stops when a code is found or you leave the Scan tab | [`src/components/qr/ScanStudio.tsx`](src/components/qr/ScanStudio.tsx) |
 
+What you make while signed in is shown only while that account is signed in, and
+what you make signed out is shown to everybody who uses the browser
+([`src/lib/deviceOwner.ts`](src/lib/deviceOwner.ts)).
 Clearing the app's data, or your browser's site data, removes the local copies.
 Nobody else can read them, including us.
 

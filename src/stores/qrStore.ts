@@ -1,8 +1,11 @@
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 import { DEFAULT_CONFIG, randomPreset, type QrConfig } from '@unisim/qr'
 import { readDefaultView } from '@unisim/sdk'
+import { accountKey, followOwner, readCopy, writeCopy } from '../lib/accountCopy.ts'
 import type { BarcodeSymbology } from '../lib/barcode'
+import { deviceOwner } from '../lib/deviceOwner.ts'
+import { setDesignAside } from '../lib/localDesigns.ts'
 
 export type StudioMode = 'simple' | 'branding' | 'advanced'
 
@@ -169,6 +172,92 @@ interface QrState {
   setBarcodeValue: (value: string) => void
 }
 
+const STORE_KEY = 'universal-qr:config'
+const STORE_VERSION = 9
+
+/** What is kept, as one string, to tell a change to it from anything else the store does. */
+let onScreen = ''
+/** The stored text the screen was filled from. */
+let source: string | null = null
+/** The page is filling the store or picking the opening style: nobody changed anything. */
+let filling = true
+/** What is stored is still to be read: write nothing over it. */
+let hold = false
+
+/** The opening style, kept where the design came from. It doesn't give an account a copy of its own. */
+function keepOpening(): boolean {
+  const me = deviceOwner()
+  if (me === undefined || (me && localStorage.getItem(accountKey(STORE_KEY, me)) === null)) return true
+  return write()
+}
+
+function write(): boolean {
+  try {
+    writeCopy(STORE_KEY, onScreen)
+    return true
+  } catch {
+    return false // No room: it is still on the screen.
+  }
+}
+
+/** What an account's own copy holds, while something else is on the screen. */
+function ownCopy(): Partial<QrState> | null {
+  try {
+    const me = deviceOwner()
+    const kept = JSON.parse((me && localStorage.getItem(accountKey(STORE_KEY, me))) || 'null') as { state?: Partial<QrState>; version?: number } | null
+    return kept?.version === STORE_VERSION ? kept.state ?? null : null
+  } catch {
+    return null
+  }
+}
+
+/** Put something on the screen and write nothing yet. */
+function fill(what: Partial<QrState>): void {
+  hold = true
+  try { useQrStore.setState(what) } finally { hold = false }
+}
+
+// Each account has its own copy of the code being edited (lib/accountCopy.ts).
+const changed = followOwner({
+  key: STORE_KEY,
+  save: write,
+  show: () => {
+    if (readCopy(STORE_KEY) === source) { keepOpening(); return }
+    // Nothing of the last account's may stay behind what this one never set.
+    fill({
+      config: DEFAULT_CONFIG, presetName: null, dynamicBrand: DEFAULT_DYNAMIC_BRAND,
+      contentKind: 'text', contentFields: {}, barcodeSymbology: 'code128', barcodeValue: '',
+    })
+    filling = true
+    try { void useQrStore.persist.rehydrate() } finally { filling = false }
+  },
+  setAside: () => {
+    const own = ownCopy()
+    return !own?.config || setDesignAside(own.config, own.contentKind, own.contentFields)
+  },
+  join: () => {
+    const own = ownCopy()
+    if (!own) return
+    fill({
+      // Branding for dynamic codes is set signed in only, so the account's holds.
+      dynamicBrand: { ...DEFAULT_DYNAMIC_BRAND, ...own.dynamicBrand },
+      ...(useQrStore.getState().barcodeValue || !own.barcodeValue ? {} : { barcodeValue: own.barcodeValue, barcodeSymbology: own.barcodeSymbology ?? 'code128' }),
+    })
+  },
+})
+
+const storage = {
+  getItem: () => (source = readCopy(STORE_KEY)),
+  setItem: (_: string, text: string) => {
+    if (text === onScreen) return
+    onScreen = text
+    if (hold) return
+    if (filling) keepOpening()
+    else changed()
+  },
+  removeItem: () => {},
+}
+
 export const useQrStore = create<QrState>()(
   persist(
     (set) => ({
@@ -214,8 +303,9 @@ export const useQrStore = create<QrState>()(
       setBarcodeValue: (barcodeValue) => set({ barcodeValue })
     }),
     {
-      name: 'universal-qr:config',
-      version: 9,
+      name: STORE_KEY,
+      version: STORE_VERSION,
+      storage: createJSONStorage(() => storage),
       // The content persists; the tabs deliberately do NOT (and the style is
       // re-rolled on load — see onRehydrateStorage). Every load opens the
       // Simple panel of the static designer, because that is the clean front
@@ -340,3 +430,4 @@ export const useQrStore = create<QrState>()(
     }
   )
 )
+filling = false

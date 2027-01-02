@@ -200,7 +200,7 @@ Si introdujiste datos en una página de la que ahora dudas, cambia la contraseñ
 
 - **El diseño y la exportación de códigos.** Las imágenes de los códigos QR y de los códigos de barras se dibujan en la aplicación. Tu texto, tus colores y cualquier logotipo que añadas no se suben.
 - **Tu diseño actual** se recuerda en el almacenamiento de la aplicación en este dispositivo, para que siga ahí la próxima vez.
-- **Guardar en este dispositivo** mantiene una pequeña galería de diseños en ese mismo almacenamiento local. No necesitas cuenta. Si borras los datos de la aplicación, o los datos del sitio en tu navegador, se elimina.
+- **Guardar en este dispositivo** mantiene una pequeña galería de diseños en ese mismo almacenamiento local. No necesitas cuenta. Si borras los datos de la aplicación, o los datos del sitio en tu navegador, se elimina. Lo que haces con la sesión iniciada solo se ve mientras esa cuenta tiene la sesión iniciada. Lo que haces sin iniciar sesión lo ven todas las personas que usan este navegador.
 - **El escaneo.** La imagen de la cámara se descodifica en tu dispositivo y nunca se sube.
 
 ## Una comprobación, cuando tú la pides

@@ -200,7 +200,7 @@ Se introduziu dados numa página de que agora desconfia, altere a palavra-passe 
 
 - **Criar e exportar códigos.** As imagens dos códigos QR e dos códigos de barras são desenhadas na aplicação. O seu texto, as suas cores e qualquer logótipo que adicione não são carregados.
 - **O seu design atual** fica guardado no armazenamento da aplicação neste dispositivo, para que continue lá da próxima vez.
-- **Guardar neste dispositivo** mantém uma pequena galeria de designs no mesmo armazenamento local. Não precisa de conta. Limpar os dados da aplicação, ou os dados do site no seu navegador, apaga-a.
+- **Guardar neste dispositivo** mantém uma pequena galeria de designs no mesmo armazenamento local. Não precisa de conta. Limpar os dados da aplicação, ou os dados do site no seu navegador, apaga-a. O que cria com a sessão iniciada só aparece enquanto essa conta tem a sessão iniciada. O que cria sem sessão iniciada aparece a todas as pessoas que usam este navegador.
 - **Leitura.** A imagem da câmara é descodificada no seu dispositivo e nunca é carregada.
 
 ## Uma verificação, quando a pedir

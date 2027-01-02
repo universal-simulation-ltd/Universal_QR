@@ -200,7 +200,7 @@ Wenn du auf einer Seite, der du jetzt misstraust, Daten eingegeben hast, ändere
 
 - **Codes gestalten und exportieren.** Die Bilder der QR-Codes und Barcodes werden in der App gezeichnet. Dein Text, deine Farben und ein eventuell hinzugefügtes Logo werden nicht hochgeladen.
 - **Dein aktuelles Design** wird im Speicher der App auf diesem Gerät gemerkt, damit es beim nächsten Mal noch da ist.
-- **Auf diesem Gerät speichern** legt eine kleine Galerie mit Designs im selben lokalen Speicher an. Dafür ist kein Konto nötig. Wenn du die Daten der App oder die Websitedaten deines Browsers löschst, wird sie entfernt.
+- **Auf diesem Gerät speichern** legt eine kleine Galerie mit Designs im selben lokalen Speicher an. Dafür ist kein Konto nötig. Wenn du die Daten der App oder die Websitedaten deines Browsers löschst, wird sie entfernt. Was du angemeldet machst, ist nur zu sehen, solange dieses Konto angemeldet ist. Was du ohne Anmeldung machst, sehen alle, die diesen Browser benutzen.
 - **Scannen.** Das Kamerabild wird auf deinem Gerät ausgewertet und nie hochgeladen.
 
 ## Eine Prüfung, wenn du sie anforderst
